@@ -1,6 +1,6 @@
 # MastLLM
 
-Tiny language models, built to run anywhere. This repository hosts the MastLLM website: https://mastllm.github.io/
+Small specialist language models, built to run on your own machine. This repository hosts the MastLLM website: https://mastllm.github.io/
 
 - Models: https://huggingface.co/Mast-LLM
 - openTARS, our desktop assistant: https://mastllm.github.io/OpenTARS/

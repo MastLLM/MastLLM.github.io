@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MastLLM — Tiny language models</title>
-<meta name="description" content="MastLLM builds open, tiny language models: small specialists for code and chat that run on the hardware you already own.">
+<title>MastLLM — Small specialist models</title>
+<meta name="description" content="MastLLM builds open, small specialist language models, each trained for one job, that run on the hardware you already own.">
 <meta name="theme-color" content="#0F2A1E">
-<meta property="og:title" content="MastLLM — Tiny language models, built to run anywhere">
-<meta property="og:description" content="Small specialists, built to beat bigger generalists at their job. The team behind openTARS.">
+<meta property="og:title" content="MastLLM — Small specialists, built to beat bigger generalists">
+<meta property="og:description" content="Meet Mast 1: six open specialists, from server configs to orbital math. The team behind openTARS.">
 <meta property="og:image" content="https://mastllm.github.io/og.png">
 <meta property="og:url" content="https://mastllm.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,27 +69,36 @@ a{color:inherit}
 .thesis h2{font-size:clamp(38px,5.8vw,84px);max-width:13em}
 .thesis .sub{margin-top:36px}
 
-/* family */
-.fam{margin-top:64px;border-top:1px solid var(--hair)}
-.fam details{border-bottom:1px solid var(--hair)}
-.fam summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(200px,1.1fr) 2fr auto 28px;gap:24px;align-items:center;padding:26px 0}
-.fam summary::-webkit-details-marker{display:none}
-.fam .id{font-size:clamp(18px,1.7vw,22px)}
-.fam .job{color:var(--lichen)}
-.fam summary:hover .job{color:var(--mist)}
+/* lineup console */
+.base{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;color:var(--lichen);font-size:15px}
+.base b{display:block;color:var(--mist);font-weight:600;font-size:17px;margin-top:2px}
+.lu{margin-top:56px;display:grid;grid-template-columns:minmax(250px,1fr) 2.3fr;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.lu [role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--hair)}
+.lu [role=tab]{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;padding:21px 24px 21px 0;border-bottom:1px solid var(--hair)}
+.lu [role=tab]:last-child{border-bottom:0}
+.lu [role=tab] .id{display:block;font-size:20px;color:var(--lichen);transition:color .2s}
+.lu [role=tab] small{display:block;font-size:14px;color:var(--lichen);opacity:.75;margin-top:3px}
+.lu [role=tab]:hover .id,.lu [role=tab][aria-selected=true] .id{color:var(--mist)}
+.lu [role=tab][aria-selected=true]::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:3px;background:var(--lime)}
+.lu [role=tab]:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.panel{padding:44px 0 44px clamp(28px,4.5vw,72px)}
+.panel .head{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
+.glyph{width:clamp(76px,8vw,112px);height:auto;flex:none}
+.glyph rect{transform-box:fill-box;transform-origin:center;animation:pop .32s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.panel h3{font-family:Plex,ui-monospace,monospace;font-weight:500;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.03em;line-height:1}
+.panel .job{color:var(--lichen);margin-top:16px;max-width:36em}
+.ask{margin-top:32px;background:var(--moss);border:1px solid var(--hair);border-radius:16px;padding:20px 24px 22px}
+.ask span{display:block;font-size:14px;color:var(--lichen);margin-bottom:6px}
+.ask p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--mist)}
+.facts{display:grid;grid-template-columns:1.7fr 1fr;gap:20px 36px;margin-top:30px}
+.facts dt{font-size:14px;color:var(--lichen)}
+.facts dd{margin-top:6px;font-size:16px;line-height:1.55}
+.facts code{font-family:Plex,ui-monospace,monospace;font-size:.88em;color:var(--lime)}
+.note{margin-top:22px;font-size:15px;color:var(--lichen);max-width:40em}
+.hf{margin-top:32px;padding-top:20px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:15px;color:var(--lichen)}
 .st{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--lichen);white-space:nowrap}
 .st i{width:9px;height:9px;border:1.5px solid var(--lichen)}
-.st.on{color:var(--mist)}
-.st.on i{background:var(--lime);border-color:var(--lime)}
-.pm{position:relative;width:14px;height:14px;justify-self:end}
-.pm::before,.pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--lichen);transition:transform .25s}
-.pm::after{transform:rotate(90deg)}
-details[open] .pm::after{transform:rotate(0)}
-.fam .more{display:grid;grid-template-columns:minmax(200px,1.1fr) 2fr auto 28px;gap:24px;padding:0 0 30px}
-.fam .more p{grid-column:2/4;color:var(--lichen);max-width:38em}
-.fam .more strong{color:var(--mist);font-weight:600}
-details[open] .more{animation:open .3s ease-out}
-@keyframes open{from{opacity:0;transform:translateY(-6px)}}
 
 /* method */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,44px);margin-top:72px;counter-reset:s}
@@ -132,9 +141,14 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   .top nav a:not(.gh){display:none}
   .hero{min-height:max(720px,100svh)}
   .hero::after{background:linear-gradient(0deg,var(--forest) 0%,var(--forest) 34%,color-mix(in srgb,var(--forest) 55%,transparent) 62%,transparent 100%)}
-  .fam summary{grid-template-columns:1fr auto 20px;gap:14px}
-  .fam .job{grid-column:1/-1;grid-row:2;margin-top:-6px}
-  .fam .more{display:block}
+  .lu{display:block}
+  .lu [role=tablist]{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--hair);scrollbar-width:none}
+  .lu [role=tab]{flex:none;padding:16px 22px 16px 0;border-bottom:0}
+  .lu [role=tab] .id{font-size:17px}
+  .lu [role=tab] small{display:none}
+  .lu [role=tab][aria-selected=true]::after{left:0;right:22px;top:auto;bottom:-1px;width:auto;height:3px}
+  .panel{padding:36px 0 40px}
+  .facts{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr;row-gap:56px}
   .log article{grid-template-columns:1fr;gap:8px}
   .pr{grid-template-columns:1fr}
@@ -142,7 +156,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   .tars{grid-template-columns:1fr;border-radius:20px}
 }
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}details[open] .more{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glyph rect{animation:none}}
 </style>
 </head>
 <body>
@@ -168,46 +182,107 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="w">
     <h1 id="h1" class="display">Small specialists, built to beat bigger generalists.</h1>
-    <p class="lead">Open language models up to ~1B parameters, for code and chat, that run on the hardware you already own: a CPU, a laptop, a phone, a small board.</p>
+    <p class="lead">Mast 1 is our first generation of open specialists: six small models, each trained for one job, from server configs to orbital math. Each one ships only when it passes a test it has never seen, and runs on your own machine.</p>
     <div class="cta">
       <a class="btn p" href="https://huggingface.co/Mast-LLM">Follow on Hugging Face</a>
-      <a class="btn" href="#models">See the Mast family</a>
+      <a class="btn" href="#models">Meet Mast 1</a>
     </div>
   </div>
 </section>
 
 <section class="sec thesis">
   <div class="w">
-    <h2 class="display">AI keeps getting bigger. Tiny models get left behind.</h2>
+    <h2 class="display">AI keeps getting bigger. Small models get left behind.</h2>
     <p class="sub">The big labs race to ever larger models. Small ones ship as an afterthought, if at all. Someone has to build them properly. That&rsquo;s us.</p>
   </div>
 </section>
 
 <section class="sec tight" id="models" aria-labelledby="h-models">
   <div class="w">
-    <h2 id="h-models" class="display">The Mast-1 family</h2>
-    <p class="sub">One shared base, then one specialist per job. Each one is small enough to run on your own machine.</p>
-    <div class="fam">
-      <details>
-        <summary><span class="id">Mast-1-Base</span><span class="job">The shared foundation</span><span class="st on"><i></i>In the works</span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="more"><p>A 564M-parameter model with a 64k-token vocabulary built for English, Portuguese, Python, JavaScript and the shell. Every specialist starts here.</p></div>
-      </details>
-      <details>
-        <summary><span class="id">Mast-1-Coder</span><span class="job">Writes and fixes Python</span><span class="st on"><i></i>In the works</span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="more"><p>Trained on filtered open code and on exercises whose solutions are checked by running them. <strong>Release bar:</strong> beat Qwen3.5-2B-Base and SmolLM2-1.7B on a sealed Python test and on HumanEval.</p></div>
-      </details>
-      <details>
-        <summary><span class="id">Mast-1-Shell</span><span class="job">Terminal commands</span><span class="st"><i></i>Coming soon</span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="more"><p>Turns a plain request into the right terminal command.</p></div>
-      </details>
-      <details>
-        <summary><span class="id">Mast-1-Web</span><span class="job">JavaScript and TypeScript</span><span class="st"><i></i>Coming soon</span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="more"><p>The Coder&rsquo;s sibling for the web stack.</p></div>
-      </details>
-      <details>
-        <summary><span class="id">Mast-1-Chat</span><span class="job">Chat in English and Portuguese</span><span class="st"><i></i>Coming soon</span><span class="pm" aria-hidden="true"></span></summary>
-        <div class="more"><p>A small assistant for everyday conversation, in both languages.</p></div>
-      </details>
+    <h2 id="h-models" class="display">Mast 1. Six specialists, one job each.</h2>
+    <p class="sub">Generalists know a little about everything. Each Mast model knows one thing deeply, and gets checked on it the hard way.</p>
+    <div class="base">
+      <div>Base model<b>Gemma 4 E2B</b></div>
+      <div>Ships as<b>Open weights, GGUF</b></div>
+      <div>Runs on<b>Your own machine</b></div>
+    </div>
+
+    <div class="lu">
+      <div role="tablist" aria-label="Mast 1 models" aria-orientation="vertical">
+        <button role="tab" id="t-server" aria-controls="p-server" aria-selected="true"><span class="id">ServerMast 1</span><small>Servers and infrastructure</small></button>
+        <button role="tab" id="t-cad" aria-controls="p-cad" aria-selected="false"><span class="id">CADMast 1</span><small>Mechanical parts in CadQuery</small></button>
+        <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
+        <button role="tab" id="t-npc" aria-controls="p-npc" aria-selected="false"><span class="id">NPCMast 1</span><small>Game characters</small></button>
+        <button role="tab" id="t-pol" aria-controls="p-pol" aria-selected="false"><span class="id">PoliticalMast 1</span><small>Argument and debate</small></button>
+        <button role="tab" id="t-kerbal" aria-controls="p-kerbal" aria-selected="false"><span class="id">KerbalMast 1</span><small>Mission pilot for Kerbal Space Program</small></button>
+      </div>
+
+      <section class="panel" role="tabpanel" id="p-server" aria-labelledby="t-server" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="server" aria-hidden="true"></svg><h3>ServerMast 1</h3></div>
+        <p class="job">Writes the Docker Compose files, reverse proxy configs, systemd units and firewall rules you need, and reads the logs when something breaks.</p>
+        <div class="ask"><span>Example request</span><p>Put Nextcloud behind Caddy with HTTPS, and restart it if it crashes.</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>Every config has to pass its own validator (<code>docker compose config</code>, <code>caddy validate</code>, <code>nginx -t</code>), then the service has to come up in a sandbox.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes. It trains on tasks a sandbox can grade.</dd></div>
+        </dl>
+        <div class="hf"><span class="id">Mast-LLM/ServerMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-cad" aria-labelledby="t-cad" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="cad" aria-hidden="true"></svg><h3>CADMast 1</h3></div>
+        <p class="job">Turns a plain description of a mechanical part into CadQuery code you can open, edit and send to the printer.</p>
+        <div class="ask"><span>Example request</span><p>A 60 &times; 40 &times; 8 mm mounting plate with four M4 holes, 6 mm in from each corner.</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested size, hole count and volume.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes. Every part it writes can be built and measured.</dd></div>
+        </dl>
+        <div class="hf"><span class="id">Mast-LLM/CADMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-astro" aria-labelledby="t-astro" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="astro" aria-hidden="true"></svg><h3>AstroMast 1</h3></div>
+        <p class="job">Works through orbital mechanics, cosmology and observational math, writes Astropy code, and explains the basics of astronomy clearly.</p>
+        <div class="ask"><span>Example request</span><p>How much &Delta;v does a Hohmann transfer from a 300 km orbit to geostationary take?</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>Numbers are recomputed with Astropy and every piece of code has to run. Explanations are graded by people.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes, on the math.</dd></div>
+        </dl>
+        <div class="hf"><span class="id">Mast-LLM/AstroMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-npc" aria-labelledby="t-npc" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="npc" aria-hidden="true"></svg><h3>NPCMast 1</h3></div>
+        <p class="job">Gives game characters a voice. It reads the persona, state, memory and event, and answers with a line, an emotion and an action your game can use.</p>
+        <div class="ask"><span>Example request</span><p>Persona: a blacksmith who caught you stealing last week. Event: you walk into his shop.</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>The answer has to be valid JSON, with an emotion and an action from the game&rsquo;s list, and stay in character.</dd></div>
+          <div><dt>Practice loop</dt><dd>On the format. Character is graded by people.</dd></div>
+        </dl>
+        <div class="hf"><span class="id">Mast-LLM/NPCMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-pol" aria-labelledby="t-pol" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="pol" aria-hidden="true"></svg><h3>PoliticalMast 1</h3></div>
+        <p class="job">Lays out the strongest case for each side of a political question, spots fallacies and maps how an argument holds together.</p>
+        <div class="ask"><span>Example request</span><p>Give me the strongest case for and against a wealth tax.</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>A fallacy test with an answer key, plus human grading for balance: every side gets its best version.</dd></div>
+          <div><dt>Practice loop</dt><dd>No. People grade this one.</dd></div>
+        </dl>
+        <div class="hf"><span class="id">Mast-LLM/PoliticalMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
+
+      <section class="panel" role="tabpanel" id="p-kerbal" aria-labelledby="t-kerbal" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="kerbal" aria-hidden="true"></svg><h3>KerbalMast 1</h3></div>
+        <p class="job">A mod you can talk to. Tell it where to go and it plans the mission, explains it and flies it: launch, transfers, rendezvous, landing.</p>
+        <div class="ask"><span>Example request</span><p>Take me to the Mun and land near the equator.</p></div>
+        <dl class="facts">
+          <div><dt>How it&rsquo;s checked</dt><dd>Missions run in the real game. Did it get there, and how much &Delta;v did it spend?</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes. It practices in a fast flight simulator.</dd></div>
+        </dl>
+        <p class="note">Flight control stays in proven code; the model plans and talks. It runs in RAM, so your GPU stays on the game. Not affiliated with the makers of Kerbal Space Program.</p>
+        <div class="hf"><span class="id">Mast-LLM/KerbalMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+      </section>
     </div>
   </div>
 </section>
@@ -216,10 +291,10 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   <div class="w">
     <h2 id="h-method" class="display">How a Mast model ships</h2>
     <div class="steps">
-      <div class="step"><svg data-rows="1" aria-hidden="true"></svg><h3>Start from one base</h3><p>Every specialist inherits Mast-1-Base, so the work on the foundation pays off across the whole family.</p></div>
-      <div class="step"><svg data-rows="3" aria-hidden="true"></svg><h3>Teach one job</h3><p>Data is filtered hard and checked by hand. Synthetic code exercises only count when their solutions run and pass.</p></div>
-      <div class="step"><svg data-rows="5" aria-hidden="true"></svg><h3>Test it sealed</h3><p>The test is written before training and never used to tune the model. Every number comes from questions it never saw.</p></div>
-      <div class="step"><svg data-rows="6" aria-hidden="true"></svg><h3>Ship only if it wins</h3><p>A specialist is released only when it beats larger general models at its job.</p></div>
+      <div class="step"><svg data-rows="1" aria-hidden="true"></svg><h3>Write the test first</h3><p>Each model gets a sealed test before any training starts. It is never used to tune the model, so every number comes from questions it never saw.</p></div>
+      <div class="step"><svg data-rows="3" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from Gemma 4 E2B and learns its job from data we filter hard and check by hand.</p></div>
+      <div class="step"><svg data-rows="5" aria-hidden="true"></svg><h3>Let it practice</h3><p>Where a checker exists, the model tries new tasks, the checker grades them, and only what passes feeds the next round. It stops when it stops improving.</p></div>
+      <div class="step"><svg data-rows="6" aria-hidden="true"></svg><h3>Ship only if it passes</h3><p>A specialist is released only when it clears the bar we wrote down before training began.</p></div>
     </div>
   </div>
 </section>
@@ -229,9 +304,19 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     <h2 id="h-latest" class="display">Latest</h2>
     <div class="log">
       <article>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <div><h3>Meet the Mast 1 lineup</h3>
+        <p>Six open specialists on Gemma 4 E2B: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and KerbalMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
+      </article>
+      <article>
+        <time datetime="2026-12-01">Dec 1, 2026</time>
+        <div><h3>Setting a new course</h3>
+        <p>We&rsquo;re building closed AI for an enterprise partner. The project also brings us the compute to train open models.</p></div>
+      </article>
+      <article>
         <time datetime="2026-11-23">Nov 23, 2026</time>
-        <div><h3>Mast-1-Base: a smaller vocabulary, the same quality</h3>
-        <p>We cut Qwen3.5-0.8B-Base&rsquo;s vocabulary from 248k to 64k tokens and recovered it with logit distillation. Perplexity per byte stays within 2.1% of the original on English, Portuguese, Python, JavaScript and shell.</p></div>
+        <div><h3>A smaller vocabulary, the same quality</h3>
+        <p>For our tiny line, we cut Qwen3.5-0.8B-Base&rsquo;s vocabulary from 248k to 64k tokens and recovered it with logit distillation. Perplexity per byte stays within 2.1% of the original on English, Portuguese, Python, JavaScript and shell.</p></div>
       </article>
       <article>
         <time datetime="2026-11-22">Nov 22, 2026</time>
@@ -276,7 +361,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   <div class="w">
     <div class="mark" role="img" aria-label="MastLLM"><svg aria-hidden="true" class="sailsvg"></svg><span aria-hidden="true">mast<b>llm</b></span></div>
     <div class="fl">
-      <span>Tiny language models, built to run anywhere.</span>
+      <span>Small specialist models, built to run on your own machine.</span>
       <nav aria-label="Links">
         <a href="https://github.com/MastLLM">GitHub</a>
         <a href="https://huggingface.co/Mast-LLM">Hugging Face</a>
@@ -397,6 +482,46 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (still) frame(0); }, 120); });
   layout(); requestAnimationFrame(frame);
   document.fonts.ready.then(() => { layout(); if (still) frame(0); });  // the headline width changes once Archivo loads
+
+  // lineup: pixel glyphs in the same token squares as the sail ("#" lime, "o" mist)
+  const GLYPHS = {
+    server: ["#########", "#.o.....#", "#########", ".........", "#########", "#.o.....#", "#########", ".........", "...###..."],
+    cad:    ["#########", "#.#####.#", "#########", "###...###", "###...###", "#########", "#.#####.#", "#########"],
+    astro:  ["........o", "...###...", "..#####..", "oo#####oo", "..#####..", "...###...", "........."],
+    npc:    ["#########", "#.......#", "#.o.o.o.#", "#.......#", "#########", ".##......", ".#......."],
+    pol:    ["....o....", "#########", "#...#...#", "#...#...#", "###.#.###", "....#....", "..#####.."],
+    kerbal: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
+  };
+  function glyph(svg) {
+    const g = GLYPHS[svg.dataset.g]; let s = "", k = 0;
+    g.forEach((row, r) => [...row].forEach((ch, c) => {
+      if (ch !== ".") s += `<rect x="${c * 12}" y="${r * 12}" width="10" height="10" fill="${ch === "o" ? MIST : LIME}" style="animation-delay:${k++ * 16}ms"/>`;
+    }));
+    svg.setAttribute("viewBox", `0 0 ${g[0].length * 12 - 2} 106`);
+    svg.innerHTML = s;
+  }
+  // tabs: arrows, Home and End move between models; the glyph rebuilds each time one opens
+  const tabs = [...document.querySelectorAll(".lu [role=tab]")];
+  function pick(t, focus) {
+    tabs.forEach(x => {
+      const on = x === t, p = document.getElementById(x.getAttribute("aria-controls"));
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; p.hidden = !on;
+      if (on) glyph(p.querySelector(".glyph"));
+    });
+    if (focus) { t.focus(); t.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  }
+  const mobile = matchMedia("(max-width:900px)");
+  const syncOrient = () => tabs[0].parentElement.setAttribute("aria-orientation", mobile.matches ? "horizontal" : "vertical");
+  mobile.addEventListener("change", syncOrient); syncOrient();
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      const to = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : d ? (i + d + tabs.length) % tabs.length : -1;
+      if (to >= 0) { e.preventDefault(); pick(tabs[to], true); }
+    });
+  });
+  pick(tabs[0]);
 })();
 </script>
 </body>
