@@ -202,7 +202,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     <h2 id="h-models" class="display">Mast 1. Six specialists, one job each.</h2>
     <p class="sub">Generalists know a little about everything. Each Mast model knows one thing deeply, and gets checked on it the hard way.</p>
     <div class="base">
-      <div>Base model<b>Gemma 4 E2B</b></div>
+      <div>Base model<b>Mostly Gemma 4 E2B</b></div>
       <div>Ships as<b>Open weights, GGUF</b></div>
       <div>Runs on<b>Your own machine</b></div>
     </div>
@@ -210,11 +210,11 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     <div class="lu">
       <div role="tablist" aria-label="Mast 1 models" aria-orientation="vertical">
         <button role="tab" id="t-server" aria-controls="p-server" aria-selected="true"><span class="id">ServerMast 1</span><small>Servers and infrastructure</small></button>
-        <button role="tab" id="t-cad" aria-controls="p-cad" aria-selected="false"><span class="id">CADMast 1</span><small>Mechanical parts in CadQuery</small></button>
+        <button role="tab" id="t-engine" aria-controls="p-engine" aria-selected="false"><span class="id">EngineMast 1</span><small>3D models for rockets and aircraft</small></button>
         <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
-        <button role="tab" id="t-npc" aria-controls="p-npc" aria-selected="false"><span class="id">NPCMast 1</span><small>Game characters</small></button>
+        <button role="tab" id="t-aero" aria-controls="p-aero" aria-selected="false"><span class="id">AeroMast 1</span><small>Airflow over solid bodies</small></button>
+        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><span class="id">PilotMast 1</span><small>Air combat pilot</small></button>
         <button role="tab" id="t-pol" aria-controls="p-pol" aria-selected="false"><span class="id">PoliticalMast 1</span><small>Argument and debate</small></button>
-        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><span class="id">PilotMast 1</span><small>Spaceflight you can talk to</small></button>
       </div>
 
       <section class="panel" role="tabpanel" id="p-server" aria-labelledby="t-server" tabindex="0">
@@ -228,15 +228,15 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
         <div class="hf"><span class="id">Mast-LLM/ServerMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="p-cad" aria-labelledby="t-cad" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="cad" aria-hidden="true"></svg><h3>CADMast 1</h3></div>
-        <p class="job">Turns a plain description of a mechanical part into CadQuery code you can open, edit and send to the printer.</p>
-        <div class="ask"><span>Example request</span><p>A 60 &times; 40 &times; 8 mm mounting plate with four M4 holes, 6 mm in from each corner.</p></div>
+      <section class="panel" role="tabpanel" id="p-engine" aria-labelledby="t-engine" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="engine" aria-hidden="true"></svg><h3>EngineMast 1</h3></div>
+        <p class="job">Helps engineers build 3D models of rocket and aircraft parts in CadQuery: nozzles, tanks, fins, nose cones, wing ribs and fairings you can open, edit and build on.</p>
+        <div class="ask"><span>Example request</span><p>A bell nozzle with a 40 mm throat, an expansion ratio of 8, 2 mm walls and a bolted mounting flange.</p></div>
         <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested size, hole count and volume.</dd></div>
+          <div><dt>How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested dimensions. Mass, internal volume and center of gravity are measured.</dd></div>
           <div><dt>Practice loop</dt><dd>Yes. Every part it writes can be built and measured.</dd></div>
         </dl>
-        <div class="hf"><span class="id">Mast-LLM/CADMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+        <div class="hf"><span class="id">Mast-LLM/EngineMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
       <section class="panel" role="tabpanel" id="p-astro" aria-labelledby="t-astro" tabindex="0">
@@ -250,15 +250,15 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
         <div class="hf"><span class="id">Mast-LLM/AstroMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="p-npc" aria-labelledby="t-npc" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="npc" aria-hidden="true"></svg><h3>NPCMast 1</h3></div>
-        <p class="job">Gives game characters a voice. It reads the persona, state, memory and event, and answers with a line, an emotion and an action your game can use.</p>
-        <div class="ask"><span>Example request</span><p>Persona: a blacksmith who caught you stealing last week. Event: you walk into his shop.</p></div>
+      <section class="panel" role="tabpanel" id="p-aero" aria-labelledby="t-aero" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="aero" aria-hidden="true"></svg><h3>AeroMast 1</h3></div>
+        <p class="job">Sets up, runs and explains flow analysis over solid bodies: airfoils, wings, fuselages and rockets. Proven solvers crunch the numbers; it picks the method, builds the case and tells you what the results mean.</p>
+        <div class="ask"><span>Example request</span><p>What are the lift and drag of a NACA 2412 at 5&deg; and a Reynolds number of one million? When does it stall?</p></div>
         <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>The answer has to be valid JSON, with an emotion and an action from the game&rsquo;s list, and stay in character.</dd></div>
-          <div><dt>Practice loop</dt><dd>On the format. Character is graded by people.</dd></div>
+          <div><dt>How it&rsquo;s checked</dt><dd>Every case has to run and converge, and the coefficients are compared with published reference data.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes, on the fast methods.</dd></div>
         </dl>
-        <div class="hf"><span class="id">Mast-LLM/NPCMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+        <div class="hf"><span class="id">Mast-LLM/AeroMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
       <section class="panel" role="tabpanel" id="p-pol" aria-labelledby="t-pol" tabindex="0">
@@ -274,14 +274,14 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
 
       <section class="panel" role="tabpanel" id="p-pilot" aria-labelledby="t-pilot" tabindex="0">
         <div class="head"><svg class="glyph" data-g="pilot" aria-hidden="true"></svg><h3>PilotMast 1</h3></div>
-        <p class="job">A pilot you can talk to. It ships with its own small orbital game: tell it where to go and it plans the mission, explains it and flies it. Launch, transfers, rendezvous, landing.</p>
-        <div class="ask"><span>Example request</span><p>Take me to the moon and land near the pole.</p></div>
+        <p class="job">Flies combat aircraft in its own air combat game: intercepts, dogfights, evasive maneuvers, low flying over rough terrain, and a mode where you fly against it.</p>
+        <div class="ask"><span>Example request</span><p>Intercept the bogey at 8 o&rsquo;clock low, then stay on its tail.</p></div>
         <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>Every mission in the game is scored automatically. Did it get there, and how much &Delta;v did it spend? Play it and judge for yourself.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes. It practices in the same simulator that powers the game.</dd></div>
+          <div><dt>How it&rsquo;s checked</dt><dd>The simulator scores every scenario: who won, time to a firing position, terrain strikes and G load.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes. It trains in the same flight simulator that powers the game.</dd></div>
         </dl>
-        <p class="note">Flight control stays in proven code; the model plans and talks. It runs locally, in RAM.</p>
-        <div class="hf"><span class="id">Mast-LLM/PilotMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+        <p class="note">Split-second control runs in tiny, fast models and proven code. We ship whichever setup flies best in testing.</p>
+        <div class="hf"><span class="id">Mast-LLM/PilotMast-1</span><span class="st"><i></i>In design</span></div>
       </section>
     </div>
   </div>
@@ -292,7 +292,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     <h2 id="h-method" class="display">How a Mast model ships</h2>
     <div class="steps">
       <div class="step"><svg data-rows="1" aria-hidden="true"></svg><h3>Write the test first</h3><p>Each model gets a sealed test before any training starts. It is never used to tune the model, so every number comes from questions it never saw.</p></div>
-      <div class="step"><svg data-rows="3" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from Gemma 4 E2B and learns its job from data we filter hard and check by hand.</p></div>
+      <div class="step"><svg data-rows="3" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from a strong open base, Gemma 4 E2B for most, and learns its job from data we filter hard and check by hand.</p></div>
       <div class="step"><svg data-rows="5" aria-hidden="true"></svg><h3>Let it practice</h3><p>Where a checker exists, the model tries new tasks, the checker grades them, and only what passes feeds the next round. It stops when it stops improving.</p></div>
       <div class="step"><svg data-rows="6" aria-hidden="true"></svg><h3>Ship only if it passes</h3><p>A specialist is released only when it clears the bar we wrote down before training began.</p></div>
     </div>
@@ -304,9 +304,14 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     <h2 id="h-latest" class="display">Latest</h2>
     <div class="log">
       <article>
+        <time datetime="2026-12-06">Dec 6, 2026</time>
+        <div><h3>Mast 1 takes to the air</h3>
+        <p>Three new specialists for aerospace: EngineMast builds 3D models of rocket and aircraft parts, AeroMast analyzes airflow over solid bodies, and PilotMast flies combat aircraft in its own air combat game. <a href="#models">Meet the lineup</a></p></div>
+      </article>
+      <article>
         <time datetime="2026-12-02">Dec 2, 2026</time>
         <div><h3>Meet the Mast 1 lineup</h3>
-        <p>Six open specialists on Gemma 4 E2B: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and PilotMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
+        <p>Six open specialists: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and KerbalMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
       </article>
       <article>
         <time datetime="2026-12-01">Dec 1, 2026</time>
@@ -486,11 +491,11 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   // lineup: pixel glyphs in the same token squares as the sail ("#" lime, "o" mist)
   const GLYPHS = {
     server: ["#########", "#.o.....#", "#########", ".........", "#########", "#.o.....#", "#########", ".........", "...###..."],
-    cad:    ["#########", "#.#####.#", "#########", "###...###", "###...###", "#########", "#.#####.#", "#########"],
+    engine: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
     astro:  ["........o", "...###...", "..#####..", "oo#####oo", "..#####..", "...###...", "........."],
-    npc:    ["#########", "#.......#", "#.o.o.o.#", "#.......#", "#########", ".##......", ".#......."],
+    aero:   ["ooooooooo", ".........", "..####...", ".#######.", "#########", ".........", "ooooooooo"],
     pol:    ["....o....", "#########", "#...#...#", "#...#...#", "###.#.###", "....#....", "..#####.."],
-    pilot: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
+    pilot:  ["....#....", "...###...", "#########", ".#######.", "....#....", "....#....", "..#####..", "....#...."],
   };
   function glyph(svg) {
     const g = GLYPHS[svg.dataset.g]; let s = "", k = 0;
