@@ -214,7 +214,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
         <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
         <button role="tab" id="t-npc" aria-controls="p-npc" aria-selected="false"><span class="id">NPCMast 1</span><small>Game characters</small></button>
         <button role="tab" id="t-pol" aria-controls="p-pol" aria-selected="false"><span class="id">PoliticalMast 1</span><small>Argument and debate</small></button>
-        <button role="tab" id="t-kerbal" aria-controls="p-kerbal" aria-selected="false"><span class="id">KerbalMast 1</span><small>Mission pilot for Kerbal Space Program</small></button>
+        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><span class="id">PilotMast 1</span><small>Spaceflight you can talk to</small></button>
       </div>
 
       <section class="panel" role="tabpanel" id="p-server" aria-labelledby="t-server" tabindex="0">
@@ -272,16 +272,16 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
         <div class="hf"><span class="id">Mast-LLM/PoliticalMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
-      <section class="panel" role="tabpanel" id="p-kerbal" aria-labelledby="t-kerbal" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="kerbal" aria-hidden="true"></svg><h3>KerbalMast 1</h3></div>
-        <p class="job">A mod you can talk to. Tell it where to go and it plans the mission, explains it and flies it: launch, transfers, rendezvous, landing.</p>
-        <div class="ask"><span>Example request</span><p>Take me to the Mun and land near the equator.</p></div>
+      <section class="panel" role="tabpanel" id="p-pilot" aria-labelledby="t-pilot" tabindex="0">
+        <div class="head"><svg class="glyph" data-g="pilot" aria-hidden="true"></svg><h3>PilotMast 1</h3></div>
+        <p class="job">A pilot you can talk to. It ships with its own small orbital game: tell it where to go and it plans the mission, explains it and flies it. Launch, transfers, rendezvous, landing.</p>
+        <div class="ask"><span>Example request</span><p>Take me to the moon and land near the pole.</p></div>
         <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>Missions run in the real game. Did it get there, and how much &Delta;v did it spend?</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes. It practices in a fast flight simulator.</dd></div>
+          <div><dt>How it&rsquo;s checked</dt><dd>Every mission in the game is scored automatically. Did it get there, and how much &Delta;v did it spend? Play it and judge for yourself.</dd></div>
+          <div><dt>Practice loop</dt><dd>Yes. It practices in the same simulator that powers the game.</dd></div>
         </dl>
-        <p class="note">Flight control stays in proven code; the model plans and talks. It runs in RAM, so your GPU stays on the game. Not affiliated with the makers of Kerbal Space Program.</p>
-        <div class="hf"><span class="id">Mast-LLM/KerbalMast-1-E2B</span><span class="st"><i></i>In design</span></div>
+        <p class="note">Flight control stays in proven code; the model plans and talks. It runs locally, in RAM.</p>
+        <div class="hf"><span class="id">Mast-LLM/PilotMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
     </div>
   </div>
@@ -306,7 +306,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
       <article>
         <time datetime="2026-12-02">Dec 2, 2026</time>
         <div><h3>Meet the Mast 1 lineup</h3>
-        <p>Six open specialists on Gemma 4 E2B: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and KerbalMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
+        <p>Six open specialists on Gemma 4 E2B: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and PilotMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
       </article>
       <article>
         <time datetime="2026-12-01">Dec 1, 2026</time>
@@ -490,7 +490,7 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
     astro:  ["........o", "...###...", "..#####..", "oo#####oo", "..#####..", "...###...", "........."],
     npc:    ["#########", "#.......#", "#.o.o.o.#", "#.......#", "#########", ".##......", ".#......."],
     pol:    ["....o....", "#########", "#...#...#", "#...#...#", "###.#.###", "....#....", "..#####.."],
-    kerbal: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
+    pilot: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
   };
   function glyph(svg) {
     const g = GLYPHS[svg.dataset.g]; let s = "", k = 0;
