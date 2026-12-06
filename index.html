@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MastLLM — Small specialist models</title>
-<meta name="description" content="MastLLM builds open, small specialist language models, each trained for one job, that run on the hardware you already own.">
-<meta name="theme-color" content="#0F2A1E">
+<meta name="description" content="MastLLM builds small, open specialist AI models for aerospace and science, each trained for one job, that run on the hardware you already own.">
+<meta name="theme-color" content="#040906">
 <meta property="og:title" content="MastLLM — Small specialists, built to beat bigger generalists">
-<meta property="og:description" content="Meet Mast 1: six open specialists, from server configs to orbital math. The team behind openTARS.">
+<meta property="og:description" content="Meet Mast 1: four open specialists for aerospace and science, from rocket parts to orbital math. The team behind openTARS.">
 <meta property="og:image" content="https://mastllm.github.io/og.png">
 <meta property="og:url" content="https://mastllm.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,155 +18,156 @@
 @font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{
-  --forest:#0F2A1E;--moss:#163526;--mist:#E7F0E9;--lichen:#9DB5A6;--hair:#2A4A39;--lime:#B6E33C;
-  --gut:clamp(20px,4vw,48px);--max:1200px;color-scheme:dark
+  --void:#040906;--deep:#08140E;--forest:#0F2A1E;--mist:#E7F0E9;--mute:#97AB9E;
+  --line:rgba(231,240,233,.1);--line2:rgba(231,240,233,.22);--lime:#B6E33C;
+  --gut:clamp(20px,4vw,56px);--max:1320px;color-scheme:dark
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--forest);color:var(--mist);font:400 18px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--void);color:var(--mist);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .w{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.display{font-family:Archivo,Inter,sans-serif;font-stretch:118%;font-weight:760;letter-spacing:-.025em;line-height:1;text-wrap:balance}
-.id{font-family:Plex,ui-monospace,monospace;font-weight:500}
+.display{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:620;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+.lbl{font-family:Plex,ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sub{color:var(--mute);font-size:clamp(17px,1.3vw,19px);max-width:34em;text-wrap:pretty}
 
 /* header */
-.top{position:fixed;inset:0 0 auto;z-index:10;background:color-mix(in srgb,var(--forest) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.scrolled{border-color:var(--hair)}
-.top .w{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.02em}
-.brand b{font-weight:400}
-.top nav{display:flex;align-items:center;gap:30px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--lichen)}
+.top{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+.top.scrolled{background:rgba(4,9,6,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
+.brand svg{width:22px;height:22px}
+.brand b,.mark b{color:var(--lime);font-weight:inherit}
+.top nav{display:flex;align-items:center;gap:28px}
+.top nav a{text-decoration:none;font-size:14px;color:var(--mute);transition:color .2s}
 .top nav a:hover{color:var(--mist)}
-.top nav .gh{color:var(--mist);border:1px solid var(--hair);padding:8px 16px;border-radius:999px}
-.top nav .gh:hover{border-color:var(--lichen)}
+.top nav .gh{color:var(--mist);border:1px solid var(--line2);padding:8px 14px;border-radius:2px}
+.top nav .gh:hover{border-color:var(--mist)}
+@media(max-width:720px){.top nav a:not(.gh){display:none}}
 
-/* hero */
-.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden}
-#field{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,var(--forest) 0%,color-mix(in srgb,var(--forest) 82%,transparent) 38%,transparent 66%),
-             linear-gradient(0deg,var(--forest) 0%,transparent 28%)}
-.hero .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(56px,9vh,112px);pointer-events:none}
-.hero .w>*{pointer-events:auto}
-.hero h1{font-size:clamp(40px,5.3vw,84px);max-width:9em}
-.lead{color:var(--lichen);font-size:clamp(18px,1.6vw,21px);line-height:1.55;margin-top:28px;max-width:29em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--hair);transition:background .2s,border-color .2s}
-.btn:hover{border-color:var(--lichen)}
-.btn.p{background:var(--lime);border-color:var(--lime);color:var(--forest)}
-.btn.p:hover{background:#c6ef55}
+/* hero: live potential flow over an airfoil */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+#flow{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--void) 0%,rgba(4,9,6,.72) 32%,rgba(4,9,6,0) 58%),linear-gradient(0deg,var(--void) 0%,rgba(4,9,6,.55) 30%,rgba(4,9,6,0) 55%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(56px,9vh,112px)}
+.hero h1{font-size:clamp(40px,4.6vw,80px);max-width:9.5em}
+.lead{font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:34em;margin:28px 0 36px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1px solid var(--line2);border-radius:2px;text-decoration:none;font-weight:550;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--mist)}
+.btn.p{background:var(--lime);border-color:var(--lime);color:var(--void)}
+.btn.p:hover{background:var(--mist);border-color:var(--mist)}
+.readout{position:absolute;z-index:2;bottom:clamp(56px,9vh,112px);right:var(--gut);width:264px;padding:12px 16px 14px;border:1px solid var(--line2);background:rgba(4,9,6,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.readout::before,.readout::after{content:"";position:absolute;width:10px;height:10px;border:solid var(--lime)}
+.readout::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.readout::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.ro{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.ro b{font:500 16px/1 Plex,monospace;color:var(--mist);font-variant-numeric:tabular-nums}
+.ro b.l{color:var(--lime)}
+.readout figcaption{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.readout{display:none}.hero .w{padding-top:calc(64px + 52vw)}.hero::before{background:linear-gradient(0deg,var(--void) 0%,rgba(4,9,6,.7) 50%,rgba(4,9,6,0) 75%)}}
 
 /* sections */
-.sec{padding:clamp(88px,13vw,168px) 0;scroll-margin-top:40px}
-.sec.tight{scroll-margin-top:100px}
-.sec.tight{padding-top:0}
-.sec h2{font-size:clamp(34px,4.6vw,64px);max-width:14em}
-.sub{color:var(--lichen);font-size:clamp(18px,1.5vw,20px);margin-top:24px;max-width:36em}
+.sec{padding:clamp(88px,11vw,160px) 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(34px,4.6vw,70px)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:end}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:24px}}
 
-.thesis{border-top:1px solid var(--hair)}
-.thesis h2{font-size:clamp(38px,5.8vw,84px);max-width:13em}
-.thesis .sub{margin-top:36px}
-
-/* lineup console */
-.base{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;color:var(--lichen);font-size:15px}
-.base b{display:block;color:var(--mist);font-weight:600;font-size:17px;margin-top:2px}
-.lu{margin-top:56px;display:grid;grid-template-columns:minmax(250px,1fr) 2.3fr;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.lu [role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--hair)}
-.lu [role=tab]{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;padding:21px 24px 21px 0;border-bottom:1px solid var(--hair)}
-.lu [role=tab]:last-child{border-bottom:0}
-.lu [role=tab] .id{display:block;font-size:20px;color:var(--lichen);transition:color .2s}
-.lu [role=tab] small{display:block;font-size:14px;color:var(--lichen);opacity:.75;margin-top:3px}
-.lu [role=tab]:hover .id,.lu [role=tab][aria-selected=true] .id{color:var(--mist)}
-.lu [role=tab][aria-selected=true]::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:3px;background:var(--lime)}
-.lu [role=tab]:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
-.panel{padding:44px 0 44px clamp(28px,4.5vw,72px)}
-.panel .head{display:flex;gap:clamp(20px,3vw,36px);align-items:center}
-.glyph{width:clamp(76px,8vw,112px);height:auto;flex:none}
-.glyph rect{transform-box:fill-box;transform-origin:center;animation:pop .32s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes pop{from{opacity:0;transform:scale(.2)}}
-.panel h3{font-family:Plex,ui-monospace,monospace;font-weight:500;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.03em;line-height:1}
-.panel .job{color:var(--lichen);margin-top:16px;max-width:36em}
-.ask{margin-top:32px;background:var(--moss);border:1px solid var(--hair);border-radius:16px;padding:20px 24px 22px}
-.ask span{display:block;font-size:14px;color:var(--lichen);margin-bottom:6px}
-.ask p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:var(--mist)}
-.facts{display:grid;grid-template-columns:1.7fr 1fr;gap:20px 36px;margin-top:30px}
-.facts dt{font-size:14px;color:var(--lichen)}
-.facts dd{margin-top:6px;font-size:16px;line-height:1.55}
-.facts code{font-family:Plex,ui-monospace,monospace;font-size:.88em;color:var(--lime)}
-.note{margin-top:22px;font-size:15px;color:var(--lichen);max-width:40em}
-.hf{margin-top:32px;padding-top:20px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:15px;color:var(--lichen)}
-.st{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--lichen);white-space:nowrap}
-.st i{width:9px;height:9px;border:1.5px solid var(--lichen)}
-
-/* method */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,44px);margin-top:72px;counter-reset:s}
-.step svg{display:block;width:72px;height:72px;margin-bottom:28px}
-.step h3{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1.2}
-.step h3::before{counter-increment:s;content:counter(s);display:block;color:var(--lime);font-size:15px;font-stretch:100%;font-weight:600;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.step p{color:var(--lichen);font-size:16px;margin-top:12px}
-
-/* log */
-.log{margin-top:56px;border-top:1px solid var(--hair)}
-.log article{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--hair)}
-.log time{color:var(--lichen);font-size:15px;font-variant-numeric:tabular-nums;padding-top:4px}
-.log h3{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:700;font-size:clamp(21px,2vw,26px);letter-spacing:-.015em;line-height:1.2}
-.log p{color:var(--lichen);margin-top:10px;max-width:40em}
-.log a{color:var(--mist);text-underline-offset:3px;text-decoration-color:var(--hair)}
-.log a:hover{text-decoration-color:var(--lime)}
-
-/* principles */
-.pr{display:grid;grid-template-columns:1fr 1fr;margin-top:64px;border-top:1px solid var(--hair)}
-.pr div{padding:40px 40px 44px 0;border-bottom:1px solid var(--hair)}
-.pr div:nth-child(even){padding-left:40px;border-left:1px solid var(--hair)}
-.pr h3{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:760;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.02em;line-height:1.05}
-.pr p{color:var(--lichen);margin-top:14px}
-
-/* openTARS */
-.tars{background:var(--moss);border-radius:28px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:1.5fr auto;gap:40px;align-items:end}
-.tars h2{font-size:clamp(30px,3.8vw,52px)}
-
-/* footer */
-footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
-.mark{display:flex;align-items:flex-end;gap:.18em;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.04em;line-height:.8;font-size:min(16.5vw,212px);color:var(--mist)}
-.mark b{font-weight:300}
-.mark svg{height:.78em;width:auto;flex:none}
-.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:56px;padding-top:28px;border-top:1px solid var(--hair);color:var(--lichen);font-size:15px}
-.fl nav{display:flex;gap:26px;flex-wrap:wrap}
-.fl a{text-decoration:none}
-.fl a:hover{color:var(--mist)}
-
-@media (max-width:900px){
-  .top nav a:not(.gh){display:none}
-  .hero{min-height:max(720px,100svh)}
-  .hero::after{background:linear-gradient(0deg,var(--forest) 0%,var(--forest) 34%,color-mix(in srgb,var(--forest) 55%,transparent) 62%,transparent 100%)}
-  .lu{display:block}
-  .lu [role=tablist]{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--hair);scrollbar-width:none}
-  .lu [role=tab]{flex:none;padding:16px 22px 16px 0;border-bottom:0}
-  .lu [role=tab] .id{font-size:17px}
-  .lu [role=tab] small{display:none}
-  .lu [role=tab][aria-selected=true]::after{left:0;right:22px;top:auto;bottom:-1px;width:auto;height:3px}
-  .panel{padding:36px 0 40px}
-  .facts{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:56px}
-  .log article{grid-template-columns:1fr;gap:8px}
-  .pr{grid-template-columns:1fr}
-  .pr div,.pr div:nth-child(even){padding:32px 0;border-left:0}
-  .tars{grid-template-columns:1fr;border-radius:20px}
+/* lineup: spec sheets */
+.lu{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+[role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+[role=tab]{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:48px 1fr;gap:2px 16px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);transition:background .2s}
+[role=tab] .mini{grid-row:span 2;width:48px;height:auto;opacity:.6;stroke-width:1.3;transition:opacity .2s}
+[role=tab] .id{font:600 17px/1.2 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em}
+[role=tab] small{font-size:13.5px;line-height:1.35;color:var(--mute)}
+[role=tab]:hover{background:rgba(231,240,233,.03)}
+[role=tab][aria-selected=true]{background:var(--deep)}
+[role=tab][aria-selected=true] .mini{opacity:1}
+[role=tab][aria-selected=true]::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--lime)}
+[role=tab]:focus-visible{outline-offset:-3px}
+.panel{padding:clamp(28px,4vw,56px);background:var(--deep)}
+.panel[hidden]{display:none}
+.phead{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:32px}
+.glyph{width:clamp(170px,18vw,250px);height:auto;flex:none}
+/* line drawings: models and method steps */
+.draw{fill:none;stroke:var(--mist);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.draw .a{stroke:var(--lime)}
+.draw .d{stroke:var(--mute);stroke-dasharray:2 3}
+.draw .da{stroke:var(--lime);stroke-dasharray:2 3;opacity:.75}
+.draw .f{fill:var(--lime);stroke:none}
+.draw text{fill:var(--mute);stroke:none;font:500 6px Plex,monospace;letter-spacing:.04em}
+.mini *{vector-effect:non-scaling-stroke}
+.mini text,.mini .d{display:none}
+.glyph .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.3,.6,.2,1) forwards}
+.glyph .d,.glyph .da,.glyph .f,.glyph text{animation:fade .5s .6s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+.panel h3{font-size:clamp(34px,4vw,60px)}
+.job{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:34em;margin-top:30px;text-wrap:pretty}
+.ask{margin-top:28px;border-left:2px solid var(--lime);padding:2px 0 2px 18px}
+.ask .lbl{display:block;margin-bottom:6px}
+.ask p{font:500 15px/1.55 Plex,monospace}
+.spec{margin-top:36px;border-top:1px solid var(--line2)}
+.spec div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec dt{padding-top:3px}
+.spec dd{font-size:15.5px;line-height:1.55}
+.spec code,.spec .id{font:500 14px/1.5 Plex,monospace}
+.st{display:inline-flex;align-items:center;gap:9px;color:var(--lime)}
+.st i{width:7px;height:7px;background:var(--lime)}
+.note{margin-top:24px;font-size:15px;color:var(--mute);max-width:40em}
+@media(max-width:900px){
+  .lu{grid-template-columns:1fr}
+  [role=tablist]{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  [role=tab]{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line);grid-template-columns:40px auto;padding:18px 20px}
+  [role=tab] .mini{width:40px}
+  [role=tab][aria-selected=true]::before{inset:auto -1px -1px;width:auto;height:3px}
+  .spec div{grid-template-columns:1fr;gap:4px}
+  .phead{flex-direction:column;align-items:flex-start;gap:20px}
 }
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glyph rect{animation:none}}
+
+/* columns: method and principles */
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line2)}
+.cols>div{padding:28px 28px 8px 0}
+.cols>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.cols .lbl{color:var(--lime)}
+.cols svg{display:block;width:44px;height:44px;margin:22px 0 26px;stroke-width:1.25}
+.cols h3{font:600 20px/1.25 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin-bottom:10px}
+.cols p{font-size:15.5px;color:var(--mute)}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div{padding-bottom:36px}.cols>div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+
+/* latest */
+.log{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line2)}
+.log article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.log time{padding-top:5px}
+.log h3{font:600 21px/1.3 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em}
+.log p{color:var(--mute);margin-top:8px;max-width:44em;font-size:16px}
+.log p a{color:var(--mist);text-decoration-color:var(--lime);text-underline-offset:3px}
+@media(max-width:700px){.log article{grid-template-columns:1fr;gap:6px}}
+
+/* openTARS + footer */
+.tars{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.tars h2{font-size:clamp(30px,3.4vw,50px);max-width:15em}
+.tars .sub{margin-top:18px}
+footer{padding:56px 0 64px}
+footer .w{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px;font:600 26px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
+.mark svg{width:30px;height:30px}
+.fl{display:flex;flex-direction:column;align-items:flex-end;gap:14px;color:var(--mute);font-size:14px}
+.fl nav{display:flex;gap:22px;flex-wrap:wrap}
+.fl nav a{text-decoration:none}
+.fl nav a:hover{color:var(--mist)}
+@media(max-width:700px){.fl{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <div class="w">
-    <a class="brand" href="./" aria-label="MastLLM home">
-      <svg width="22" height="22" aria-hidden="true" class="sailsvg"></svg>
-      <span>mast<b>llm</b></span>
-    </a>
+    <a class="brand" href="./" aria-label="MastLLM home"><svg aria-hidden="true" class="sailsvg"></svg><span>mast<b>llm</b></span></a>
     <nav aria-label="Main">
       <a href="#models">Models</a>
       <a href="#method">Method</a>
@@ -179,10 +180,15 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
 
 <main>
 <section class="hero" aria-labelledby="h1">
-  <canvas id="field" aria-hidden="true"></canvas>
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <figure class="readout">
+    <div class="ro"><span class="lbl">Angle of attack</span><b id="ro-a">5.0&deg;</b></div>
+    <div class="ro"><span class="lbl">Lift coefficient</span><b id="ro-cl" class="l">0.00</b></div>
+    <figcaption>Potential flow over a Joukowski airfoil, solved live in your browser. Move your pointer up or down to pitch it.</figcaption>
+  </figure>
   <div class="w">
     <h1 id="h1" class="display">Small specialists, built to beat bigger generalists.</h1>
-    <p class="lead">Mast 1 is our first generation of open specialists: six small models, each trained for one job, from server configs to orbital math. Each one ships only when it passes a test it has never seen, and runs on your own machine.</p>
+    <p class="lead">Mast 1 is our first generation of open specialists: four small models for aerospace and science, each trained for one job, from rocket parts to air combat. Each one ships only when it passes a test it has never seen, and runs on your own machine.</p>
     <div class="cta">
       <a class="btn p" href="https://huggingface.co/Mast-LLM">Follow on Hugging Face</a>
       <a class="btn" href="#models">Meet Mast 1</a>
@@ -190,146 +196,130 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   </div>
 </section>
 
-<section class="sec thesis">
-  <div class="w">
+<section class="sec">
+  <div class="w split">
     <h2 class="display">AI keeps getting bigger. Small models get left behind.</h2>
     <p class="sub">The big labs race to ever larger models. Small ones ship as an afterthought, if at all. Someone has to build them properly. That&rsquo;s us.</p>
   </div>
 </section>
 
-<section class="sec tight" id="models" aria-labelledby="h-models">
+<section class="sec" id="models" aria-labelledby="h-models">
   <div class="w">
-    <h2 id="h-models" class="display">Mast 1. Six specialists, one job each.</h2>
-    <p class="sub">Generalists know a little about everything. Each Mast model knows one thing deeply, and gets checked on it the hard way.</p>
-    <div class="base">
-      <div>Base model<b>Mostly Gemma 4 E2B</b></div>
-      <div>Ships as<b>Open weights, GGUF</b></div>
-      <div>Runs on<b>Your own machine</b></div>
+    <div class="split">
+      <h2 id="h-models" class="display">Mast 1. Four specialists, one job each.</h2>
+      <p class="sub">Generalists know a little about everything. Each Mast model knows one thing deeply, and gets checked on it the hard way.</p>
     </div>
 
     <div class="lu">
       <div role="tablist" aria-label="Mast 1 models" aria-orientation="vertical">
-        <button role="tab" id="t-server" aria-controls="p-server" aria-selected="true"><span class="id">ServerMast 1</span><small>Servers and infrastructure</small></button>
-        <button role="tab" id="t-engine" aria-controls="p-engine" aria-selected="false"><span class="id">EngineMast 1</span><small>3D models for rockets and aircraft</small></button>
-        <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
-        <button role="tab" id="t-aero" aria-controls="p-aero" aria-selected="false"><span class="id">AeroMast 1</span><small>Airflow over solid bodies</small></button>
-        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><span class="id">PilotMast 1</span><small>Air combat pilot</small></button>
-        <button role="tab" id="t-pol" aria-controls="p-pol" aria-selected="false"><span class="id">PoliticalMast 1</span><small>Argument and debate</small></button>
+        <button role="tab" id="t-engine" aria-controls="p-engine" aria-selected="true"><svg class="mini" data-g="engine" aria-hidden="true"></svg><span class="id">EngineMast 1</span><small>3D models for rockets and aircraft</small></button>
+        <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><svg class="mini" data-g="astro" aria-hidden="true"></svg><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
+        <button role="tab" id="t-aero" aria-controls="p-aero" aria-selected="false"><svg class="mini" data-g="aero" aria-hidden="true"></svg><span class="id">AeroMast 1</span><small>Airflow over solid bodies</small></button>
+        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><svg class="mini" data-g="pilot" aria-hidden="true"></svg><span class="id">PilotMast 1</span><small>Air combat pilot</small></button>
       </div>
 
-      <section class="panel" role="tabpanel" id="p-server" aria-labelledby="t-server" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="server" aria-hidden="true"></svg><h3>ServerMast 1</h3></div>
-        <p class="job">Writes the Docker Compose files, reverse proxy configs, systemd units and firewall rules you need, and reads the logs when something breaks.</p>
-        <div class="ask"><span>Example request</span><p>Put Nextcloud behind Caddy with HTTPS, and restart it if it crashes.</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>Every config has to pass its own validator (<code>docker compose config</code>, <code>caddy validate</code>, <code>nginx -t</code>), then the service has to come up in a sandbox.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes. It trains on tasks a sandbox can grade.</dd></div>
-        </dl>
-        <div class="hf"><span class="id">Mast-LLM/ServerMast-1-E2B</span><span class="st"><i></i>In design</span></div>
-      </section>
-
       <section class="panel" role="tabpanel" id="p-engine" aria-labelledby="t-engine" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="engine" aria-hidden="true"></svg><h3>EngineMast 1</h3></div>
+        <div class="phead"><svg class="glyph" data-g="engine" aria-hidden="true"></svg><h3 class="display">EngineMast 1</h3></div>
         <p class="job">Helps engineers build 3D models of rocket and aircraft parts in CadQuery: nozzles, tanks, fins, nose cones, wing ribs and fairings you can open, edit and build on.</p>
-        <div class="ask"><span>Example request</span><p>A bell nozzle with a 40 mm throat, an expansion ratio of 8, 2 mm walls and a bolted mounting flange.</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested dimensions. Mass, internal volume and center of gravity are measured.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes. Every part it writes can be built and measured.</dd></div>
+        <div class="ask"><span class="lbl">Example request</span><p>A bell nozzle with a 40 mm throat, an expansion ratio of 8, 2 mm walls and a bolted mounting flange.</p></div>
+        <dl class="spec">
+          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
+          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested dimensions. Mass, internal volume and center of gravity are measured.</dd></div>
+          <div><dt class="lbl">Practice loop</dt><dd>Yes. Every part it writes can be built and measured.</dd></div>
+          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
+          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/EngineMast-1-E2B</span></dd></div>
+          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
         </dl>
-        <div class="hf"><span class="id">Mast-LLM/EngineMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
       <section class="panel" role="tabpanel" id="p-astro" aria-labelledby="t-astro" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="astro" aria-hidden="true"></svg><h3>AstroMast 1</h3></div>
+        <div class="phead"><svg class="glyph" data-g="astro" aria-hidden="true"></svg><h3 class="display">AstroMast 1</h3></div>
         <p class="job">Works through orbital mechanics, cosmology and observational math, writes Astropy code, and explains the basics of astronomy clearly.</p>
-        <div class="ask"><span>Example request</span><p>How much &Delta;v does a Hohmann transfer from a 300 km orbit to geostationary take?</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>Numbers are recomputed with Astropy and every piece of code has to run. Explanations are graded by people.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes, on the math.</dd></div>
+        <div class="ask"><span class="lbl">Example request</span><p>How much &Delta;v does a Hohmann transfer from a 300 km orbit to geostationary take?</p></div>
+        <dl class="spec">
+          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
+          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>Numbers are recomputed with Astropy and every piece of code has to run. Explanations are graded by people.</dd></div>
+          <div><dt class="lbl">Practice loop</dt><dd>Yes, on the math.</dd></div>
+          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
+          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/AstroMast-1-E2B</span></dd></div>
+          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
         </dl>
-        <div class="hf"><span class="id">Mast-LLM/AstroMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
       <section class="panel" role="tabpanel" id="p-aero" aria-labelledby="t-aero" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="aero" aria-hidden="true"></svg><h3>AeroMast 1</h3></div>
+        <div class="phead"><svg class="glyph" data-g="aero" aria-hidden="true"></svg><h3 class="display">AeroMast 1</h3></div>
         <p class="job">Sets up, runs and explains flow analysis over solid bodies: airfoils, wings, fuselages and rockets. Proven solvers crunch the numbers; it picks the method, builds the case and tells you what the results mean.</p>
-        <div class="ask"><span>Example request</span><p>What are the lift and drag of a NACA 2412 at 5&deg; and a Reynolds number of one million? When does it stall?</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>Every case has to run and converge, and the coefficients are compared with published reference data.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes, on the fast methods.</dd></div>
+        <div class="ask"><span class="lbl">Example request</span><p>What are the lift and drag of a NACA 2412 at 5&deg; and a Reynolds number of one million? When does it stall?</p></div>
+        <dl class="spec">
+          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
+          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>Every case has to run and converge, and the coefficients are compared with published reference data.</dd></div>
+          <div><dt class="lbl">Practice loop</dt><dd>Yes, on the fast methods.</dd></div>
+          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
+          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/AeroMast-1-E2B</span></dd></div>
+          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
         </dl>
-        <div class="hf"><span class="id">Mast-LLM/AeroMast-1-E2B</span><span class="st"><i></i>In design</span></div>
-      </section>
-
-      <section class="panel" role="tabpanel" id="p-pol" aria-labelledby="t-pol" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="pol" aria-hidden="true"></svg><h3>PoliticalMast 1</h3></div>
-        <p class="job">Lays out the strongest case for each side of a political question, spots fallacies and maps how an argument holds together.</p>
-        <div class="ask"><span>Example request</span><p>Give me the strongest case for and against a wealth tax.</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>A fallacy test with an answer key, plus human grading for balance: every side gets its best version.</dd></div>
-          <div><dt>Practice loop</dt><dd>No. People grade this one.</dd></div>
-        </dl>
-        <div class="hf"><span class="id">Mast-LLM/PoliticalMast-1-E2B</span><span class="st"><i></i>In design</span></div>
       </section>
 
       <section class="panel" role="tabpanel" id="p-pilot" aria-labelledby="t-pilot" tabindex="0">
-        <div class="head"><svg class="glyph" data-g="pilot" aria-hidden="true"></svg><h3>PilotMast 1</h3></div>
+        <div class="phead"><svg class="glyph" data-g="pilot" aria-hidden="true"></svg><h3 class="display">PilotMast 1</h3></div>
         <p class="job">Flies combat aircraft in its own air combat game: intercepts, dogfights, evasive maneuvers, low flying over rough terrain, and a mode where you fly against it.</p>
-        <div class="ask"><span>Example request</span><p>Intercept the bogey at 8 o&rsquo;clock low, then stay on its tail.</p></div>
-        <dl class="facts">
-          <div><dt>How it&rsquo;s checked</dt><dd>The simulator scores every scenario: who won, time to a firing position, terrain strikes and G load.</dd></div>
-          <div><dt>Practice loop</dt><dd>Yes. It trains in the same flight simulator that powers the game.</dd></div>
+        <dl class="spec">
+          <div><dt class="lbl">Base model</dt><dd>Chosen in testing: whatever flies best</dd></div>
+          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>The simulator scores every scenario: who won, time to a firing position, terrain strikes and G load.</dd></div>
+          <div><dt class="lbl">Practice loop</dt><dd>Yes. It trains in the same flight simulator that powers the game.</dd></div>
+          <div><dt class="lbl">Ships as</dt><dd>Open weights, with its own game</dd></div>
+          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/PilotMast-1</span></dd></div>
+          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
         </dl>
         <p class="note">Split-second control runs in tiny, fast models and proven code. We ship whichever setup flies best in testing.</p>
-        <div class="hf"><span class="id">Mast-LLM/PilotMast-1</span><span class="st"><i></i>In design</span></div>
       </section>
     </div>
   </div>
 </section>
 
-<section class="sec tight" id="method" aria-labelledby="h-method">
+<section class="sec" id="method" aria-labelledby="h-method">
   <div class="w">
     <h2 id="h-method" class="display">How a Mast model ships</h2>
-    <div class="steps">
-      <div class="step"><svg data-rows="1" aria-hidden="true"></svg><h3>Write the test first</h3><p>Each model gets a sealed test before any training starts. It is never used to tune the model, so every number comes from questions it never saw.</p></div>
-      <div class="step"><svg data-rows="3" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from a strong open base, Gemma 4 E2B for most, and learns its job from data we filter hard and check by hand.</p></div>
-      <div class="step"><svg data-rows="5" aria-hidden="true"></svg><h3>Let it practice</h3><p>Where a checker exists, the model tries new tasks, the checker grades them, and only what passes feeds the next round. It stops when it stops improving.</p></div>
-      <div class="step"><svg data-rows="6" aria-hidden="true"></svg><h3>Ship only if it passes</h3><p>A specialist is released only when it clears the bar we wrote down before training began.</p></div>
+    <div class="cols">
+      <div><span class="lbl">01</span><svg class="draw" data-g="test" aria-hidden="true"></svg><h3>Write the test first</h3><p>Each model gets a sealed test before any training starts. It is never used to tune the model, so every number comes from questions it never saw.</p></div>
+      <div><span class="lbl">02</span><svg class="draw" data-g="teach" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from a strong open base, Gemma 4 E2B for most, and learns its job from data we filter hard and check by hand.</p></div>
+      <div><span class="lbl">03</span><svg class="draw" data-g="practice" aria-hidden="true"></svg><h3>Let it practice</h3><p>Where a checker exists, the model tries new tasks, the checker grades them, and only what passes feeds the next round. It stops when it stops improving.</p></div>
+      <div><span class="lbl">04</span><svg class="draw" data-g="ship" aria-hidden="true"></svg><h3>Ship only if it passes</h3><p>A specialist is released only when it clears the bar we wrote down before training began.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec tight" id="latest" aria-labelledby="h-latest">
+<section class="sec" id="latest" aria-labelledby="h-latest">
   <div class="w">
     <h2 id="h-latest" class="display">Latest</h2>
     <div class="log">
       <article>
-        <time datetime="2026-12-06">Dec 6, 2026</time>
+        <time class="lbl" datetime="2026-12-06">Dec 6, 2026</time>
         <div><h3>Mast 1 takes to the air</h3>
-        <p>Three new specialists for aerospace: EngineMast builds 3D models of rocket and aircraft parts, AeroMast analyzes airflow over solid bodies, and PilotMast flies combat aircraft in its own air combat game. <a href="#models">Meet the lineup</a></p></div>
+        <p>EngineMast builds 3D models of rocket and aircraft parts, AeroMast analyzes airflow over solid bodies, and PilotMast flies combat aircraft in its own air combat game. Together with AstroMast, Mast 1 is now four specialists built for aerospace and science. <a href="#models">Meet the lineup</a></p></div>
       </article>
       <article>
-        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <time class="lbl" datetime="2026-12-02">Dec 2, 2026</time>
         <div><h3>Meet the Mast 1 lineup</h3>
         <p>Six open specialists: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and KerbalMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
       </article>
       <article>
-        <time datetime="2026-12-01">Dec 1, 2026</time>
+        <time class="lbl" datetime="2026-12-01">Dec 1, 2026</time>
         <div><h3>Setting a new course</h3>
         <p>We&rsquo;re building closed AI for an enterprise partner. The project also brings us the compute to train open models.</p></div>
       </article>
       <article>
-        <time datetime="2026-11-23">Nov 23, 2026</time>
+        <time class="lbl" datetime="2026-11-23">Nov 23, 2026</time>
         <div><h3>A smaller vocabulary, the same quality</h3>
         <p>For our tiny line, we cut Qwen3.5-0.8B-Base&rsquo;s vocabulary from 248k to 64k tokens and recovered it with logit distillation. Perplexity per byte stays within 2.1% of the original on English, Portuguese, Python, JavaScript and shell.</p></div>
       </article>
       <article>
-        <time datetime="2026-11-22">Nov 22, 2026</time>
+        <time class="lbl" datetime="2026-11-22">Nov 22, 2026</time>
         <div><h3>The team behind openTARS is now MastLLM</h3>
         <p>Same people, a bigger mission: make tiny models genuinely useful.</p></div>
       </article>
       <article>
-        <time datetime="2026-11-22">Nov 22, 2026</time>
+        <time class="lbl" datetime="2026-11-22">Nov 22, 2026</time>
         <div><h3>openTARS 5.3.5 Tesseract</h3>
         <p>Our desktop assistant gets a cleaner Windows installer and a switchable inference engine. <a href="https://mastllm.github.io/OpenTARS/">Download openTARS</a></p></div>
       </article>
@@ -337,10 +327,10 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   </div>
 </section>
 
-<section class="sec tight" aria-labelledby="h-pr">
+<section class="sec" aria-labelledby="h-pr">
   <div class="w">
     <h2 id="h-pr" class="display">What we stand for</h2>
-    <div class="pr">
+    <div class="cols">
       <div><h3>Local first</h3><p>Your code and your chats stay on your machine.</p></div>
       <div><h3>Open</h3><p>Weights you can download, run and inspect.</p></div>
       <div><h3>Measured</h3><p>Every number comes from a test the model never saw.</p></div>
@@ -349,15 +339,13 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
   </div>
 </section>
 
-<section class="sec tight" id="opentars" aria-labelledby="h-tars">
-  <div class="w">
-    <div class="tars">
-      <div>
-        <h2 id="h-tars" class="display">openTARS keeps going, now as a MastLLM product.</h2>
-        <p class="sub">Our desktop assistant, local by default, on Linux, Windows and macOS.</p>
-      </div>
-      <a class="btn p" href="https://mastllm.github.io/OpenTARS/">Get openTARS</a>
+<section class="sec" id="opentars" aria-labelledby="h-tars">
+  <div class="w tars">
+    <div>
+      <h2 id="h-tars" class="display">openTARS keeps going, now as a MastLLM product.</h2>
+      <p class="sub">Our desktop assistant, local by default, on Linux, Windows and macOS.</p>
     </div>
+    <a class="btn p" href="https://mastllm.github.io/OpenTARS/">Get openTARS</a>
   </div>
 </section>
 </main>
@@ -379,139 +367,218 @@ footer{padding:clamp(80px,10vw,140px) 0 40px;overflow:hidden}
 
 <script>
 (() => {
-  const LIME = "#B6E33C", MIST = "#E7F0E9", HAIR = "#2A4A39", ROWS = [1, 2, 3, 4, 5, 5];
+  const LIME = "#B6E33C", MIST = "#E7F0E9", ROWS = [1, 2, 3, 4, 5, 5];
 
-  // the logo sail as SVG: mast + six rows of token squares; `lit` rows in lime, the rest dim
-  function sail(svg, lit = 6) {
+  // the logo sail as SVG: mast + six rows of token squares
+  function sail(svg) {
     let s = `<rect width="3" height="66" fill="${MIST}"/>`;
     ROWS.forEach((n, r) => { for (let c = 0; c < n; c++)
-      s += `<rect x="${7 + c * 10}" y="${2 + r * 10}" width="8" height="8" fill="${r < lit ? LIME : HAIR}"/>`; });
-    s += `<rect x="57" y="52" width="8" height="8" fill="${lit >= 6 ? MIST : HAIR}"/>`;
+      s += `<rect x="${7 + c * 10}" y="${2 + r * 10}" width="8" height="8" fill="${LIME}"/>`; });
+    s += `<rect x="57" y="52" width="8" height="8" fill="${MIST}"/>`;
     svg.setAttribute("viewBox", "0 0 66 66");
     svg.innerHTML = s;
   }
   document.querySelectorAll(".sailsvg").forEach(e => sail(e));
-  document.querySelectorAll(".step svg").forEach(e => sail(e, +e.dataset.rows));
 
   const top = document.getElementById("top");
   addEventListener("scroll", () => top.classList.toggle("scrolled", scrollY > 8), { passive: true });
 
-  // hero: a field of tokens; the sail assembles token by token, then the next token blinks like a cursor
-  const cv = document.getElementById("field"), ctx = cv.getContext("2d");
+  // hero: inviscid potential flow around a Joukowski airfoil (circle theorem + Kutta condition).
+  // Particles are advected in the physical plane; the airfoil pitches with the pointer.
+  const cv = document.getElementById("flow"), ctx = cv.getContext("2d");
+  const hero = cv.parentElement, roA = document.getElementById("ro-a"), roCl = document.getElementById("ro-cl");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const P = 14, T = 10;                       // tile pitch and size, in CSS px
-  let W, H, cols, rows, heat, sq = [], mast, nxt, t0 = performance.now(), mx = -1e4, my = -1e4, visible = true, streaks = [];
+  const LAM = 1, MX = -0.1, MY = 0.08;                  // ζ-plane circle centre μ; trailing edge at ζ = λ
+  const R = Math.hypot(LAM - MX, MY), R2 = R * R, BETA = Math.atan2(MY, LAM - MX);
+  const foil = [];                                        // outline in the airfoil frame
+  for (let i = 0; i < 160; i++) {
+    const t = i / 160 * 2 * Math.PI, x = MX + R * Math.cos(t), y = MY + R * Math.sin(t), q = x * x + y * y;
+    foil.push([x + LAM * LAM * x / q, y - LAM * LAM * y / q]);
+  }
+  const xs = foil.map(p => p[0]), XL = Math.min(...xs), XT = Math.max(...xs), CHORD = XT - XL, XC = (XL + XT) / 2;
+  const cl = a => 8 * Math.PI * R * Math.sin(a + BETA) / CHORD;   // Kutta–Joukowski: CL = 2Γ/(U c), Γ = 4πUR sin(α+β)
+  let alpha = 5 * Math.PI / 180, aim = null, ca = 1, sa = 0, gam = 0;
+  function setAlpha(a) { alpha = a; ca = Math.cos(a); sa = Math.sin(a); gam = 4 * Math.PI * R * Math.sin(a + BETA); }
 
+  // velocity at world point (x, y) of the display frame (freestream along +x, U = 1); null inside the airfoil
+  function vel(x, y) {
+    const zx = XC + x * ca - y * sa, zy = x * sa + y * ca;   // into the airfoil frame, pitched by α
+    const dx = zx * zx - zy * zy - 4 * LAM * LAM, dy = 2 * zx * zy, m = Math.hypot(dx, dy);
+    let sx = Math.sqrt((m + dx) / 2), sy = Math.sqrt(Math.max(0, (m - dx) / 2)); if (dy < 0) sy = -sy;
+    let px = (zx + sx) / 2, py = (zy + sy) / 2, qx = zx - px, qy = zy - py;  // the two inverse Joukowski roots
+    if ((qx - MX) ** 2 + (qy - MY) ** 2 > (px - MX) ** 2 + (py - MY) ** 2) { px = qx; py = qy; }
+    const ex = px - MX, ey = py - MY, e2 = ex * ex + ey * ey;
+    if (e2 < R2 * 1.0005) return null;
+    const ix = ex / e2, iy = -ey / e2, i2x = ix * ix - iy * iy, i2y = 2 * ix * iy, g = gam / (2 * Math.PI);
+    const wx = ca - R2 * (ca * i2x - sa * i2y) - g * iy, wy = -sa - R2 * (ca * i2y + sa * i2x) + g * ix;  // dw/dζ
+    const p2 = (px * px + py * py) ** 2, kx = 1 - (px * px - py * py) / p2, ky = 2 * px * py / p2;          // dz/dζ
+    const k2 = kx * kx + ky * ky; if (k2 < 1e-9) return [1, 0];
+    const ux = (wx * kx + wy * ky) / k2, uy = -(wy * kx - wx * ky) / k2;   // conj(dw/dz): velocity in the airfoil frame
+    return [ux * ca + uy * sa, -ux * sa + uy * ca];
+  }
+
+  let W, H, S, OX, OY, N, P = [], visible = true, last = 0, hudAt = 0;
+  const sx = x => OX + x * S, sy = y => OY - y * S;
+  const spawn = (p, anywhere) => {
+    p.x = anywhere ? (Math.random() * W - OX) / S : (-OX - 8 - Math.random() * 40) / S;
+    p.y = (OY - Math.random() * H) / S; p.age = 0; p.life = 4 + Math.random() * 7;
+  };
   function layout() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(W / P); rows = Math.ceil(H / P);
-    heat = new Float32Array(cols * rows);
-    // place the sail where the text is not: to its right if it fits, otherwise above it
-    const cb = cv.getBoundingClientRect(), rg = document.createRange();
-    rg.selectNodeContents(h1); const hb = rg.getBoundingClientRect();
-    const textRight = Math.max(hb.right, lead.getBoundingClientRect().right) - cb.left;
-    const textTop = hb.top - cb.top, headRows = 5;
-    const freeCols = cols - Math.ceil((textRight + 48) / P) - 3;
-    let m = [4, 3, 2].find(m => 6 * (m + 1) + 2 <= freeCols), c0, r0;
-    if (m) {
-      const span = 6 * (m + 1);
-      c0 = cols - 3 - span - Math.max(0, Math.round((freeCols - span - 2) / 3));
-      r0 = Math.min(Math.max(headRows, Math.round((textTop + hb.height / 2) / P - span / 2)), rows - span - 3);
-    } else {
-      const freeRows = Math.floor((textTop - 20) / P) - headRows;
-      m = [4, 3, 2].find(m => 6 * (m + 1) + 1 <= freeRows) || 1;
-      c0 = Math.round((hb.left - cb.left) / P) + 2;
-      r0 = Math.max(headRows, Math.floor((textTop - 20) / P) - 6 * (m + 1));
-    }
-    const pitch = m + 1, span = 6 * pitch;
-    sq = []; let k = 0;
-    ROWS.forEach((n, r) => { for (let c = 0; c < n; c++) sq.push({ c: c0 + c * pitch, r: r0 + r * pitch, m, at: 500 + k++ * 75 }); });
-    nxt = { c: c0 + 5 * pitch, r: r0 + 5 * pitch, m, at: 500 + k * 75 + 150 };
-    mast = { c: c0 - 2, r: r0 - 1, len: span + 1 };
+    if (W >= 900) { S = Math.min(W * 0.3, 540) / CHORD; OX = W * 0.72; OY = H * 0.32; }
+    else { S = W * 0.74 / CHORD; OX = W * 0.5; OY = 64 + W * 0.25; }   // sits in the band reserved above the text
+    N = Math.round(Math.min(1800, W * H / 600));
+    P = Array.from({ length: N }, () => { const p = {}; spawn(p, true); return p; });
+    ctx.fillStyle = "#040906"; ctx.fillRect(0, 0, W, H);
   }
 
-  function block(b, color, a) {
-    if (a <= 0) return;
-    ctx.globalAlpha = a; ctx.fillStyle = color;
-    for (let i = 0; i < b.m; i++) for (let j = 0; j < b.m; j++) ctx.fillRect((b.c + i) * P, (b.r + j) * P, T, T);
+  function drawFoil() {
+    ctx.save(); ctx.translate(OX, OY); ctx.rotate(alpha); ctx.scale(S, -S); ctx.translate(-XC, 0);
+    ctx.beginPath(); foil.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
+    ctx.restore();
+    ctx.fillStyle = "#040906"; ctx.fill(); ctx.strokeStyle = MIST; ctx.lineWidth = 1.25; ctx.stroke();
+    // HUD: freestream reference and the chord line, with the angle between them
+    const L = CHORD * S, te = L / 2;
+    ctx.save(); ctx.translate(OX, OY); ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(231,240,233,.35)"; ctx.setLineDash([4, 5]);
+    ctx.beginPath(); ctx.moveTo(-te * 1.25, 0); ctx.lineTo(te * 1.45, 0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.rotate(alpha); ctx.strokeStyle = LIME;
+    ctx.beginPath(); ctx.moveTo(te * 1.02, 0); ctx.lineTo(te * 1.45, 0); ctx.stroke();
+    ctx.rotate(-alpha); ctx.beginPath(); ctx.arc(0, 0, te * 1.32, 0, alpha, alpha < 0); ctx.stroke();
+    ctx.fillStyle = LIME; ctx.font = "500 12px Plex, monospace"; ctx.fillText("α", te * 1.5, (alpha > 0 ? 1 : -1) * te * 0.12 + 4);
+    ctx.restore();
+  }
+  function hud() {
+    roA.textContent = (alpha * 180 / Math.PI).toFixed(1) + "°";
+    roCl.textContent = cl(alpha).toFixed(2);
   }
 
+  const COLORS = ["rgba(231,240,233,.2)", "rgba(231,240,233,.4)", "rgba(182,227,60,.6)", "rgba(182,227,60,.95)"];
   function frame(now) {
-    const t = still ? 1e5 : now - t0;
-    ctx.clearRect(0, 0, W, H);
-    // token streams: short runs light up left to right, like text being generated
-    if (!still && Math.random() < .07) {
-      const r = Math.floor(Math.random() * rows);
-      streaks.push({ r, c: Math.floor(Math.random() * cols * .9), len: 3 + Math.floor(Math.random() * 9), at: t });
+    const dt = Math.min(0.033, (now - (last || now)) / 1000); last = now;
+    const target = aim ?? (5 + 3.5 * Math.sin(now / 4000)) * Math.PI / 180;
+    setAlpha(alpha + (target - alpha) * Math.min(1, dt * 2.5));
+    ctx.fillStyle = "rgba(4,9,6,.045)"; ctx.fillRect(0, 0, W, H);   // fading trails
+    const step = dt * Math.min(Math.max(W * 0.075, 70), 130) / S;
+    const paths = COLORS.map(() => new Path2D());
+    for (const p of P) {
+      const v = vel(p.x, p.y);
+      p.age += dt;
+      if (!v || p.age > p.life || sx(p.x) > W + 10 || sy(p.y) < -10 || sy(p.y) > H + 10) { spawn(p, !v || p.age > p.life ? Math.random() < 0.5 : false); continue; }
+      let sp = Math.hypot(v[0], v[1]); const k = sp > 2.6 ? 2.6 / sp : 1; sp *= k;
+      const nx = p.x + v[0] * k * step, ny = p.y + v[1] * k * step;
+      const b = sp < 0.8 ? 0 : sp < 1.05 ? 1 : sp < 1.35 ? 2 : 3;
+      paths[b].moveTo(sx(p.x), sy(p.y)); paths[b].lineTo(sx(nx), sy(ny));
+      p.x = nx; p.y = ny;
     }
-    streaks = streaks.filter(s => { const i = Math.floor((t - s.at) / 55); if (i < s.len) { const c = s.c + i; if (c < cols) heat[s.r * cols + c] = 1; return true; } return false; });
-    // pointer: tokens near the cursor wake up
-    if (mx > -1e3) {
-      const R = 84, c1 = Math.max(0, Math.floor((mx - R) / P)), c2 = Math.min(cols - 1, Math.ceil((mx + R) / P));
-      const r1 = Math.max(0, Math.floor((my - R) / P)), r2 = Math.min(rows - 1, Math.ceil((my + R) / P));
-      for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) {
-        const d = Math.hypot(c * P + T / 2 - mx, r * P + T / 2 - my);
-        if (d < R) heat[r * cols + c] = Math.max(heat[r * cols + c], (1 - d / R) * .85);
+    ctx.lineWidth = 1.2;
+    paths.forEach((path, i) => { ctx.strokeStyle = COLORS[i]; ctx.stroke(path); });
+    drawFoil();
+    if (now - hudAt > 120) { hud(); hudAt = now; }
+    if (visible) requestAnimationFrame(frame);
+  }
+
+  // reduced motion: draw fixed streamlines once, no animation
+  function staticFlow() {
+    setAlpha(6 * Math.PI / 180);
+    ctx.fillStyle = "#040906"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(231,240,233,.28)"; ctx.lineWidth = 1;
+    const n = Math.round(H / 16), h = 4 / S;
+    for (let i = 0; i <= n; i++) {
+      let x = -OX / S, y = (OY - i * H / n) / S;
+      ctx.beginPath(); ctx.moveTo(sx(x), sy(y));
+      for (let j = 0; j < 4000 && sx(x) < W; j++) {
+        const v = vel(x, y); if (!v) break;
+        const m = Math.hypot(v[0], v[1]) || 1, v2 = vel(x + v[0] / m * h / 2, y + v[1] / m * h / 2); if (!v2) break;
+        const m2 = Math.hypot(v2[0], v2[1]) || 1; x += v2[0] / m2 * h; y += v2[1] / m2 * h;
+        ctx.lineTo(sx(x), sy(y));
       }
+      ctx.stroke();
     }
-    ctx.fillStyle = HAIR;
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      ctx.globalAlpha = .22 + .2 * Math.sin(c * .17 + r * .11 - t * .0009);
-      ctx.fillRect(c * P, r * P, T, T);
-    }
-    ctx.fillStyle = LIME;
-    for (let i = 0; i < heat.length; i++) {
-      const h = heat[i]; if (h < .03) { heat[i] = 0; continue; }
-      ctx.globalAlpha = h * .75; ctx.fillRect((i % cols) * P, Math.floor(i / cols) * P, T, T);
-      if (!still) heat[i] = h * .93;
-    }
-    // the sail
-    const g = Math.min(1, Math.max(0, (t - 150) / 450));
-    ctx.globalAlpha = 1; ctx.fillStyle = MIST;
-    for (let i = 0; i < Math.round(mast.len * g); i++) ctx.fillRect(mast.c * P, (mast.r + i) * P, T, T);
-    sq.forEach(b => block(b, LIME, Math.min(1, (t - b.at) / 160)));
-    const since = t - nxt.at;
-    block(nxt, MIST, since < 0 ? 0 : (still || Math.floor(since / 560) % 2 === 0 ? 1 : .18));
-    ctx.globalAlpha = 1;
-    if (!still && visible) requestAnimationFrame(frame);
+    drawFoil(); hud();
   }
 
-  const hero = cv.parentElement, h1 = document.getElementById("h1"), lead = hero.querySelector(".lead");
-  hero.addEventListener("pointermove", e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
-  hero.addEventListener("pointerleave", () => { mx = my = -1e4; });
-  const wake = on => { const was = visible; visible = on; if (visible && !was && !still) requestAnimationFrame(frame); };
-  new IntersectionObserver(([e]) => wake(e.isIntersecting && !document.hidden)).observe(cv);
-  document.addEventListener("visibilitychange", () => wake(!document.hidden));
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (still) frame(0); }, 120); });
-  layout(); requestAnimationFrame(frame);
-  document.fonts.ready.then(() => { layout(); if (still) frame(0); });  // the headline width changes once Archivo loads
+  hero.addEventListener("pointermove", e => {
+    const b = hero.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+    aim = (12 - 16 * f) * Math.PI / 180;                 // top of the hero pitches up to 12°, bottom down to −4°
+  });
+  hero.addEventListener("pointerleave", () => { aim = null; });
+  const wake = on => { const was = visible; visible = on; if (visible && !was && !still) { last = 0; requestAnimationFrame(frame); } };
+  if (!still) {
+    new IntersectionObserver(([e]) => wake(e.isIntersecting && !document.hidden)).observe(cv);
+    document.addEventListener("visibilitychange", () => wake(!document.hidden));
+  }
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (still) staticFlow(); }, 150); });
+  setAlpha(alpha); layout();
+  if (still) {
+    visible = false; staticFlow();
+    document.querySelector(".readout figcaption").textContent = "Potential flow over a Joukowski airfoil at 6°, solved in your browser.";
+  } else requestAnimationFrame(frame);
 
-  // lineup: pixel glyphs in the same token squares as the sail ("#" lime, "o" mist)
-  const GLYPHS = {
-    server: ["#########", "#.o.....#", "#########", ".........", "#########", "#.o.....#", "#########", ".........", "...###..."],
-    engine: ["....#....", "...###...", "...#o#...", "...###...", "...###...", "..#####..", ".##.#.##.", "....o...."],
-    astro:  ["........o", "...###...", "..#####..", "oo#####oo", "..#####..", "...###...", "........."],
-    aero:   ["ooooooooo", ".........", "..####...", ".#######.", "#########", ".........", "ooooooooo"],
-    pol:    ["....o....", "#########", "#...#...#", "#...#...#", "###.#.###", "....#....", "..#####.."],
-    pilot:  ["....#....", "...###...", "#########", ".#######.", "....#....", "....#....", "..#####..", "....#...."],
+  // line drawings, blueprint style: "a" lime, "d" dashed reference, "f" lime fill
+  function naca(m, p, t, n = 36) {   // NACA 4-digit section, chord 1, cosine spacing
+    const up = [], lo = [];
+    for (let i = 0; i <= n; i++) {
+      const x = (1 - Math.cos(Math.PI * i / n)) / 2;
+      const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+      const k = x < p ? m / p / p : m / (1 - p) ** 2, yc = x < p ? k * (2 * p * x - x * x) : k * (1 - 2 * p + 2 * p * x - x * x);
+      const th = Math.atan(2 * k * (p - x));
+      up.push([x - yt * Math.sin(th), yc + yt * Math.cos(th)]); lo.push([x + yt * Math.sin(th), yc - yt * Math.cos(th)]);
+    }
+    return "M" + [...up.reverse(), ...lo.slice(1)].map(([x, y]) => `${(30 + 100 * x).toFixed(1)} ${(55 - 100 * y).toFixed(1)}`).join("L") + "Z";
+  }
+  const JET = "M12 0L4-2L0-10H-3L-2-2.5H-8L-10-6H-12L-11 0L-12 6H-10L-8 2.5H-2L-3 10H0L4 2Z";   // top view, nose to +x
+  const FIG = "0 0 160 100", ICON = "0 0 44 44";
+  const FIGS = {
+    engine: [FIG, "10 4 140 92", `<path class="d" d="M6 50H156"/>
+      <path d="M20 14H14V86H20Z"/><circle cx="17" cy="19" r="1.4"/><circle cx="17" cy="81" r="1.4"/>
+      <path d="M20 27H47C55.5 27 62 39 70 39C92 39 117 23 138 9L140 12"/>
+      <path d="M20 73H47C55.5 73 62 61 70 61C92 61 117 77 138 91L140 88"/>
+      <path class="a" d="M20 30H48C56 30 62 42 70 42C92 42 118 26 140 12"/>
+      <path class="a" d="M20 70H48C56 70 62 58 70 58C92 58 118 74 140 88"/>
+      <path class="a" d="M70 43.5V56.5M68 46L70 43.5L72 46M68 54L70 56.5L72 54"/>
+      <path class="d" d="M146 12V88M143 12H149M143 88H149"/>
+      <text x="74" y="48">&#216;40</text><text x="149" y="47">&#949;8</text>`],
+    astro: [FIG, "42 2 96 96", `<circle cx="90" cy="50" r="7"/><path class="d" d="M83 50A7 2.4 0 0 0 97 50"/>
+      <circle cx="90" cy="50" r="17"/><circle cx="90" cy="50" r="44"/>
+      <path class="a" d="M107 50A30.5 27.35 0 0 0 46 50"/><path class="a" d="M79.5 20.3L76.5 22.7L79.5 25.1"/>
+      <circle class="f" cx="107" cy="50" r="2"/><circle class="f" cx="46" cy="50" r="2"/>
+      <text x="110" y="59">&#916;v1</text><text x="43" y="59" text-anchor="end">&#916;v2</text>
+      <text x="90" y="77" text-anchor="middle">LEO</text><text x="126" y="12">GEO</text>`],
+    aero: [FIG, "22 14 116 56", `<path class="d" d="M2 12C40 12 60 8 90 10S140 18 158 20M2 26C30 26 50 20 75 21S125 31 158 36M2 66C25 66 45 70 70 70S120 74 158 78M2 82C40 82 60 86 90 86S140 90 158 92"/>
+      <path class="a" d="M2 40C25 40 35 34 60 33S110 42 158 50"/>
+      <path d="${naca(0.02, 0.4, 0.12)}" transform="rotate(5 30 55)"/>
+      <path class="a" d="M56 41V17M53 21L56 17L59 21"/>
+      <text x="61" y="20">L</text><text x="30" y="98">NACA 2412</text><text x="132" y="71">&#945; 5&#176;</text>`],
+    pilot: [FIG, "40 8 104 72", `<path class="d" d="M30 92C60 80 92 54 109.4 35.6"/><path class="da" d="M2 98C18 90 34 80 47.8 70.4"/>
+      <path d="${JET}" transform="translate(120 30) rotate(-28)"/>
+      <path class="a" d="${JET}" transform="translate(58 64) rotate(-32)"/>
+      <circle class="a" cx="120" cy="30" r="16"/><path class="a" d="M120 10V15M120 45V50M100 30H105M135 30H140"/>
+      <text x="96" y="58">TGT</text><text x="70" y="80">PILOTMAST</text>`],
+    test: [ICON, ICON, `<path d="M9 4H27L34 11V40H9Z"/><path d="M27 4V11H34"/><path class="d" d="M14 16H28M14 22H28M14 28H21"/>
+      <circle class="a" cx="30" cy="34" r="7"/><path class="a" d="M27 34L29.5 36.5L33.5 31.5"/>`],
+    teach: [ICON, ICON, `<path d="M4 8H40L26 24V38L18 42V24Z"/><path class="d" d="M10 14H34"/><circle class="f" cx="22" cy="20" r="2.5"/>`],
+    practice: [ICON, ICON, `<path d="M34.5 15A14 14 0 1 0 36 26"/><path d="M36 7V15H28"/><path class="a" d="M16 22L20 26L28 18"/>`],
+    ship: [ICON, ICON, `<path class="d" d="M4 18H40"/><path d="M4 40H40"/><path class="a" d="M5 36L14 30L22 33L31 15L39 9"/><circle class="f" cx="39" cy="9" r="2.5"/>`],
   };
-  function glyph(svg) {
-    const g = GLYPHS[svg.dataset.g]; let s = "", k = 0;
-    g.forEach((row, r) => [...row].forEach((ch, c) => {
-      if (ch !== ".") s += `<rect x="${c * 12}" y="${r * 12}" width="10" height="10" fill="${ch === "o" ? MIST : LIME}" style="animation-delay:${k++ * 16}ms"/>`;
-    }));
-    svg.setAttribute("viewBox", `0 0 ${g[0].length * 12 - 2} 106`);
-    svg.innerHTML = s;
+  function draw(svg, anim) {
+    const [vb, crop, inner] = FIGS[svg.dataset.g];   // crop: tighter frame for the small tab icons
+    svg.setAttribute("viewBox", svg.classList.contains("mini") ? crop : vb); svg.classList.add("draw"); svg.innerHTML = inner;
+    if (anim) svg.querySelectorAll("path:not(.d):not(.da),circle:not(.f)").forEach((e, i) => {
+      e.setAttribute("pathLength", 1); e.classList.add("dr"); e.style.animationDelay = i * 45 + "ms";
+    });
   }
+  document.querySelectorAll(".mini, .cols svg[data-g]").forEach(e => draw(e));
+
   // tabs: arrows, Home and End move between models; the glyph rebuilds each time one opens
   const tabs = [...document.querySelectorAll(".lu [role=tab]")];
   function pick(t, focus) {
     tabs.forEach(x => {
       const on = x === t, p = document.getElementById(x.getAttribute("aria-controls"));
       x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; p.hidden = !on;
-      if (on) glyph(p.querySelector(".glyph"));
+      if (on) draw(p.querySelector(".glyph"), !still);
     });
     if (focus) { t.focus(); t.scrollIntoView({ block: "nearest", inline: "nearest" }); }
   }
