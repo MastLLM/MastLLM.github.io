@@ -37,6 +37,40 @@
   .barra i { display: block; height: 100%; background: #B6E33C; }
   .barra.ruim i { background: #e3573c; }
   .barra.aviso i { background: #e3a23c; }
+  /* menu da beta, com a cara do site (marca/mastllm-site/site.css) */
+  @font-face { font-family: Archivo; src: url(/fonts/archivo-var.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  :root { --mata: #0F2A1E; --noite: #07140E; --nevoa: #E7F0E9; --lima: #B6E33C; --fraco: #A9BDB0; --linha: rgb(231 240 233 / .18); --mx: clamp(9px, 2.6vw, 40px); --g: clamp(32px, 7.4vw, 118px); --gd: clamp(20px, 5vw, 80px); }
+  #menu { background: var(--mata); color: var(--nevoa); padding: 0; font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #menu *, #menu *::before { box-sizing: border-box; }
+  #menu a { color: inherit; }
+  #menu :focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+  #menu .topo { position: sticky; top: 0; z-index: 3; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--mata); padding: 0 var(--gd) 0 var(--mx); }
+  #menu .topo a { text-decoration: none; font-weight: 500; }
+  #menu .topo a:not(.casa) { line-height: 64px; } #menu .topo a:not(.casa):hover { box-shadow: inset 0 -3px var(--lima); }
+  #menu .casa { display: flex; align-items: center; gap: 14px; font-size: 1.3rem; font-stretch: 104%; letter-spacing: -.02em; }
+  #menu .casa span { font-weight: 650; } #menu .casa b { font-weight: 400; display: inline; font-size: inherit; margin: 0; }
+  #menu .topo nav { display: flex; gap: clamp(18px, 3vw, 46px); } #menu .topo nav a:last-child { color: var(--fraco); }
+  .marca { width: 30px; height: 30px; flex: none; } .pano { fill: var(--lima); }
+  #menu .corpo { position: relative; padding: clamp(32px, 5vw, 72px) var(--gd) clamp(64px, 8vw, 120px) var(--g); min-height: calc(100vh - 64px); }
+  #menu .corpo::before { content: ""; position: absolute; left: var(--mx); top: 0; bottom: 0; width: 3px; background: currentColor; }
+  #menu h1 { color: inherit; max-width: none; margin: 0; font-size: clamp(2.6rem, 7vw, 6.4rem); font-weight: 600; font-stretch: 110%; letter-spacing: -.032em; line-height: 1; text-wrap: balance; }
+  #menu .lead { margin: 22px 0 0; max-width: 46ch; font-size: clamp(1.1rem, 1.4vw, 1.35rem); line-height: 1.42; }
+  #menu .aviso { margin: 16px 0 0; color: var(--lima); font-weight: 600; } #menu .aviso:empty { display: none; }
+  #cards { max-width: none; margin: clamp(32px, 4vw, 56px) 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px); }
+  .card.lado { flex-direction: column; min-height: 0; background: none; border: 0; border-radius: 0; overflow: visible; font: inherit; }
+  .card.lado .foto { flex: none; aspect-ratio: 16 / 9; background: var(--noite); overflow: hidden; } .card.lado img { transition: transform .35s; }
+  .card.lado .txt { align-self: stretch; padding: 14px 0 0; border-top: 3px solid transparent; transition: border-color .15s; }
+  .card.lado b { color: inherit; font-size: 1.35rem; font-weight: 600; font-stretch: 106%; letter-spacing: -.015em; line-height: 1.15; margin: 0 0 8px; }
+  .card.lado span.d { color: var(--fraco); font-size: .95rem; line-height: 1.5; display: block; }
+  .card.lado:hover .txt, .card.lado:focus-visible .txt { border-top-color: var(--lima); } .card.lado:hover img { transform: scale(1.03); }
+  #menu h2 { margin: clamp(48px, 6vw, 88px) 0 18px; font-size: 1.5rem; font-weight: 600; font-stretch: 106%; letter-spacing: -.015em; }
+  #menu .teclas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 28px; margin: 0; }
+  #menu .teclas div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--linha); } #menu .teclas dt { font-weight: 600; } #menu .teclas dd { margin: 0; color: var(--fraco); }
+  #menu .dados { display: flex; gap: 14px; align-items: flex-start; margin-top: 40px; max-width: 68ch; font-size: .95rem; line-height: 1.5; color: var(--fraco); cursor: pointer; } #menu .dados input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--lima); } #menu .dados strong { color: var(--nevoa); font-weight: 600; }
+  #tela { font-family: Archivo, system-ui, sans-serif; background: rgb(7 20 14 / .86); font-size: 1.0625rem; line-height: 1.55; }
+  #tela h1 { color: var(--nevoa); font-size: clamp(3rem, 9vw, 8rem); font-weight: 600; font-stretch: 110%; letter-spacing: -.032em; line-height: 1; margin: 0 0 20px; } #tela h1::first-letter { text-transform: uppercase; } #tela p { color: var(--fraco); } #tela p:last-child { color: var(--lima); font-weight: 600; }
+  @media (max-width: 900px) { #cards { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { #cards { grid-template-columns: 1fr; } #menu .topo nav a:first-child { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .card.lado img { transition: none; } }
 </style>
 <script type="importmap">{"imports":{"three":"/pilotmast/play/three/three.module.js","three/addons/":"/pilotmast/play/three/addons/"}}</script>
 </head>
@@ -48,11 +82,32 @@
 <div id="hud"></div>
 <div id="tela" style="display:none"></div>
 <div id="menu">
-  <h1>PilotMast <small style="font-size:.5em;color:#97AB9E">BETA · <a href="/pilotmast/" style="color:inherit">mastllm.com</a></small></h1>
-  <p class="sub" id="carga">loading the simulator (about 15 MB the first time)…</p>
-  <p class="sub" id="toque" hidden style="color:#e3d23c">The beta needs a keyboard and mouse. Open it on a computer.</p>
-  <p class="sub" id="sub">you against a neural network that taught itself to fly, in simulation.<br>pick a mode · mouse aims · A/D roll · W/S throttle · click fires · space missile · C flare · V chaff · B bomb · R restart · M menu · Esc releases the mouse</p>
-  <div id="cards"></div>
+  <header class="topo">
+    <a class="casa" href="/" aria-label="MastLLM, home"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg><span>mast<b>llm</b></span></a>
+    <nav><a href="/pilotmast/">PilotMast</a><a id="idioma" href="/pt/pilotmast/jogar/" lang="en">Português</a></nav>
+  </header>
+  <div class="corpo">
+    <h1>Fly against PilotMast.</h1>
+    <p class="lead">A neural network that taught itself to fight in the air. This is the beta: pick a mode and see if you can beat it.</p>
+    <p class="aviso" id="carga">Loading the simulator, about 15 MB the first time.</p>
+    <p class="aviso" id="toque" hidden>The beta needs a keyboard and mouse. Open it on a computer.</p>
+    <div id="cards"></div>
+    <h2>Controls</h2>
+    <dl class="teclas">
+      <div><dt>Mouse</dt><dd>aim</dd></div>
+      <div><dt>Click</dt><dd>fire guns</dd></div>
+      <div><dt>W / S</dt><dd>throttle</dd></div>
+      <div><dt>A / D</dt><dd>roll</dd></div>
+      <div><dt>Space</dt><dd>missile</dd></div>
+      <div><dt>C</dt><dd>flare</dd></div>
+      <div><dt>V</dt><dd>chaff</dd></div>
+      <div><dt>B</dt><dd>bomb</dd></div>
+      <div><dt>R</dt><dd>restart</dd></div>
+      <div><dt>M</dt><dd>menu</dd></div>
+      <div><dt>Esc</dt><dd>pause</dd></div>
+    </dl>
+    <label class="dados"><input type="checkbox" id="contar" checked><span><strong>Help train PilotMast with my matches.</strong> We save the flight data (moves, shots, result) and the country. No name, no account, no IP address. Uncheck to turn it off.</span></label>
+  </div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -86,7 +141,7 @@ const rastros = new Map();         // id do míssil -> posições three recentes
 function montarCena() {
   cena = criarCena(info.terreno, info.arena);
   // [0] a IA, verde (no 2v2, o seu ala); [1] você (o lado no simulador muda por modo); [2] e [3] os drones cinzas do 2v2.
-  // no 2v2 você é verde como o ala (Enzo, 10/12); a cópia da cor mantém o seu caça: jato() escolhe a forma pelo objeto LIME
+  // no 2v2 você é verde como o ala; a cópia da cor mantém o seu caça: jato() escolhe a forma pelo objeto LIME
   jatos = (info.estado.lados.length > 2 ? [LIME, LIME.clone(), CINZA, CINZA] : [LIME, MIST]).map(c => jato(cena.scene, c));
   window.jatos = jatos;   // para inspecionar pelo console
   restos = jatos.map(j => destrocos(cena.scene, j, cena.altura)); tAbate = jatos.map(() => null);
@@ -162,7 +217,7 @@ function desenharMisseis(e) {
 // ---------- menu ----------
 let LISTA = null;
 async function menu() {
-  gen++; jogando = pausado = false; W.postMessage({ tipo: 'para' }); document.exitPointerLock?.();
+  gen++; jogando = pausado = false; W.postMessage({ tipo: 'sair' }); document.exitPointerLock?.();
   $('tela').style.display = 'none'; $('menu').style.display = 'block';
   $('hud').textContent = $('topo').textContent = $('alerta').textContent = '';
   if (LISTA) return;
@@ -214,8 +269,8 @@ async function comecar() {
 }
 
 const rede = g => W.postMessage({ tipo: 'vai', g });
-// a física roda num worker (Python no navegador); ver worker.js
-const W = new Worker('/pilotmast/play/worker.js?v=a3bbd96e68', { type: 'module' });
+// a física roda num worker (Python no navegador); ver simulador.js
+const W = new Worker('/pilotmast/play/simulador.js?v=843c904887', { type: 'module' });
 let espera = null, falhou = null, pausado = false;
 const novaPartida = (m, g) => new Promise((ok, nao) => {
   if (falhou) return nao(new Error(falhou));
@@ -245,6 +300,12 @@ function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
   $('tela').style.display = 'grid'; $('tela').innerHTML = '<div><h1>paused</h1><p>click to continue · M for the menu</p></div>';
 }
 function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
+// telemetria: a visita é um número sorteado a cada abertura da página, só para juntar as partidas dela
+const visita = crypto.randomUUID();
+const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: '843c904887', idioma: document.documentElement.lang } : null }); };
+try { $('contar').checked = localStorage.contar !== '0'; } catch {}
+$('contar').addEventListener('change', contar); contar();
+$('idioma').addEventListener('click', () => { try { localStorage.idioma = $('idioma').lang.slice(0, 2); } catch {} });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
 const MISSAO = t => Object.entries({"alvo destru\u00eddo e saiu vivo": "target destroyed and got out alive", "alvo destru\u00eddo, mas ": "target destroyed, but ", "alvo de p\u00e9: ": "target still standing: ", "derrubado por SAM": "shot down by a SAM", "derrubado pelo canh\u00e3o antia\u00e9reo": "shot down by AA guns", "derrubado por m\u00edssil do ca\u00e7a": "shot down by the fighter's missile", "derrubado pelo ca\u00e7a": "shot down by the fighter", "bateu no ch\u00e3o": "hit the ground", "saiu da arena": "left the arena", "acabou o tempo": "out of time", "colidiu com o ca\u00e7a": "collided with the fighter", "n\u00e3o saiu": "never got out"}).reduce((s, [a, b]) => s.replace(a, b), t);
 const MOTIVO = { abatido: 'shot down', chao: 'hit the ground', fora: 'left the arena', tempo: 'out of time', colisao: 'collision', violacao: 'error' };

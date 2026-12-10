@@ -9,6 +9,9 @@
     { "pattern": "mastllm.com", "custom_domain": true },
     { "pattern": "www.mastllm.com", "custom_domain": true }
   ],
-  // Só os vídeos passam pelo worker.js; o resto é servido direto, sem limite de acessos
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/midia/*.mp4"] }
+  // Só os vídeos e a telemetria passam pelo worker.js; o resto é servido direto, sem limite de acessos
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/midia/*.mp4", "/api/*"] },
+  // Telemetria da beta do PilotMast
+  "d1_databases": [{ "binding": "DB", "database_name": "pilotmast-telemetria", "database_id": "9e5c0265-0361-4a93-a5e0-a91f46db3d29" }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
 }

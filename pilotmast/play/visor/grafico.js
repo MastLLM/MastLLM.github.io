@@ -62,7 +62,7 @@ const LINHA = `
   float linha2(vec2 p, float w){ vec2 d = fwidth(p), a = abs(fract(p - .5) - .5) / max(d, vec2(1e-6)); float m = max(d.x, d.y);
     return (1. - smoothstep(w - .5, w + .5, min(a.x, a.y))) * (1. - smoothstep(.12, .45, m)); }
   float linha1(float p, float w){ float d = fwidth(p), a = abs(fract(p - .5) - .5) / max(d, 1e-6); return (1. - smoothstep(w - .5, w + .5, a)) * (1. - smoothstep(.12, .45, d)); }`;
-// o chão é preto puro e só as linhas acendem, como uma simulação dentro de um computador (Enzo, 10/12): sem luz, sombra nem névoa
+// o chão é preto puro e só as linhas acendem, como uma simulação dentro de um computador: sem luz, sombra nem névoa
 function chao(scene, altura, raio) {
   const mat = new THREE.ShaderMaterial({ uniforms: { uLime: { value: LIME }, uGrade: { value: GRADE } },
     vertexShader: 'varying vec3 vMundo; void main(){ vMundo = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
