@@ -102,7 +102,7 @@ p{max-width:62ch;text-wrap:pretty}
 .combate.viva canvas{background:none}.combate canvas:active{cursor:grabbing}.combate canvas:focus-visible{outline-offset:-4px}
 .rotulo{position:absolute;left:0;top:0;pointer-events:none;font-size:.875rem;font-weight:600;white-space:nowrap;text-shadow:0 0 6px var(--noite),0 0 2px var(--noite)}.rotulo.pm{color:var(--lima)}
 .sobre{position:absolute;left:var(--g);top:clamp(44px,7vw,100px);pointer-events:none;display:grid;gap:22px;max-width:min(27rem,calc(100% - var(--g) - var(--gd)))}
-.sobre a{pointer-events:auto;text-shadow:none}.sobre p{font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.45;text-shadow:0 0 12px var(--noite)}
+.sobre a{pointer-events:auto;text-shadow:none}.sobre p{font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.45;text-shadow:0 0 12px var(--noite)}.sobre .nota{font-size:.875rem}
 .palco h1,.palco h2{margin-left:-.04em;width:max-content;max-width:100%}.palco h2{font-size:clamp(3rem,9vw,8.6rem)}.palco h1{font-size:clamp(3.2rem,11vw,10.5rem)}
 .painel{position:absolute;left:0;right:0;bottom:0;padding:90px var(--gd) 26px var(--g);pointer-events:none;background:linear-gradient(transparent,rgb(7 20 14/.82) 55%);display:grid;gap:14px}
 .painel dl{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,64px)}
