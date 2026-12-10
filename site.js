@@ -4,7 +4,7 @@ const videos = [...document.querySelectorAll("video[data-src]")], botao = docume
 let tocando = !economia;
 const ver = new Set();
 function aplicar(v) {
-  if (tocando && ver.has(v)) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  if (tocando && ver.has(v)) { if (!v.src) v.src = innerWidth < 820 && v.dataset.movel || v.dataset.src; v.play().catch(() => {}); } else v.pause();
 }
 const olho = new IntersectionObserver(es => es.forEach(e => { ver[e.isIntersecting ? "add" : "delete"](e.target); aplicar(e.target); }), { rootMargin: "200px 0px" });
 videos.forEach(v => olho.observe(v));
