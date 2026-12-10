@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#0F2A1E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MastLLM">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="https://mastllm.github.io/og.png">
+<meta property="og:url" content="https://mastllm.github.io{{aqui}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mastllm.github.io{{aqui}}">
+<link rel="alternate" hreflang="en" href="https://mastllm.github.io{{en}}">
+<link rel="alternate" hreflang="pt-BR" href="https://mastllm.github.io{{pt}}">
+<link rel="alternate" hreflang="x-default" href="https://mastllm.github.io{{en}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+<script>try{var l=localStorage.idioma??(/^pt/i.test(navigator.language)?"pt":"en");if(document.documentElement.lang=="en"&&l=="pt")location.replace("{{pt}}"+location.hash)}catch(e){}</script>
+<script src="/site.js?v=1" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">[[Skip to content||Pular para o conteúdo]]</a>
+<div class="token" aria-hidden="true"></div>
+<header class="topo">
+  <a class="casa" href="{{l:inicio}}" aria-label="[[MastLLM, home||MastLLM, página inicial]]">{{> marca}}<span>mast<b>llm</b></span></a>
+  <button class="abrir" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="[[Main||Principal]]">
+    <a href="{{l:mast1}}" nav>Mast 1</a>
+    <a href="{{l:pilotmast}}" nav>PilotMast</a>
+    <a href="{{l:edimast}}" nav>EdiMast</a>
+    <a href="{{l:empresa}}" nav>[[Company||Empresa]]</a>
+    <a class="idioma" href="{{outra}}" lang="[[pt-BR||en]]" data-idioma="[[pt||en]]">[[Português||English]]</a>
+  </nav>
+</header>
+<main id="conteudo">
+{{corpo}}
+</main>
+<footer class="s noite rodape">
+  <p class="fim">[[Built here.<br>Open to everyone.||Feito aqui.<br>Aberto para todos.]]</p>
+  <div class="mapa">
+    <p class="quem">{{> marca}}<span>[[MastLLM is a Brazilian engineering and artificial intelligence company.||A MastLLM é uma empresa brasileira de engenharia e inteligência artificial.]]</span></p>
+    <ul>
+      <li><a href="{{l:mast1}}">Mast 1</a></li>
+      <li><a href="{{l:pilotmast}}">PilotMast</a></li>
+      <li><a href="{{l:edimast}}">EdiMast</a></li>
+      <li><a href="{{l:empresa}}">[[Company||Empresa]]</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://huggingface.co/Mast-LLM">Hugging Face</a></li>
+      <li><a href="https://github.com/MastLLM">GitHub</a></li>
+      <li><a href="https://www.instagram.com/mast.llm/">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

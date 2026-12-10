@@ -1,8 +1,8 @@
 # MastLLM
 
-Small specialist language models, built to run on your own machine. This repository hosts the MastLLM website: https://mastllm.github.io/
+Website of MastLLM, a Brazilian engineering and artificial intelligence company: https://mastllm.github.io/
 
 - Models: https://huggingface.co/Mast-LLM
-- openTARS, our desktop assistant: https://mastllm.github.io/OpenTARS/
+- The pages are built from `_fonte/` with `python3 _fonte/montar.py` (English at `/`, Portuguese at `/pt/`). Edit the sources, not the generated HTML.
 
-Fonts: Inter and IBM Plex Mono, both under the SIL Open Font License 1.1.
+Font: Archivo, under the SIL Open Font License 1.1.

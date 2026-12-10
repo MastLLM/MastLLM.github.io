@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mast 1: MastLLM’s first family of models</title>
+<meta name="description" content="Four open specialists for aerospace engineering and science: EngineMast, AstroMast, AeroMast and PilotMast.">
+<meta name="theme-color" content="#0F2A1E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MastLLM">
+<meta property="og:title" content="Mast 1: MastLLM’s first family of models">
+<meta property="og:description" content="Four open specialists for aerospace engineering and science: EngineMast, AstroMast, AeroMast and PilotMast.">
+<meta property="og:image" content="https://mastllm.github.io/og.png">
+<meta property="og:url" content="https://mastllm.github.io/mast-1/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mastllm.github.io/mast-1/">
+<link rel="alternate" hreflang="en" href="https://mastllm.github.io/mast-1/">
+<link rel="alternate" hreflang="pt-BR" href="https://mastllm.github.io/pt/mast-1/">
+<link rel="alternate" hreflang="x-default" href="https://mastllm.github.io/mast-1/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+<script>try{var l=localStorage.idioma??(/^pt/i.test(navigator.language)?"pt":"en");if(document.documentElement.lang=="en"&&l=="pt")location.replace("/pt/mast-1/"+location.hash)}catch(e){}</script>
+<script src="/site.js?v=1" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="token" aria-hidden="true"></div>
+<header class="topo">
+  <a class="casa" href="/" aria-label="MastLLM, home"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>mast<b>llm</b></span></a>
+  <button class="abrir" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
+    <a href="/mast-1/" aria-current="page">Mast 1</a>
+    <a href="/pilotmast/">PilotMast</a>
+    <a href="/edimast/">EdiMast</a>
+    <a href="/company/">Company</a>
+    <a class="idioma" href="/pt/mast-1/" lang="pt-BR" data-idioma="pt">Português</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="s noite capa familia">
+  <video muted loop playsinline preload="none" poster="/midia/engine.jpg" data-src="/midia/engine.mp4" aria-hidden="true"></video>
+  <h1>Mast 1</h1>
+  <p class="lead">Four specialists. One trade each. Small enough for your own machine, and open for anyone to inspect.</p>
+  <nav class="atalhos" aria-label="Models"><a href="#engine">EngineMast</a><a href="#astro">AstroMast</a><a href="#aero">AeroMast</a><a href="#pilot">PilotMast</a></nav>
+</section>
+
+<section class="s mata oficio" id="engine">
+  <div class="diz">
+    <h2>EngineMast</h2>
+    <p class="lead">It will help engineers model rocket and aircraft parts: nozzles, tanks, fins, wing ribs, fairings. You describe the part, it writes the CadQuery code.</p>
+    <dl class="ficha"><div><dt>Checked by</dt><dd>The code has to build a valid solid with the dimensions requested.</dd></div><div><dt>Built on</dt><dd>Gemma 4 E2B</dd></div><div><dt>Status</dt><dd>In design</dd></div></dl>
+  </div>
+  <div class="aparelho" data-aparelho="bocal">
+    <svg viewBox="0 0 640 400" role="img" aria-label="Cross-section of a rocket nozzle"></svg>
+    <label>Throat <output data-o="dt"></output><input type="range" data-i="dt" min="20" max="80" value="40"></label>
+    <label>Expansion ratio <output data-o="e"></output><input type="range" data-i="e" min="4" max="30" value="8"></label>
+    <dl class="leitura"><div><dt>Exit diameter</dt><dd data-o="de"></dd></div><div><dt>Bell length</dt><dd data-o="l"></dd></div></dl>
+  </div>
+</section>
+
+<section class="s nevoa oficio" id="astro">
+  <div class="diz">
+    <h2>AstroMast</h2>
+    <p class="lead">Orbital mechanics, cosmology and observational astronomy, with code that runs and explanations anyone can follow.</p>
+    <dl class="ficha"><div><dt>Checked by</dt><dd>Every number is recomputed and every script has to run.</dd></div><div><dt>Built on</dt><dd>Gemma 4 E2B</dd></div><div><dt>Status</dt><dd>In design</dd></div></dl>
+  </div>
+  <div class="aparelho" data-aparelho="orbita">
+    <svg viewBox="0 0 640 400" role="img" aria-label="Transfer orbit from 300 km to the chosen altitude"></svg>
+    <label>Target altitude <output data-o="h"></output><input type="range" data-i="h" min="1000" max="40000" step="1" value="35786"></label>
+    <dl class="leitura"><div><dt>First burn</dt><dd data-o="v1"></dd></div><div><dt>Second burn</dt><dd data-o="v2"></dd></div><div><dt>Transfer time</dt><dd data-o="t"></dd></div></dl>
+  </div>
+</section>
+
+<section class="s noite oficio" id="aero">
+  <div class="diz">
+    <h2>AeroMast</h2>
+    <p class="lead">It will set up, run and explain flow analysis over wings, fuselages and rockets. Proven solvers do the arithmetic. AeroMast picks the method and reads the result.</p>
+    <dl class="ficha"><div><dt>Checked by</dt><dd>The case has to converge and match published reference data.</dd></div><div><dt>Built on</dt><dd>Gemma 4 E2B</dd></div><div><dt>Status</dt><dd>In design</dd></div></dl>
+  </div>
+  <div class="aparelho" data-aparelho="asa">
+    <canvas role="img" aria-label="Air flowing around a wing section"></canvas>
+    <label>Angle of attack <output data-o="a"></output><input type="range" data-i="a" min="-4" max="12" step="0.5" value="5"></label>
+    <dl class="leitura"><div><dt>Lift coefficient</dt><dd data-o="cl"></dd></div></dl>
+  </div>
+</section>
+<p class="aviso noite">The three instruments above are solved by your browser, from textbook equations. They show the kind of problem each model will work on, not a model’s output.</p>
+
+<section class="foto" id="pilot">
+  <video muted loop playsinline preload="none" poster="/midia/piloto.jpg" data-src="/midia/piloto.mp4" aria-hidden="true"></video>
+  <div><h2>PilotMast</h2><p class="lead">Flies fighter jets in our simulator. In training.</p><p><a class="botao" href="/pilotmast/">Meet PilotMast</a></p></div>
+</section>
+
+<section class="s nevoa">
+  <h2>How a Mast model earns its release</h2>
+  <ol class="passos">
+    <li><h3>The test comes first</h3><p>Before any training, we write the exam and the passing grade.</p></li>
+    <li><h3>One trade</h3><p>We start from a strong open base and teach one job, with data checked by hand.</p></li>
+    <li><h3>Practice</h3><p>Where a machine can check the answer, the model practices and learns from what it gets right.</p></li>
+    <li><h3>Release</h3><p>If it passes, it ships with open weights. If it doesn’t, it goes back to the bench.</p></li>
+  </ol>
+</section>
+<script src="/instrumentos.js?v=1" type="module"></script>
+
+</main>
+<footer class="s noite rodape">
+  <p class="fim">Built here.<br>Open to everyone.</p>
+  <div class="mapa">
+    <p class="quem"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>MastLLM is a Brazilian engineering and artificial intelligence company.</span></p>
+    <ul>
+      <li><a href="/mast-1/">Mast 1</a></li>
+      <li><a href="/pilotmast/">PilotMast</a></li>
+      <li><a href="/edimast/">EdiMast</a></li>
+      <li><a href="/company/">Company</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://huggingface.co/Mast-LLM">Hugging Face</a></li>
+      <li><a href="https://github.com/MastLLM">GitHub</a></li>
+      <li><a href="https://www.instagram.com/mast.llm/">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,598 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MastLLM — Small specialist models</title>
-<meta name="description" content="MastLLM builds small, open specialist AI models for aerospace and science, each trained for one job, that run on the hardware you already own.">
-<meta name="theme-color" content="#040906">
-<meta property="og:title" content="MastLLM — Small specialists, built to beat bigger generalists">
-<meta property="og:description" content="Meet Mast 1: four open specialists for aerospace and science, from rocket parts to orbital math. The team behind openTARS.">
+<title>MastLLM: engineering under our own flag</title>
+<meta name="description" content="A Brazilian engineering and AI company building open models and intelligent systems for agriculture, industry and national defense.">
+<meta name="theme-color" content="#0F2A1E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MastLLM">
+<meta property="og:title" content="MastLLM: engineering under our own flag">
+<meta property="og:description" content="A Brazilian engineering and AI company building open models and intelligent systems for agriculture, industry and national defense.">
 <meta property="og:image" content="https://mastllm.github.io/og.png">
 <meta property="og:url" content="https://mastllm.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Archivo;src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Plex;src:url(fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{
-  --void:#040906;--deep:#08140E;--forest:#0F2A1E;--mist:#E7F0E9;--mute:#97AB9E;
-  --line:rgba(231,240,233,.1);--line2:rgba(231,240,233,.22);--lime:#B6E33C;
-  --gut:clamp(20px,4vw,56px);--max:1320px;color-scheme:dark
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--void);color:var(--mist);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.w{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.display{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:620;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
-.lbl{font-family:Plex,ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.sub{color:var(--mute);font-size:clamp(17px,1.3vw,19px);max-width:34em;text-wrap:pretty}
-
-/* header */
-.top{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
-.top.scrolled{background:rgba(4,9,6,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
-.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
-.brand svg{width:22px;height:22px}
-.brand b,.mark b{color:var(--lime);font-weight:inherit}
-.top nav{display:flex;align-items:center;gap:28px}
-.top nav a{text-decoration:none;font-size:14px;color:var(--mute);transition:color .2s}
-.top nav a:hover{color:var(--mist)}
-.top nav .gh{color:var(--mist);border:1px solid var(--line2);padding:8px 14px;border-radius:2px}
-.top nav .gh:hover{border-color:var(--mist)}
-@media(max-width:720px){.top nav a:not(.gh){display:none}}
-
-/* hero: live potential flow over an airfoil */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
-#flow{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg,var(--void) 0%,rgba(4,9,6,.72) 32%,rgba(4,9,6,0) 58%),linear-gradient(0deg,var(--void) 0%,rgba(4,9,6,.55) 30%,rgba(4,9,6,0) 55%)}
-.hero .w{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(56px,9vh,112px)}
-.hero h1{font-size:clamp(40px,4.6vw,80px);max-width:9.5em}
-.lead{font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:34em;margin:28px 0 36px;text-wrap:pretty}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:1px solid var(--line2);border-radius:2px;text-decoration:none;font-weight:550;font-size:15px;transition:background .2s,border-color .2s,color .2s}
-.btn:hover{border-color:var(--mist)}
-.btn.p{background:var(--lime);border-color:var(--lime);color:var(--void)}
-.btn.p:hover{background:var(--mist);border-color:var(--mist)}
-.readout{position:absolute;z-index:2;bottom:clamp(56px,9vh,112px);right:var(--gut);width:264px;padding:12px 16px 14px;border:1px solid var(--line2);background:rgba(4,9,6,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.readout::before,.readout::after{content:"";position:absolute;width:10px;height:10px;border:solid var(--lime)}
-.readout::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-.readout::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-.ro{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
-.ro b{font:500 16px/1 Plex,monospace;color:var(--mist);font-variant-numeric:tabular-nums}
-.ro b.l{color:var(--lime)}
-.readout figcaption{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:10px}
-@media(max-width:900px){.readout{display:none}.hero .w{padding-top:calc(64px + 52vw)}.hero::before{background:linear-gradient(0deg,var(--void) 0%,rgba(4,9,6,.7) 50%,rgba(4,9,6,0) 75%)}}
-
-/* sections */
-.sec{padding:clamp(88px,11vw,160px) 0;border-bottom:1px solid var(--line)}
-.sec h2{font-size:clamp(34px,4.6vw,70px)}
-.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:end}
-@media(max-width:900px){.split{grid-template-columns:1fr;gap:24px}}
-
-/* lineup: spec sheets */
-.lu{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
-[role=tablist]{display:flex;flex-direction:column;border-right:1px solid var(--line)}
-[role=tab]{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:48px 1fr;gap:2px 16px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);transition:background .2s}
-[role=tab] .mini{grid-row:span 2;width:48px;height:auto;opacity:.6;stroke-width:1.3;transition:opacity .2s}
-[role=tab] .id{font:600 17px/1.2 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.01em}
-[role=tab] small{font-size:13.5px;line-height:1.35;color:var(--mute)}
-[role=tab]:hover{background:rgba(231,240,233,.03)}
-[role=tab][aria-selected=true]{background:var(--deep)}
-[role=tab][aria-selected=true] .mini{opacity:1}
-[role=tab][aria-selected=true]::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--lime)}
-[role=tab]:focus-visible{outline-offset:-3px}
-.panel{padding:clamp(28px,4vw,56px);background:var(--deep)}
-.panel[hidden]{display:none}
-.phead{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:32px}
-.glyph{width:clamp(170px,18vw,250px);height:auto;flex:none}
-/* line drawings: models and method steps */
-.draw{fill:none;stroke:var(--mist);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
-.draw .a{stroke:var(--lime)}
-.draw .d{stroke:var(--mute);stroke-dasharray:2 3}
-.draw .da{stroke:var(--lime);stroke-dasharray:2 3;opacity:.75}
-.draw .f{fill:var(--lime);stroke:none}
-.draw text{fill:var(--mute);stroke:none;font:500 6px Plex,monospace;letter-spacing:.04em}
-.mini *{vector-effect:non-scaling-stroke}
-.mini text,.mini .d{display:none}
-.glyph .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.3,.6,.2,1) forwards}
-.glyph .d,.glyph .da,.glyph .f,.glyph text{animation:fade .5s .6s both}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{from{opacity:0}}
-.panel h3{font-size:clamp(34px,4vw,60px)}
-.job{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:34em;margin-top:30px;text-wrap:pretty}
-.ask{margin-top:28px;border-left:2px solid var(--lime);padding:2px 0 2px 18px}
-.ask .lbl{display:block;margin-bottom:6px}
-.ask p{font:500 15px/1.55 Plex,monospace}
-.spec{margin-top:36px;border-top:1px solid var(--line2)}
-.spec div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
-.spec dt{padding-top:3px}
-.spec dd{font-size:15.5px;line-height:1.55}
-.spec code,.spec .id{font:500 14px/1.5 Plex,monospace}
-.st{display:inline-flex;align-items:center;gap:9px;color:var(--lime)}
-.st i{width:7px;height:7px;background:var(--lime)}
-.note{margin-top:24px;font-size:15px;color:var(--mute);max-width:40em}
-@media(max-width:900px){
-  .lu{grid-template-columns:1fr}
-  [role=tablist]{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
-  [role=tab]{flex:0 0 auto;border-bottom:0;border-right:1px solid var(--line);grid-template-columns:40px auto;padding:18px 20px}
-  [role=tab] .mini{width:40px}
-  [role=tab][aria-selected=true]::before{inset:auto -1px -1px;width:auto;height:3px}
-  .spec div{grid-template-columns:1fr;gap:4px}
-  .phead{flex-direction:column;align-items:flex-start;gap:20px}
-}
-
-/* columns: method and principles */
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line2)}
-.cols>div{padding:28px 28px 8px 0}
-.cols>div+div{padding-left:28px;border-left:1px solid var(--line)}
-.cols .lbl{color:var(--lime)}
-.cols svg{display:block;width:44px;height:44px;margin:22px 0 26px;stroke-width:1.25}
-.cols h3{font:600 20px/1.25 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin-bottom:10px}
-.cols p{font-size:15.5px;color:var(--mute)}
-@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div{padding-bottom:36px}.cols>div:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:560px){.cols{grid-template-columns:1fr}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-
-/* latest */
-.log{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line2)}
-.log article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
-.log time{padding-top:5px}
-.log h3{font:600 21px/1.3 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em}
-.log p{color:var(--mute);margin-top:8px;max-width:44em;font-size:16px}
-.log p a{color:var(--mist);text-decoration-color:var(--lime);text-underline-offset:3px}
-@media(max-width:700px){.log article{grid-template-columns:1fr;gap:6px}}
-
-/* openTARS + footer */
-.tars{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.tars h2{font-size:clamp(30px,3.4vw,50px);max-width:15em}
-.tars .sub{margin-top:18px}
-footer{padding:56px 0 64px}
-footer .w{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:12px;font:600 26px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em}
-.mark svg{width:30px;height:30px}
-.fl{display:flex;flex-direction:column;align-items:flex-end;gap:14px;color:var(--mute);font-size:14px}
-.fl nav{display:flex;gap:22px;flex-wrap:wrap}
-.fl nav a{text-decoration:none}
-.fl nav a:hover{color:var(--mist)}
-@media(max-width:700px){.fl{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="canonical" href="https://mastllm.github.io/">
+<link rel="alternate" hreflang="en" href="https://mastllm.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://mastllm.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://mastllm.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+<script>try{var l=localStorage.idioma??(/^pt/i.test(navigator.language)?"pt":"en");if(document.documentElement.lang=="en"&&l=="pt")location.replace("/pt/"+location.hash)}catch(e){}</script>
+<script src="/site.js?v=1" defer></script>
 </head>
 <body>
-
-<header class="top" id="top">
-  <div class="w">
-    <a class="brand" href="./" aria-label="MastLLM home"><svg aria-hidden="true" class="sailsvg"></svg><span>mast<b>llm</b></span></a>
-    <nav aria-label="Main">
-      <a href="#models">Models</a>
-      <a href="#method">Method</a>
-      <a href="#latest">Latest</a>
-      <a href="#opentars">openTARS</a>
-      <a class="gh" href="https://github.com/MastLLM">GitHub</a>
-    </nav>
-  </div>
+<a class="pular" href="#conteudo">Skip to content</a>
+<div class="token" aria-hidden="true"></div>
+<header class="topo">
+  <a class="casa" href="/" aria-label="MastLLM, home"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>mast<b>llm</b></span></a>
+  <button class="abrir" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
+    <a href="/mast-1/">Mast 1</a>
+    <a href="/pilotmast/">PilotMast</a>
+    <a href="/edimast/">EdiMast</a>
+    <a href="/company/">Company</a>
+    <a class="idioma" href="/pt/" lang="pt-BR" data-idioma="pt">Português</a>
+  </nav>
 </header>
-
-<main>
-<section class="hero" aria-labelledby="h1">
-  <canvas id="flow" aria-hidden="true"></canvas>
-  <figure class="readout">
-    <div class="ro"><span class="lbl">Angle of attack</span><b id="ro-a">5.0&deg;</b></div>
-    <div class="ro"><span class="lbl">Lift coefficient</span><b id="ro-cl" class="l">0.00</b></div>
-    <figcaption>Potential flow over a Joukowski airfoil, solved live in your browser. Move your pointer up or down to pitch it.</figcaption>
-  </figure>
-  <div class="w">
-    <h1 id="h1" class="display">Small specialists, built to beat bigger generalists.</h1>
-    <p class="lead">Mast 1 is our first generation of open specialists: four small models for aerospace and science, each trained for one job, from rocket parts to air combat. Each one ships only when it passes a test it has never seen, and runs on your own machine.</p>
-    <div class="cta">
-      <a class="btn p" href="https://huggingface.co/Mast-LLM">Follow on Hugging Face</a>
-      <a class="btn" href="#models">Meet Mast 1</a>
-    </div>
+<main id="conteudo">
+<section class="hero mata">
+  <video muted loop playsinline preload="none" poster="/midia/abertura.jpg" data-src="/midia/abertura.mp4" aria-hidden="true"></video>
+  <div class="veu" aria-hidden="true"></div><div class="ultimo" aria-hidden="true"></div>
+  <h1><span>Under our</span> <span>own flag.</span></h1>
+  <div class="abre">
+    <p>MastLLM is a Brazilian engineering and artificial intelligence company. We build open models and intelligent systems for the country’s agriculture, industry and defense.</p>
+    <p class="acoes"><a class="botao" href="#portfolio">See what we build</a> <button type="button" class="parar" data-tocar="Play video" data-pausar="Pause video" hidden></button></p>
   </div>
 </section>
 
-<section class="sec">
-  <div class="w split">
-    <h2 class="display">AI keeps getting bigger. Small models get left behind.</h2>
-    <p class="sub">The big labs race to ever larger models. Small ones ship as an afterthought, if at all. Someone has to build them properly. That&rsquo;s us.</p>
+<section class="s nevoa manifesto">
+  <div class="escada" style="--c:var(--mata)"></div>
+  <h2>A country that rents its intelligence doesn’t choose its own future.</h2>
+  <div class="texto">
+    <p>Whoever controls a model decides who uses it, what it costs and for how long. Brazil needs technology it can build, understand and keep running on its own.</p>
+    <p>You won’t find another chatbot here. You’ll find models, simulators and systems for the sectors a country can’t outsource.</p>
+    <p><a class="elo" href="/company/">What we stand for</a></p>
   </div>
 </section>
 
-<section class="sec" id="models" aria-labelledby="h-models">
-  <div class="w">
-    <div class="split">
-      <h2 id="h-models" class="display">Mast 1. Four specialists, one job each.</h2>
-      <p class="sub">Generalists know a little about everything. Each Mast model knows one thing deeply, and gets checked on it the hard way.</p>
+<section class="noite palco" id="portfolio">
+  <div class="combate" data-combate>
+  <canvas tabindex="0" role="img" aria-label="3D replay of a simulated dogfight. PilotMast in lime, its opponent in white. Drag, or use the arrow keys, to turn the camera."></canvas>
+  <span class="rotulo pm" hidden>PilotMast</span><span class="rotulo ad" hidden>Opponent</span>
+  <div class="painel">
+    <dl>
+      <div><dt>Altitude</dt><dd data-v="alt">–</dd></div>
+      <div><dt>Speed</dt><dd data-v="vel">–</dd></div>
+      <div><dt>Load</dt><dd data-v="g">–</dd></div>
+      <div><dt>Distance</dt><dd data-v="dist">–</dd></div>
+    </dl>
+    <div class="fita">
+      <button type="button" class="tocar" data-tocar="Play" data-pausar="Pause">Play</button>
+      <input type="range" min="0" max="1000" value="0" aria-label="Moment in the fight">
+      <select aria-label="Camera"><option value="dois">Both aircraft</option><option value="cauda">Behind PilotMast</option><option value="mapa">From above</option></select>
     </div>
+    <p class="nota">Simulated fight recorded during training, December 2026. Drag to look around.</p>
+  </div>
+</div>
+<script src="/combate.js?v=1" type="module"></script>
 
-    <div class="lu">
-      <div role="tablist" aria-label="Mast 1 models" aria-orientation="vertical">
-        <button role="tab" id="t-engine" aria-controls="p-engine" aria-selected="true"><svg class="mini" data-g="engine" aria-hidden="true"></svg><span class="id">EngineMast 1</span><small>3D models for rockets and aircraft</small></button>
-        <button role="tab" id="t-astro" aria-controls="p-astro" aria-selected="false"><svg class="mini" data-g="astro" aria-hidden="true"></svg><span class="id">AstroMast 1</span><small>Astrophysics math</small></button>
-        <button role="tab" id="t-aero" aria-controls="p-aero" aria-selected="false"><svg class="mini" data-g="aero" aria-hidden="true"></svg><span class="id">AeroMast 1</span><small>Airflow over solid bodies</small></button>
-        <button role="tab" id="t-pilot" aria-controls="p-pilot" aria-selected="false"><svg class="mini" data-g="pilot" aria-hidden="true"></svg><span class="id">PilotMast 1</span><small>Air combat pilot</small></button>
-      </div>
-
-      <section class="panel" role="tabpanel" id="p-engine" aria-labelledby="t-engine" tabindex="0">
-        <div class="phead"><svg class="glyph" data-g="engine" aria-hidden="true"></svg><h3 class="display">EngineMast 1</h3></div>
-        <p class="job">Helps engineers build 3D models of rocket and aircraft parts in CadQuery: nozzles, tanks, fins, nose cones, wing ribs and fairings you can open, edit and build on.</p>
-        <div class="ask"><span class="lbl">Example request</span><p>A bell nozzle with a 40 mm throat, an expansion ratio of 8, 2 mm walls and a bolted mounting flange.</p></div>
-        <dl class="spec">
-          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
-          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>The code has to build a valid solid with the requested dimensions. Mass, internal volume and center of gravity are measured.</dd></div>
-          <div><dt class="lbl">Practice loop</dt><dd>Yes. Every part it writes can be built and measured.</dd></div>
-          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
-          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/EngineMast-1-E2B</span></dd></div>
-          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
-        </dl>
-      </section>
-
-      <section class="panel" role="tabpanel" id="p-astro" aria-labelledby="t-astro" tabindex="0">
-        <div class="phead"><svg class="glyph" data-g="astro" aria-hidden="true"></svg><h3 class="display">AstroMast 1</h3></div>
-        <p class="job">Works through orbital mechanics, cosmology and observational math, writes Astropy code, and explains the basics of astronomy clearly.</p>
-        <div class="ask"><span class="lbl">Example request</span><p>How much &Delta;v does a Hohmann transfer from a 300 km orbit to geostationary take?</p></div>
-        <dl class="spec">
-          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
-          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>Numbers are recomputed with Astropy and every piece of code has to run. Explanations are graded by people.</dd></div>
-          <div><dt class="lbl">Practice loop</dt><dd>Yes, on the math.</dd></div>
-          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
-          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/AstroMast-1-E2B</span></dd></div>
-          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
-        </dl>
-      </section>
-
-      <section class="panel" role="tabpanel" id="p-aero" aria-labelledby="t-aero" tabindex="0">
-        <div class="phead"><svg class="glyph" data-g="aero" aria-hidden="true"></svg><h3 class="display">AeroMast 1</h3></div>
-        <p class="job">Sets up, runs and explains flow analysis over solid bodies: airfoils, wings, fuselages and rockets. Proven solvers crunch the numbers; it picks the method, builds the case and tells you what the results mean.</p>
-        <div class="ask"><span class="lbl">Example request</span><p>What are the lift and drag of a NACA 2412 at 5&deg; and a Reynolds number of one million? When does it stall?</p></div>
-        <dl class="spec">
-          <div><dt class="lbl">Base model</dt><dd>Gemma 4 E2B</dd></div>
-          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>Every case has to run and converge, and the coefficients are compared with published reference data.</dd></div>
-          <div><dt class="lbl">Practice loop</dt><dd>Yes, on the fast methods.</dd></div>
-          <div><dt class="lbl">Ships as</dt><dd>Open weights, GGUF</dd></div>
-          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/AeroMast-1-E2B</span></dd></div>
-          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
-        </dl>
-      </section>
-
-      <section class="panel" role="tabpanel" id="p-pilot" aria-labelledby="t-pilot" tabindex="0">
-        <div class="phead"><svg class="glyph" data-g="pilot" aria-hidden="true"></svg><h3 class="display">PilotMast 1</h3></div>
-        <p class="job">Flies combat aircraft in its own air combat game: intercepts, dogfights, evasive maneuvers, low flying over rough terrain, and a mode where you fly against it.</p>
-        <dl class="spec">
-          <div><dt class="lbl">Base model</dt><dd>Chosen in testing: whatever flies best</dd></div>
-          <div><dt class="lbl">How it&rsquo;s checked</dt><dd>The simulator scores every scenario: who won, time to a firing position, terrain strikes and G load.</dd></div>
-          <div><dt class="lbl">Practice loop</dt><dd>Yes. It trains in the same flight simulator that powers the game.</dd></div>
-          <div><dt class="lbl">Ships as</dt><dd>Open weights, with its own game</dd></div>
-          <div><dt class="lbl">Hugging Face</dt><dd><span class="id">Mast-LLM/PilotMast-1</span></dd></div>
-          <div><dt class="lbl">Status</dt><dd><span class="st lbl"><i></i>In design</span></dd></div>
-        </dl>
-        <p class="note">Split-second control runs in tiny, fast models and proven code. We ship whichever setup flies best in testing.</p>
-      </section>
-    </div>
+  <div class="sobre">
+    <h2>PilotMast</h2>
+    <p>An AI that flies fighter jets in simulation. Nobody scripted this fight.</p>
+    <p><a class="botao" href="/pilotmast/">Meet PilotMast</a></p>
   </div>
 </section>
 
-<section class="sec" id="method" aria-labelledby="h-method">
-  <div class="w">
-    <h2 id="h-method" class="display">How a Mast model ships</h2>
-    <div class="cols">
-      <div><span class="lbl">01</span><svg class="draw" data-g="test" aria-hidden="true"></svg><h3>Write the test first</h3><p>Each model gets a sealed test before any training starts. It is never used to tune the model, so every number comes from questions it never saw.</p></div>
-      <div><span class="lbl">02</span><svg class="draw" data-g="teach" aria-hidden="true"></svg><h3>Teach one job</h3><p>Every specialist starts from a strong open base, Gemma 4 E2B for most, and learns its job from data we filter hard and check by hand.</p></div>
-      <div><span class="lbl">03</span><svg class="draw" data-g="practice" aria-hidden="true"></svg><h3>Let it practice</h3><p>Where a checker exists, the model tries new tasks, the checker grades them, and only what passes feeds the next round. It stops when it stops improving.</p></div>
-      <div><span class="lbl">04</span><svg class="draw" data-g="ship" aria-hidden="true"></svg><h3>Ship only if it passes</h3><p>A specialist is released only when it clears the bar we wrote down before training began.</p></div>
-    </div>
+<section class="s mata">
+  <div class="par">
+    <h2>Mast 1</h2>
+    <p class="lead">Our first family of models: four small specialists for aerospace engineering and science, with open weights. Each one learns a single trade.</p>
+  </div>
+  <div class="mosaico">
+    <a class="alto" href="/mast-1/#engine"><video muted loop playsinline preload="none" poster="/midia/engine.jpg" data-src="/midia/engine.mp4" aria-hidden="true"></video><h3>EngineMast</h3><p>Rocket and aircraft parts in 3D</p></a>
+    <a href="/mast-1/#astro"><video muted loop playsinline preload="none" poster="/midia/astro.jpg" data-src="/midia/astro.mp4" aria-hidden="true"></video><h3>AstroMast</h3><p>Orbital mechanics and astrophysics</p></a>
+    <a href="/mast-1/#aero"><video muted loop playsinline preload="none" poster="/midia/aero.jpg" data-src="/midia/aero.mp4" aria-hidden="true"></video><h3>AeroMast</h3><p>Airflow over solid bodies</p></a>
+  </div>
+  <p><a class="elo" href="/mast-1/">Explore the Mast 1 family</a></p>
+</section>
+
+<section class="s nevoa">
+  <div class="par">
+    <h2>EdiMast</h2>
+    <p class="lead">A harvest shouldn’t get stuck in a PDF. EdiMast reads public food tenders and hands cooperatives the data they need to bid.</p>
+  </div>
+  <div class="edital" data-edital>
+  <div class="papel" lang="pt-BR">
+    <p class="tit">CHAMADA PÚBLICA</p>
+    <p>Aquisição de gêneros alimentícios da <mark data-k="prog">agricultura familiar para o PNAE</mark>. As propostas serão recebidas até <mark data-k="prazo">as 9h do dia 12 de março</mark>, na sede da prefeitura.</p>
+    <table>
+      <tr><th>Item</th><th>Produto</th><th>Un.</th><th>Qtd.</th><th>Preço</th></tr>
+      <tr><td>1</td><td><mark data-k="i1">Aipim</mark> descascado, embalado a vácuo</td><td>kg</td><td>800</td><td>6,50</td></tr>
+      <tr><td>2</td><td><mark data-k="i2">Jerimum</mark> de primeira, íntegro</td><td>kg</td><td>450</td><td>4,20</td></tr>
+      <tr><td>3</td><td><mark data-k="i3">Alface</mark> crespa, fresca</td><td>maço</td><td>600</td><td>3,00</td></tr>
+    </table>
+    <p>Os fornecedores deverão apresentar <mark data-k="doc">CAF ativo</mark> e prova de regularidade fiscal.</p>
+  </div>
+  <div class="dados">
+    <dl>
+      <div tabindex="0" data-k="prog"><dt>Program</dt><dd>PNAE</dd></div>
+      <div tabindex="0" data-k="prazo"><dt>Proposals due</dt><dd>March 12, 9:00</dd></div>
+      <div tabindex="0" data-k="i1"><dt>Aipim</dt><dd>Mandioca, 800 kg</dd></div>
+      <div tabindex="0" data-k="i2"><dt>Jerimum</dt><dd>Abóbora, 450 kg</dd></div>
+      <div tabindex="0" data-k="i3"><dt>Alface</dt><dd>Alface, 600 bunches</dd></div>
+      <div tabindex="0" data-k="doc"><dt>Required document</dt><dd>CAF</dd></div>
+    </dl>
+    <p class="nota">Illustrative tender. Point at a field to see where it came from. Regional names for the same crop become one.</p>
+  </div>
+</div>
+
+  <p><a class="elo" href="/edimast/">How EdiMast works</a></p>
+</section>
+
+<section class="s mata">
+  <h2>From the field to national defense.</h2>
+  <div class="frentes">
+    <details name="frente" open><summary>Agriculture</summary>
+      <div><p class="forte">Whoever feeds the country deserves the country’s best technology.</p>
+      <p>Selling to school meal programs means reading long tenders, each in its own format. EdiMast does that reading, so farmers can spend their time on the land.</p></div></details>
+    <details name="frente"><summary>Cooperatives</summary>
+      <div><p class="forte">Those who grow together can compete together.</p>
+      <p>We build EdiMast with Grifo Sistemas, a Brazilian company that makes software for cooperatives. The technology goes where the members already work.</p></div></details>
+    <details name="frente"><summary>Industry</summary>
+      <div><p class="forte">Designed here. Mastered here.</p>
+      <p>EngineMast and AeroMast are being designed to work beside engineers, from the drawing of a part to the analysis of the air around it. National industry grows when Brazilian companies build together.</p></div></details>
+    <details name="frente"><summary>Defense</summary>
+      <div><p class="forte">A country only commands the technology it understands.</p>
+      <p>Brazil needs modern, capable Armed Forces. We want to encourage AI, robotics and autonomous systems developed at home. PilotMast is our research into autonomy, done entirely in simulation.</p></div></details>
   </div>
 </section>
 
-<section class="sec" id="latest" aria-labelledby="h-latest">
-  <div class="w">
-    <h2 id="h-latest" class="display">Latest</h2>
-    <div class="log">
-      <article>
-        <time class="lbl" datetime="2026-12-06">Dec 6, 2026</time>
-        <div><h3>Mast 1 takes to the air</h3>
-        <p>EngineMast builds 3D models of rocket and aircraft parts, AeroMast analyzes airflow over solid bodies, and PilotMast flies combat aircraft in its own air combat game. Together with AstroMast, Mast 1 is now four specialists built for aerospace and science. <a href="#models">Meet the lineup</a></p></div>
-      </article>
-      <article>
-        <time class="lbl" datetime="2026-12-02">Dec 2, 2026</time>
-        <div><h3>Meet the Mast 1 lineup</h3>
-        <p>Six open specialists: ServerMast, CADMast, AstroMast, NPCMast, PoliticalMast and KerbalMast. Each one ships when it passes its sealed test. <a href="#models">See what each one does</a></p></div>
-      </article>
-      <article>
-        <time class="lbl" datetime="2026-12-01">Dec 1, 2026</time>
-        <div><h3>Setting a new course</h3>
-        <p>We&rsquo;re building closed AI for an enterprise partner. The project also brings us the compute to train open models.</p></div>
-      </article>
-      <article>
-        <time class="lbl" datetime="2026-11-23">Nov 23, 2026</time>
-        <div><h3>A smaller vocabulary, the same quality</h3>
-        <p>For our tiny line, we cut Qwen3.5-0.8B-Base&rsquo;s vocabulary from 248k to 64k tokens and recovered it with logit distillation. Perplexity per byte stays within 2.1% of the original on English, Portuguese, Python, JavaScript and shell.</p></div>
-      </article>
-      <article>
-        <time class="lbl" datetime="2026-11-22">Nov 22, 2026</time>
-        <div><h3>The team behind openTARS is now MastLLM</h3>
-        <p>Same people, a bigger mission: make tiny models genuinely useful.</p></div>
-      </article>
-      <article>
-        <time class="lbl" datetime="2026-11-22">Nov 22, 2026</time>
-        <div><h3>openTARS 5.3.5 Tesseract</h3>
-        <p>Our desktop assistant gets a cleaner Windows installer and a switchable inference engine. <a href="https://mastllm.github.io/OpenTARS/">Download openTARS</a></p></div>
-      </article>
-    </div>
+<section class="s lima">
+  <div class="escada" style="--c:var(--mata)"></div>
+  <h2>With the code in hand, nobody has to ask permission.</h2>
+  <div class="texto">
+    <p>The Mast 1 models will ship with open weights, for anyone to download, study, audit and improve. Independence only counts when it can be shared.</p>
+    <p class="acoes"><a class="botao" href="https://huggingface.co/Mast-LLM">Follow on Hugging Face</a> <a class="elo" href="https://github.com/MastLLM">See our GitHub</a></p>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="h-pr">
-  <div class="w">
-    <h2 id="h-pr" class="display">What we stand for</h2>
-    <div class="cols">
-      <div><h3>Local first</h3><p>Your code and your chats stay on your machine.</p></div>
-      <div><h3>Open</h3><p>Weights you can download, run and inspect.</p></div>
-      <div><h3>Measured</h3><p>Every number comes from a test the model never saw.</p></div>
-      <div><h3>Small on purpose</h3><p>Less memory, less power, more places it runs.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="opentars" aria-labelledby="h-tars">
-  <div class="w tars">
-    <div>
-      <h2 id="h-tars" class="display">openTARS keeps going, now as a MastLLM product.</h2>
-      <p class="sub">Our desktop assistant, local by default, on Linux, Windows and macOS.</p>
-    </div>
-    <a class="btn p" href="https://mastllm.github.io/OpenTARS/">Get openTARS</a>
-  </div>
-</section>
 </main>
-
-<footer>
-  <div class="w">
-    <div class="mark" role="img" aria-label="MastLLM"><svg aria-hidden="true" class="sailsvg"></svg><span aria-hidden="true">mast<b>llm</b></span></div>
-    <div class="fl">
-      <span>Small specialist models, built to run on your own machine.</span>
-      <nav aria-label="Links">
-        <a href="https://github.com/MastLLM">GitHub</a>
-        <a href="https://huggingface.co/Mast-LLM">Hugging Face</a>
-        <a href="https://www.instagram.com/mast.llm/">Instagram</a>
-        <a href="mailto:projectopentars@gmail.com">Contact</a>
-      </nav>
-    </div>
+<footer class="s noite rodape">
+  <p class="fim">Built here.<br>Open to everyone.</p>
+  <div class="mapa">
+    <p class="quem"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>MastLLM is a Brazilian engineering and artificial intelligence company.</span></p>
+    <ul>
+      <li><a href="/mast-1/">Mast 1</a></li>
+      <li><a href="/pilotmast/">PilotMast</a></li>
+      <li><a href="/edimast/">EdiMast</a></li>
+      <li><a href="/company/">Company</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://huggingface.co/Mast-LLM">Hugging Face</a></li>
+      <li><a href="https://github.com/MastLLM">GitHub</a></li>
+      <li><a href="https://www.instagram.com/mast.llm/">Instagram</a></li>
+    </ul>
   </div>
 </footer>
-
-<script>
-(() => {
-  const LIME = "#B6E33C", MIST = "#E7F0E9", ROWS = [1, 2, 3, 4, 5, 5];
-
-  // the logo sail as SVG: mast + six rows of token squares
-  function sail(svg) {
-    let s = `<rect width="3" height="66" fill="${MIST}"/>`;
-    ROWS.forEach((n, r) => { for (let c = 0; c < n; c++)
-      s += `<rect x="${7 + c * 10}" y="${2 + r * 10}" width="8" height="8" fill="${LIME}"/>`; });
-    s += `<rect x="57" y="52" width="8" height="8" fill="${MIST}"/>`;
-    svg.setAttribute("viewBox", "0 0 66 66");
-    svg.innerHTML = s;
-  }
-  document.querySelectorAll(".sailsvg").forEach(e => sail(e));
-
-  const top = document.getElementById("top");
-  addEventListener("scroll", () => top.classList.toggle("scrolled", scrollY > 8), { passive: true });
-
-  // hero: inviscid potential flow around a Joukowski airfoil (circle theorem + Kutta condition).
-  // Particles are advected in the physical plane; the airfoil pitches with the pointer.
-  const cv = document.getElementById("flow"), ctx = cv.getContext("2d");
-  const hero = cv.parentElement, roA = document.getElementById("ro-a"), roCl = document.getElementById("ro-cl");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const LAM = 1, MX = -0.1, MY = 0.08;                  // ζ-plane circle centre μ; trailing edge at ζ = λ
-  const R = Math.hypot(LAM - MX, MY), R2 = R * R, BETA = Math.atan2(MY, LAM - MX);
-  const foil = [];                                        // outline in the airfoil frame
-  for (let i = 0; i < 160; i++) {
-    const t = i / 160 * 2 * Math.PI, x = MX + R * Math.cos(t), y = MY + R * Math.sin(t), q = x * x + y * y;
-    foil.push([x + LAM * LAM * x / q, y - LAM * LAM * y / q]);
-  }
-  const xs = foil.map(p => p[0]), XL = Math.min(...xs), XT = Math.max(...xs), CHORD = XT - XL, XC = (XL + XT) / 2;
-  const cl = a => 8 * Math.PI * R * Math.sin(a + BETA) / CHORD;   // Kutta–Joukowski: CL = 2Γ/(U c), Γ = 4πUR sin(α+β)
-  let alpha = 5 * Math.PI / 180, aim = null, ca = 1, sa = 0, gam = 0;
-  function setAlpha(a) { alpha = a; ca = Math.cos(a); sa = Math.sin(a); gam = 4 * Math.PI * R * Math.sin(a + BETA); }
-
-  // velocity at world point (x, y) of the display frame (freestream along +x, U = 1); null inside the airfoil
-  function vel(x, y) {
-    const zx = XC + x * ca - y * sa, zy = x * sa + y * ca;   // into the airfoil frame, pitched by α
-    const dx = zx * zx - zy * zy - 4 * LAM * LAM, dy = 2 * zx * zy, m = Math.hypot(dx, dy);
-    let sx = Math.sqrt((m + dx) / 2), sy = Math.sqrt(Math.max(0, (m - dx) / 2)); if (dy < 0) sy = -sy;
-    let px = (zx + sx) / 2, py = (zy + sy) / 2, qx = zx - px, qy = zy - py;  // the two inverse Joukowski roots
-    if ((qx - MX) ** 2 + (qy - MY) ** 2 > (px - MX) ** 2 + (py - MY) ** 2) { px = qx; py = qy; }
-    const ex = px - MX, ey = py - MY, e2 = ex * ex + ey * ey;
-    if (e2 < R2 * 1.0005) return null;
-    const ix = ex / e2, iy = -ey / e2, i2x = ix * ix - iy * iy, i2y = 2 * ix * iy, g = gam / (2 * Math.PI);
-    const wx = ca - R2 * (ca * i2x - sa * i2y) - g * iy, wy = -sa - R2 * (ca * i2y + sa * i2x) + g * ix;  // dw/dζ
-    const p2 = (px * px + py * py) ** 2, kx = 1 - (px * px - py * py) / p2, ky = 2 * px * py / p2;          // dz/dζ
-    const k2 = kx * kx + ky * ky; if (k2 < 1e-9) return [1, 0];
-    const ux = (wx * kx + wy * ky) / k2, uy = -(wy * kx - wx * ky) / k2;   // conj(dw/dz): velocity in the airfoil frame
-    return [ux * ca + uy * sa, -ux * sa + uy * ca];
-  }
-
-  let W, H, S, OX, OY, N, P = [], visible = true, last = 0, hudAt = 0;
-  const sx = x => OX + x * S, sy = y => OY - y * S;
-  const spawn = (p, anywhere) => {
-    p.x = anywhere ? (Math.random() * W - OX) / S : (-OX - 8 - Math.random() * 40) / S;
-    p.y = (OY - Math.random() * H) / S; p.age = 0; p.life = 4 + Math.random() * 7;
-  };
-  function layout() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (W >= 900) { S = Math.min(W * 0.3, 540) / CHORD; OX = W * 0.72; OY = H * 0.32; }
-    else { S = W * 0.74 / CHORD; OX = W * 0.5; OY = 64 + W * 0.25; }   // sits in the band reserved above the text
-    N = Math.round(Math.min(1800, W * H / 600));
-    P = Array.from({ length: N }, () => { const p = {}; spawn(p, true); return p; });
-    ctx.fillStyle = "#040906"; ctx.fillRect(0, 0, W, H);
-  }
-
-  function drawFoil() {
-    ctx.save(); ctx.translate(OX, OY); ctx.rotate(alpha); ctx.scale(S, -S); ctx.translate(-XC, 0);
-    ctx.beginPath(); foil.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
-    ctx.restore();
-    ctx.fillStyle = "#040906"; ctx.fill(); ctx.strokeStyle = MIST; ctx.lineWidth = 1.25; ctx.stroke();
-    // HUD: freestream reference and the chord line, with the angle between them
-    const L = CHORD * S, te = L / 2;
-    ctx.save(); ctx.translate(OX, OY); ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(231,240,233,.35)"; ctx.setLineDash([4, 5]);
-    ctx.beginPath(); ctx.moveTo(-te * 1.25, 0); ctx.lineTo(te * 1.45, 0); ctx.stroke(); ctx.setLineDash([]);
-    ctx.rotate(alpha); ctx.strokeStyle = LIME;
-    ctx.beginPath(); ctx.moveTo(te * 1.02, 0); ctx.lineTo(te * 1.45, 0); ctx.stroke();
-    ctx.rotate(-alpha); ctx.beginPath(); ctx.arc(0, 0, te * 1.32, 0, alpha, alpha < 0); ctx.stroke();
-    ctx.fillStyle = LIME; ctx.font = "500 12px Plex, monospace"; ctx.fillText("α", te * 1.5, (alpha > 0 ? 1 : -1) * te * 0.12 + 4);
-    ctx.restore();
-  }
-  function hud() {
-    roA.textContent = (alpha * 180 / Math.PI).toFixed(1) + "°";
-    roCl.textContent = cl(alpha).toFixed(2);
-  }
-
-  const COLORS = ["rgba(231,240,233,.2)", "rgba(231,240,233,.4)", "rgba(182,227,60,.6)", "rgba(182,227,60,.95)"];
-  function frame(now) {
-    const dt = Math.min(0.033, (now - (last || now)) / 1000); last = now;
-    const target = aim ?? (5 + 3.5 * Math.sin(now / 4000)) * Math.PI / 180;
-    setAlpha(alpha + (target - alpha) * Math.min(1, dt * 2.5));
-    ctx.fillStyle = "rgba(4,9,6,.045)"; ctx.fillRect(0, 0, W, H);   // fading trails
-    const step = dt * Math.min(Math.max(W * 0.075, 70), 130) / S;
-    const paths = COLORS.map(() => new Path2D());
-    for (const p of P) {
-      const v = vel(p.x, p.y);
-      p.age += dt;
-      if (!v || p.age > p.life || sx(p.x) > W + 10 || sy(p.y) < -10 || sy(p.y) > H + 10) { spawn(p, !v || p.age > p.life ? Math.random() < 0.5 : false); continue; }
-      let sp = Math.hypot(v[0], v[1]); const k = sp > 2.6 ? 2.6 / sp : 1; sp *= k;
-      const nx = p.x + v[0] * k * step, ny = p.y + v[1] * k * step;
-      const b = sp < 0.8 ? 0 : sp < 1.05 ? 1 : sp < 1.35 ? 2 : 3;
-      paths[b].moveTo(sx(p.x), sy(p.y)); paths[b].lineTo(sx(nx), sy(ny));
-      p.x = nx; p.y = ny;
-    }
-    ctx.lineWidth = 1.2;
-    paths.forEach((path, i) => { ctx.strokeStyle = COLORS[i]; ctx.stroke(path); });
-    drawFoil();
-    if (now - hudAt > 120) { hud(); hudAt = now; }
-    if (visible) requestAnimationFrame(frame);
-  }
-
-  // reduced motion: draw fixed streamlines once, no animation
-  function staticFlow() {
-    setAlpha(6 * Math.PI / 180);
-    ctx.fillStyle = "#040906"; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "rgba(231,240,233,.28)"; ctx.lineWidth = 1;
-    const n = Math.round(H / 16), h = 4 / S;
-    for (let i = 0; i <= n; i++) {
-      let x = -OX / S, y = (OY - i * H / n) / S;
-      ctx.beginPath(); ctx.moveTo(sx(x), sy(y));
-      for (let j = 0; j < 4000 && sx(x) < W; j++) {
-        const v = vel(x, y); if (!v) break;
-        const m = Math.hypot(v[0], v[1]) || 1, v2 = vel(x + v[0] / m * h / 2, y + v[1] / m * h / 2); if (!v2) break;
-        const m2 = Math.hypot(v2[0], v2[1]) || 1; x += v2[0] / m2 * h; y += v2[1] / m2 * h;
-        ctx.lineTo(sx(x), sy(y));
-      }
-      ctx.stroke();
-    }
-    drawFoil(); hud();
-  }
-
-  hero.addEventListener("pointermove", e => {
-    const b = hero.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
-    aim = (12 - 16 * f) * Math.PI / 180;                 // top of the hero pitches up to 12°, bottom down to −4°
-  });
-  hero.addEventListener("pointerleave", () => { aim = null; });
-  const wake = on => { const was = visible; visible = on; if (visible && !was && !still) { last = 0; requestAnimationFrame(frame); } };
-  if (!still) {
-    new IntersectionObserver(([e]) => wake(e.isIntersecting && !document.hidden)).observe(cv);
-    document.addEventListener("visibilitychange", () => wake(!document.hidden));
-  }
-  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (still) staticFlow(); }, 150); });
-  setAlpha(alpha); layout();
-  if (still) {
-    visible = false; staticFlow();
-    document.querySelector(".readout figcaption").textContent = "Potential flow over a Joukowski airfoil at 6°, solved in your browser.";
-  } else requestAnimationFrame(frame);
-
-  // line drawings, blueprint style: "a" lime, "d" dashed reference, "f" lime fill
-  function naca(m, p, t, n = 36) {   // NACA 4-digit section, chord 1, cosine spacing
-    const up = [], lo = [];
-    for (let i = 0; i <= n; i++) {
-      const x = (1 - Math.cos(Math.PI * i / n)) / 2;
-      const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
-      const k = x < p ? m / p / p : m / (1 - p) ** 2, yc = x < p ? k * (2 * p * x - x * x) : k * (1 - 2 * p + 2 * p * x - x * x);
-      const th = Math.atan(2 * k * (p - x));
-      up.push([x - yt * Math.sin(th), yc + yt * Math.cos(th)]); lo.push([x + yt * Math.sin(th), yc - yt * Math.cos(th)]);
-    }
-    return "M" + [...up.reverse(), ...lo.slice(1)].map(([x, y]) => `${(30 + 100 * x).toFixed(1)} ${(55 - 100 * y).toFixed(1)}`).join("L") + "Z";
-  }
-  const JET = "M12 0L4-2L0-10H-3L-2-2.5H-8L-10-6H-12L-11 0L-12 6H-10L-8 2.5H-2L-3 10H0L4 2Z";   // top view, nose to +x
-  const FIG = "0 0 160 100", ICON = "0 0 44 44";
-  const FIGS = {
-    engine: [FIG, "10 4 140 92", `<path class="d" d="M6 50H156"/>
-      <path d="M20 14H14V86H20Z"/><circle cx="17" cy="19" r="1.4"/><circle cx="17" cy="81" r="1.4"/>
-      <path d="M20 27H47C55.5 27 62 39 70 39C92 39 117 23 138 9L140 12"/>
-      <path d="M20 73H47C55.5 73 62 61 70 61C92 61 117 77 138 91L140 88"/>
-      <path class="a" d="M20 30H48C56 30 62 42 70 42C92 42 118 26 140 12"/>
-      <path class="a" d="M20 70H48C56 70 62 58 70 58C92 58 118 74 140 88"/>
-      <path class="a" d="M70 43.5V56.5M68 46L70 43.5L72 46M68 54L70 56.5L72 54"/>
-      <path class="d" d="M146 12V88M143 12H149M143 88H149"/>
-      <text x="74" y="48">&#216;40</text><text x="149" y="47">&#949;8</text>`],
-    astro: [FIG, "42 2 96 96", `<circle cx="90" cy="50" r="7"/><path class="d" d="M83 50A7 2.4 0 0 0 97 50"/>
-      <circle cx="90" cy="50" r="17"/><circle cx="90" cy="50" r="44"/>
-      <path class="a" d="M107 50A30.5 27.35 0 0 0 46 50"/><path class="a" d="M79.5 20.3L76.5 22.7L79.5 25.1"/>
-      <circle class="f" cx="107" cy="50" r="2"/><circle class="f" cx="46" cy="50" r="2"/>
-      <text x="110" y="59">&#916;v1</text><text x="43" y="59" text-anchor="end">&#916;v2</text>
-      <text x="90" y="77" text-anchor="middle">LEO</text><text x="126" y="12">GEO</text>`],
-    aero: [FIG, "22 14 116 56", `<path class="d" d="M2 12C40 12 60 8 90 10S140 18 158 20M2 26C30 26 50 20 75 21S125 31 158 36M2 66C25 66 45 70 70 70S120 74 158 78M2 82C40 82 60 86 90 86S140 90 158 92"/>
-      <path class="a" d="M2 40C25 40 35 34 60 33S110 42 158 50"/>
-      <path d="${naca(0.02, 0.4, 0.12)}" transform="rotate(5 30 55)"/>
-      <path class="a" d="M56 41V17M53 21L56 17L59 21"/>
-      <text x="61" y="20">L</text><text x="30" y="98">NACA 2412</text><text x="132" y="71">&#945; 5&#176;</text>`],
-    pilot: [FIG, "40 8 104 72", `<path class="d" d="M30 92C60 80 92 54 109.4 35.6"/><path class="da" d="M2 98C18 90 34 80 47.8 70.4"/>
-      <path d="${JET}" transform="translate(120 30) rotate(-28)"/>
-      <path class="a" d="${JET}" transform="translate(58 64) rotate(-32)"/>
-      <circle class="a" cx="120" cy="30" r="16"/><path class="a" d="M120 10V15M120 45V50M100 30H105M135 30H140"/>
-      <text x="96" y="58">TGT</text><text x="70" y="80">PILOTMAST</text>`],
-    test: [ICON, ICON, `<path d="M9 4H27L34 11V40H9Z"/><path d="M27 4V11H34"/><path class="d" d="M14 16H28M14 22H28M14 28H21"/>
-      <circle class="a" cx="30" cy="34" r="7"/><path class="a" d="M27 34L29.5 36.5L33.5 31.5"/>`],
-    teach: [ICON, ICON, `<path d="M4 8H40L26 24V38L18 42V24Z"/><path class="d" d="M10 14H34"/><circle class="f" cx="22" cy="20" r="2.5"/>`],
-    practice: [ICON, ICON, `<path d="M34.5 15A14 14 0 1 0 36 26"/><path d="M36 7V15H28"/><path class="a" d="M16 22L20 26L28 18"/>`],
-    ship: [ICON, ICON, `<path class="d" d="M4 18H40"/><path d="M4 40H40"/><path class="a" d="M5 36L14 30L22 33L31 15L39 9"/><circle class="f" cx="39" cy="9" r="2.5"/>`],
-  };
-  function draw(svg, anim) {
-    const [vb, crop, inner] = FIGS[svg.dataset.g];   // crop: tighter frame for the small tab icons
-    svg.setAttribute("viewBox", svg.classList.contains("mini") ? crop : vb); svg.classList.add("draw"); svg.innerHTML = inner;
-    if (anim) svg.querySelectorAll("path:not(.d):not(.da),circle:not(.f)").forEach((e, i) => {
-      e.setAttribute("pathLength", 1); e.classList.add("dr"); e.style.animationDelay = i * 45 + "ms";
-    });
-  }
-  document.querySelectorAll(".mini, .cols svg[data-g]").forEach(e => draw(e));
-
-  // tabs: arrows, Home and End move between models; the glyph rebuilds each time one opens
-  const tabs = [...document.querySelectorAll(".lu [role=tab]")];
-  function pick(t, focus) {
-    tabs.forEach(x => {
-      const on = x === t, p = document.getElementById(x.getAttribute("aria-controls"));
-      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; p.hidden = !on;
-      if (on) draw(p.querySelector(".glyph"), !still);
-    });
-    if (focus) { t.focus(); t.scrollIntoView({ block: "nearest", inline: "nearest" }); }
-  }
-  const mobile = matchMedia("(max-width:900px)");
-  const syncOrient = () => tabs[0].parentElement.setAttribute("aria-orientation", mobile.matches ? "horizontal" : "vertical");
-  mobile.addEventListener("change", syncOrient); syncOrient();
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => pick(t));
-    t.addEventListener("keydown", e => {
-      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      const to = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : d ? (i + d + tabs.length) % tabs.length : -1;
-      if (to >= 0) { e.preventDefault(); pick(tabs[to], true); }
-    });
-  });
-  pick(tabs[0]);
-})();
-</script>
 </body>
 </html>

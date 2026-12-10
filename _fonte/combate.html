@@ -1,0 +1,19 @@
+<div class="combate" data-combate>
+  <canvas tabindex="0" role="img" aria-label="[[3D replay of a simulated dogfight. PilotMast in lime, its opponent in white. Drag, or use the arrow keys, to turn the camera.||Replay em 3D de um combate simulado. O PilotMast em lima, o adversário em branco. Arraste, ou use as setas, para girar a câmera.]]"></canvas>
+  <span class="rotulo pm" hidden>PilotMast</span><span class="rotulo ad" hidden>[[Opponent||Adversário]]</span>
+  <div class="painel">
+    <dl>
+      <div><dt>[[Altitude||Altitude]]</dt><dd data-v="alt">–</dd></div>
+      <div><dt>[[Speed||Velocidade]]</dt><dd data-v="vel">–</dd></div>
+      <div><dt>[[Load||Carga]]</dt><dd data-v="g">–</dd></div>
+      <div><dt>[[Distance||Distância]]</dt><dd data-v="dist">–</dd></div>
+    </dl>
+    <div class="fita">
+      <button type="button" class="tocar" data-tocar="[[Play||Tocar]]" data-pausar="[[Pause||Pausar]]">[[Play||Tocar]]</button>
+      <input type="range" min="0" max="1000" value="0" aria-label="[[Moment in the fight||Momento do combate]]">
+      <select aria-label="[[Camera||Câmera]]"><option value="dois">[[Both aircraft||Os dois aviões]]</option><option value="cauda">[[Behind PilotMast||Atrás do PilotMast]]</option><option value="mapa">[[From above||De cima]]</option></select>
+    </div>
+    <p class="nota">[[Simulated fight recorded during training, December 2026. Drag to look around.||Combate simulado, gravado durante o treino em dezembro de 2026. Arraste para olhar em volta.]]</p>
+  </div>
+</div>
+<script src="/combate.js?v=1" type="module"></script>

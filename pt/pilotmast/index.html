@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PilotMast: uma IA que pilota caças em simulação</title>
+<meta name="description" content="O PilotMast aprende combate aéreo num simulador nosso e vai sair com um jogo em que você voa contra ele.">
+<meta name="theme-color" content="#0F2A1E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MastLLM">
+<meta property="og:title" content="PilotMast: uma IA que pilota caças em simulação">
+<meta property="og:description" content="O PilotMast aprende combate aéreo num simulador nosso e vai sair com um jogo em que você voa contra ele.">
+<meta property="og:image" content="https://mastllm.github.io/og.png">
+<meta property="og:url" content="https://mastllm.github.io/pt/pilotmast/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mastllm.github.io/pt/pilotmast/">
+<link rel="alternate" hreflang="en" href="https://mastllm.github.io/pilotmast/">
+<link rel="alternate" hreflang="pt-BR" href="https://mastllm.github.io/pt/pilotmast/">
+<link rel="alternate" hreflang="x-default" href="https://mastllm.github.io/pilotmast/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=1">
+<script>try{var l=localStorage.idioma??(/^pt/i.test(navigator.language)?"pt":"en");if(document.documentElement.lang=="en"&&l=="pt")location.replace("/pt/pilotmast/"+location.hash)}catch(e){}</script>
+<script src="/site.js?v=1" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="token" aria-hidden="true"></div>
+<header class="topo">
+  <a class="casa" href="/pt/" aria-label="MastLLM, página inicial"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>mast<b>llm</b></span></a>
+  <button class="abrir" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Principal">
+    <a href="/pt/mast-1/">Mast 1</a>
+    <a href="/pt/pilotmast/" aria-current="page">PilotMast</a>
+    <a href="/pt/edimast/">EdiMast</a>
+    <a href="/pt/empresa/">Empresa</a>
+    <a class="idioma" href="/pilotmast/" lang="en" data-idioma="en">English</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="noite palco inteiro">
+  <div class="combate" data-combate>
+  <canvas tabindex="0" role="img" aria-label="Replay em 3D de um combate simulado. O PilotMast em lima, o adversário em branco. Arraste, ou use as setas, para girar a câmera."></canvas>
+  <span class="rotulo pm" hidden>PilotMast</span><span class="rotulo ad" hidden>Adversário</span>
+  <div class="painel">
+    <dl>
+      <div><dt>Altitude</dt><dd data-v="alt">–</dd></div>
+      <div><dt>Velocidade</dt><dd data-v="vel">–</dd></div>
+      <div><dt>Carga</dt><dd data-v="g">–</dd></div>
+      <div><dt>Distância</dt><dd data-v="dist">–</dd></div>
+    </dl>
+    <div class="fita">
+      <button type="button" class="tocar" data-tocar="Tocar" data-pausar="Pausar">Tocar</button>
+      <input type="range" min="0" max="1000" value="0" aria-label="Momento do combate">
+      <select aria-label="Câmera"><option value="dois">Os dois aviões</option><option value="cauda">Atrás do PilotMast</option><option value="mapa">De cima</option></select>
+    </div>
+    <p class="nota">Combate simulado, gravado durante o treino em dezembro de 2026. Arraste para olhar em volta.</p>
+  </div>
+</div>
+<script src="/combate.js?v=1" type="module"></script>
+
+  <div class="sobre">
+    <h1>PilotMast</h1>
+    <p>Uma rede neural que lê o combate e move os comandos. Em treinamento.</p>
+  </div>
+</section>
+
+<section class="s nevoa">
+  <div class="escada" style="--c:var(--noite)"></div>
+  <h2>Ninguém ensinou as manobras.</h2>
+  <div class="texto">
+    <p>O PilotMast aprende por reforço. Ele voa, vence, perde e tenta de novo, contra pilotos programados e versões antigas de si mesmo. O que funciona, ele guarda.</p>
+    <p>Não há modelo de linguagem no manche. A rede é pequena de propósito: uma das condições para o lançamento é rodar em tempo real numa CPU comum.</p>
+  </div>
+</section>
+
+<section class="s mata">
+  <h2>O que ele está aprendendo</h2>
+  <dl class="ficha">
+    <div><dt>Interceptar</dt><dd>Calcular onde o outro avião vai estar e chegar antes.</dd></div>
+    <div><dt>Combater</dt><dd>Curvar, trocar velocidade por altura e manter a posição atrás do adversário.</dd></div>
+    <div><dt>Escapar</dt><dd>Quebrar o travamento com manobra, flares e chaff.</dd></div>
+    <div><dt>Respeitar o chão</dt><dd>Voar sobre terreno difícil com proteção automática contra colisão.</dd></div>
+  </dl>
+</section>
+
+<section class="s noite">
+  <div class="par">
+    <h2>Agora voe contra ele.</h2>
+    <p class="lead">O simulador que treina o PilotMast também é um jogo. A mesma física, as mesmas armas, o mesmo terreno. Ele sai junto com o modelo.</p>
+  </div>
+  <div class="fotos">
+    <figure><img src="/midia/jogo-interceptar.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: um caça branco com o pós-combustor aceso sobre um relevo em linhas"><figcaption>Interceptação: alcance o PilotMast antes que ele alcance a sua base.</figcaption></figure>
+    <figure><img src="/midia/jogo-dogfight.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: o caça do jogador de frente para o PilotMast, ao longe"><figcaption>Dogfight: você e o PilotMast, só com canhão.</figcaption></figure>
+    <figure><img src="/midia/jogo-defesa.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: o jogador perseguindo o PilotMast"><figcaption>Na cauda: você começa atrás, e ele precisa se livrar de você.</figcaption></figure>
+  </div>
+  <p class="nota">Imagens da versão em desenvolvimento.</p>
+</section>
+
+<section class="s lima">
+  <h2>Só sai quando passar.</h2>
+  <div class="texto"><p>A régua está escrita: cenários fixos, adversários fixos, uma nota a alcançar. Até lá, o PilotMast continua no simulador.</p>
+  <p class="acoes"><a class="botao" href="https://huggingface.co/Mast-LLM">Acompanhar no Hugging Face</a> <a class="elo" href="/pt/mast-1/">O resto da família</a></p></div>
+</section>
+
+</main>
+<footer class="s noite rodape">
+  <p class="fim">Feito aqui.<br>Aberto para todos.</p>
+  <div class="mapa">
+    <p class="quem"><svg class="marca" viewBox="0 0 66 66" aria-hidden="true"><path fill="currentColor" d="M0 0h3v66H0zM57 52h8v8h-8z"/><path class="pano" transform="translate(7 2)" d="M0 0h8v8H0zM0 10h8v8H0zM10 10h8v8h-8zM0 20h8v8H0zM10 20h8v8h-8zM20 20h8v8h-8zM0 30h8v8H0zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM0 40h8v8H0zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM0 50h8v8H0zM10 50h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8z"/></svg>
+<span>A MastLLM é uma empresa brasileira de engenharia e inteligência artificial.</span></p>
+    <ul>
+      <li><a href="/pt/mast-1/">Mast 1</a></li>
+      <li><a href="/pt/pilotmast/">PilotMast</a></li>
+      <li><a href="/pt/edimast/">EdiMast</a></li>
+      <li><a href="/pt/empresa/">Empresa</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://huggingface.co/Mast-LLM">Hugging Face</a></li>
+      <li><a href="https://github.com/MastLLM">GitHub</a></li>
+      <li><a href="https://www.instagram.com/mast.llm/">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
