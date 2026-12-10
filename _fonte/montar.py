@@ -7,7 +7,7 @@ from pathlib import Path
 F = Path(__file__).parent
 RAIZ = F.parent
 LUGAR = dict(inicio=('', ''), mast1=('mast-1/', 'mast-1/'), pilotmast=('pilotmast/', 'pilotmast/'),
-             edimast=('edimast/', 'edimast/'), empresa=('company/', 'empresa/'))
+             empresa=('company/', 'empresa/'))
 
 
 def url(pag, i):
@@ -33,4 +33,4 @@ def montar(pag, i):
 for p in LUGAR:
     for i in (0, 1):
         montar(p, i)
-print('10 páginas montadas')
+print(2 * len(LUGAR), 'páginas montadas')

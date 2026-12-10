@@ -18,8 +18,3 @@ if (botao) {
 document.querySelectorAll("[data-idioma]").forEach(a => a.addEventListener("click", () => { try { localStorage.idioma = a.dataset.idioma; } catch {} }));
 document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => { const m = document.getElementById("menu"); if (m.matches?.(":popover-open")) m.hidePopover(); }));
 
-// edital: o campo e o trecho de onde ele veio acendem juntos
-document.querySelectorAll("[data-edital]").forEach(ed => {
-  const marca = k => ed.querySelectorAll("[data-k]").forEach(e => e.classList.toggle("sim", e.dataset.k === k));
-  for (const [ev, f] of [["pointerover", e => marca(e.target.closest("[data-k]")?.dataset.k)], ["focusin", e => marca(e.target.dataset.k)], ["pointerleave", () => marca()], ["focusout", () => marca()]]) ed.addEventListener(ev, f);
-});

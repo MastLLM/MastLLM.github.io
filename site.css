@@ -8,7 +8,7 @@ body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--nevoa);back
 img,video,svg,canvas{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--foco,var(--lima));outline-offset:3px}
-h1,h2,.fim,.prova{font-weight:600;font-stretch:110%;letter-spacing:-.032em;line-height:1;text-wrap:balance}
+h1,h2,.fim{font-weight:600;font-stretch:110%;letter-spacing:-.032em;line-height:1;text-wrap:balance}
 h1{font-size:clamp(3rem,10vw,10rem)}
 h2{font-size:clamp(2.25rem,5.6vw,5.4rem);max-width:17ch}
 h3{font-weight:600;font-stretch:106%;font-size:1.5rem;letter-spacing:-.015em;line-height:1.15}
@@ -92,7 +92,7 @@ p{max-width:62ch;text-wrap:pretty}
 .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,90px);align-items:end;margin-bottom:clamp(40px,5vw,76px)}
 @media (max-width:819px){.par{grid-template-columns:minmax(0,1fr)}.texto{margin-left:0}}
 .capa{padding-top:clamp(56px,8vw,120px)}
-.capa h1{margin-left:-.04em}.capa .lead{margin-top:28px}.capa .edital{margin-top:clamp(40px,6vw,90px)}
+.capa h1{margin-left:-.04em}.capa .lead{margin-top:28px}
 
 /* combate */
 .palco{position:relative;overflow:hidden}
@@ -128,16 +128,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:0;backg
 .mosaico h3{top:28px;font-size:clamp(1.7rem,2.9vw,2.8rem);letter-spacing:-.025em}.mosaico p{top:36px;max-width:22ch;color:#C6D6CB;text-shadow:0 0 10px #050b07}
 @media (max-width:700px){.mosaico{grid-template-columns:1fr;grid-template-rows:none}.mosaico a,.mosaico .alto{grid-row:auto;min-height:62vw}.mosaico a:not(.alto)>:is(h3,p){left:calc(var(--g) - var(--mx) - 3px)}}
 
-/* edital */
-.edital{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);align-items:start;margin-bottom:40px}
-.papel{background:#fff;color:#16241c;padding:clamp(22px,3.4vw,52px);font:400 .95rem/1.65 Georgia,"Times New Roman",serif;box-shadow:0 1px 0 rgb(15 42 30/.25),10px 10px 0 rgb(15 42 30/.1)}
-.papel p{max-width:none;margin-bottom:1.1em}.papel .tit{text-align:center;font-weight:700}
-.papel table{width:100%;border-collapse:collapse;margin-bottom:1.1em;font-size:.88rem;line-height:1.4}.papel th,.papel td{border:1px solid #9aa79f;padding:6px 8px;text-align:left;vertical-align:top}
-mark{background:rgb(182 227 60/.42);color:inherit;padding:.06em .16em;transition:background .15s,box-shadow .15s}mark.sim{background:var(--lima);box-shadow:0 0 0 3px var(--lima)}
-.dados dl>div{display:flex;justify-content:space-between;gap:24px;padding:15px 12px 15px 0;border-bottom:1px solid var(--linha);transition:background .15s,padding .15s;cursor:default}
-.dados dl>div.sim{background:var(--lima);padding-left:12px}
-.dados dt{color:var(--fraco)}.dados dd{font-weight:600;text-align:right}.dados .nota{margin-top:18px}
-@media (max-width:819px){.edital{grid-template-columns:minmax(0,1fr)}.papel{padding:20px 16px}.papel td,.papel th{padding:5px}}
 
 /* frentes */
 .frentes{margin-top:clamp(40px,6vw,90px);margin-left:calc(var(--mx) - var(--g) + 3px)}
@@ -183,7 +173,6 @@ mark{background:rgb(182 227 60/.42);color:inherit;padding:.06em .16em;transition
 .fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 4px;margin:0 calc(-1*var(--gd)) 28px calc(var(--mx) - var(--g) + 3px)}
 .fotos figure{grid-column:span 3}.fotos figure:first-child{grid-column:span 6}.fotos img{width:100%;height:auto}.fotos figure:first-child img{aspect-ratio:21/9;object-fit:cover}.fotos figcaption{padding:12px var(--gd) 0 calc(var(--g) - var(--mx) - 3px)}.fotos figure:nth-child(3) figcaption{padding-left:16px}
 @media (max-width:700px){.fotos figure{grid-column:span 6}.fotos figure:nth-child(3) figcaption{padding-left:calc(var(--g) - var(--mx) - 3px)}}
-.prova{font-size:clamp(2.1rem,5.4vw,5.2rem);max-width:20ch;line-height:1.04;margin-bottom:32px}
 .empresa{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,110px);align-items:center;min-height:calc(86svh - 64px)}.empresa .marca{width:clamp(120px,27vw,430px);height:auto}.empresa h1{font-size:clamp(2.7rem,7.4vw,7.6rem)}
 .empresa::before{display:none}.empresa{padding-left:var(--mx)}
 @media (max-width:700px){.empresa{grid-template-columns:1fr;padding-left:var(--g)}}
