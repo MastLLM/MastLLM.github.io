@@ -1,5 +1,6 @@
 // A física do jogo no navegador: Python (Pyodide + NumPy) com o simulador do treino, a 50 Hz.
 import { loadPyodide } from './pyodide/pyodide.mjs';
+import * as bomba from './bomba.js';
 const PASSO = 20;
 let g = 0, roda = false, prox = 0, controles = null, nova, passos, telemetria, contar = null;
 const pronto = (async () => {
@@ -8,6 +9,7 @@ const pronto = (async () => {
   const r = await fetch(new URL('./app.zip' + new URL(import.meta.url).search, import.meta.url));
   if (!r.ok) throw new Error('app.zip: ' + r.status);
   py.unpackArchive(await r.arrayBuffer(), 'zip', { extractDir: '/app' });
+  py.registerJsModule('bombajs', bomba);
   py.runPython("import sys; sys.path.insert(0, '/app/web'); import ponte");
   const m = py.pyimport('ponte');
   nova = m.nova; passos = m.passos; telemetria = m.telemetria;

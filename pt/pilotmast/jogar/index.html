@@ -270,7 +270,7 @@ async function comecar() {
 
 const rede = g => W.postMessage({ tipo: 'vai', g });
 // a física roda num worker (Python no navegador); ver simulador.js
-const W = new Worker('/pilotmast/play/simulador.js?v=843c904887', { type: 'module' });
+const W = new Worker('/pilotmast/play/simulador.js?v=a278c2bf9b', { type: 'module' });
 let espera = null, falhou = null, pausado = false;
 const novaPartida = (m, g) => new Promise((ok, nao) => {
   if (falhou) return nao(new Error(falhou));
@@ -302,7 +302,7 @@ function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
 function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
 // telemetria: a visita é um número sorteado a cada abertura da página, só para juntar as partidas dela
 const visita = crypto.randomUUID();
-const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: '843c904887', idioma: document.documentElement.lang } : null }); };
+const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'a278c2bf9b', idioma: document.documentElement.lang } : null }); };
 try { $('contar').checked = localStorage.contar !== '0'; } catch {}
 $('contar').addEventListener('change', contar); contar();
 $('idioma').addEventListener('click', () => { try { localStorage.idioma = $('idioma').lang.slice(0, 2); } catch {} });
