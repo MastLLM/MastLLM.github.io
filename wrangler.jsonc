@@ -1,0 +1,14 @@
+{
+  // Site no Cloudflare: cada push na main publica em mastllm.com
+  "name": "mastllm-site",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mastllm.com", "custom_domain": true },
+    { "pattern": "www.mastllm.com", "custom_domain": true }
+  ],
+  // Só os vídeos passam pelo worker.js; o resto é servido direto, sem limite de acessos
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/midia/*.mp4"] }
+}

@@ -1,0 +1,7 @@
+.*
+_fonte
+docs
+node_modules
+README.md
+worker.js
+wrangler.jsonc
