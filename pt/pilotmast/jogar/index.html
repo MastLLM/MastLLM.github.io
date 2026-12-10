@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PilotMast: jogue a beta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pilote um caça contra o PilotMast, uma IA, direto no navegador.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #040906; color: #E7F0E9; font: 13px/1.4 ui-monospace, monospace; overflow: hidden; }
+  #hud { position: fixed; left: 16px; bottom: 14px; pointer-events: none; white-space: pre; text-shadow: 0 0 4px #000; }
+  #topo { position: fixed; left: 16px; top: 12px; pointer-events: none; color: #97AB9E; white-space: pre; }
+  #bomba { position: fixed; right: 16px; bottom: 16px; width: min(34vw, 420px); aspect-ratio: 16 / 9; border: 1px solid #B6E33C; display: none; pointer-events: none; }
+  #bomba span { position: absolute; left: 6px; top: 4px; color: #B6E33C; text-shadow: 0 0 4px #000; }
+  #alerta { position: fixed; left: 0; right: 0; top: 18%; text-align: center; pointer-events: none; font-size: 22px; font-weight: bold; color: #e3573c; text-shadow: 0 0 6px #000; letter-spacing: 2px; }
+  #mira { position: fixed; inset: 0; pointer-events: none; }
+  #tela { position: fixed; inset: 0; display: grid; place-items: center; background: #040906cc; cursor: pointer; text-align: center; }
+  #tela h1 { color: #B6E33C; font-size: 30px; margin: 0 0 10px; }
+  #tela p { margin: 4px; color: #97AB9E; }
+  #menu { position: fixed; inset: 0; overflow: auto; background: #040906f2; padding: 28px 36px; box-sizing: border-box; }
+  #menu h1 { color: #B6E33C; font-size: 28px; margin: 0; }
+  #menu .sub { color: #97AB9E; margin: 4px 0 20px; }
+  #cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1180px; margin: 0 auto; }
+  #menu h1, #menu .sub { max-width: 1180px; margin-left: auto; margin-right: auto; }
+  .card.lado { flex-direction: row; min-height: 132px; }
+  .card.lado .foto { flex: 0 0 44%; aspect-ratio: auto; }
+  .card.lado .txt { align-self: center; }
+  @media (max-width: 760px) { #cards { grid-template-columns: 1fr; } .card.lado { flex-direction: column; } .card.lado .foto { aspect-ratio: 16 / 9; } }
+  .card { all: unset; box-sizing: border-box; background: #0c1410; border: 1px solid #1f2b24; border-radius: 8px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+  .card:hover, .card:focus-visible { border-color: #B6E33C; outline: none; }
+  .card .foto { aspect-ratio: 16 / 9; background: linear-gradient(160deg, #1b2a22, #07100b); position: relative; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .txt { padding: 10px 12px 12px; }
+  .card b { display: block; color: #E7F0E9; font-size: 15px; margin-bottom: 4px; }
+  .card span.d { color: #97AB9E; }
+  .barra { display: inline-block; width: 110px; height: 7px; background: #1e2321; vertical-align: middle; }
+  .barra i { display: block; height: 100%; background: #B6E33C; }
+  .barra.ruim i { background: #e3573c; }
+  .barra.aviso i { background: #e3a23c; }
+</style>
+<script type="importmap">{"imports":{"three":"/pilotmast/play/three/three.module.js","three/addons/":"/pilotmast/play/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="mira"></canvas>
+<div id="topo"></div>
+<div id="bomba"><span>câmera da bomba</span></div>
+<div id="alerta"></div>
+<div id="hud"></div>
+<div id="tela" style="display:none"></div>
+<div id="menu">
+  <h1>PilotMast <small style="font-size:.5em;color:#97AB9E">BETA · <a href="/pt/pilotmast/" style="color:inherit">mastllm.com</a></small></h1>
+  <p class="sub" id="carga">carregando o simulador (uns 15 MB na primeira vez)…</p>
+  <p class="sub" id="toque" hidden style="color:#e3d23c">A beta precisa de teclado e mouse. Abra num computador.</p>
+  <p class="sub" id="sub">é você contra uma rede neural que aprendeu a voar sozinha, num simulador.<br>escolha um modo · mouse aponta · A/D rolam · W/S manete · clique atira · espaço míssil · C flare · V chaff · B bomba · R recomeça · M menu · Esc solta o mouse</p>
+  <div id="cards"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { LIME, MIST, CINZA, V3, P3, criarCena, jato, orientar, animar, corposMisseis, destrocos, tracantes } from '/pilotmast/play/visor/cena.js';
+import { criarBombardeio } from '/pilotmast/play/visor/bombardeio.js';
+import { halo, brilho, sitioSAM } from '/pilotmast/play/visor/grafico.js';
+
+const FOTO = null;
+const SENS = 0.0022, DIST_CAM = 42, ALTO_CAM = 9;
+const $ = id => document.getElementById(id);
+
+let restos = [], tAbate = [null, null];   // destroços de cada jato e hora do abate (tempo do jogo)
+let cena = null, jatos = [], info = null, ant = null, cur = null, tAnt = 0, tCur = 0, jogando = false, gen = 0;
+let modo = 'dogfight', terrenoAtual = null;
+// mira no mundo (ENU): azimute a partir do leste, elevação
+let az = 0, el = 0;
+const ctrl = { rolagem: 0, manete: 0.7, gatilho: false, missil: false, flare: false, chaff: false, bomba: false };
+const tecla = {};
+const miraENU = () => [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)];
+const qThree = q => new THREE.Quaternion(q[1], q[2], q[3], q[0]);   // simulador [w,x,y,z]
+const frenteENU = q => { const [w, x, y, z] = q; return [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)]; };
+
+// ---------- mísseis, flares e sítios de SAM ----------
+const RASTRO = 150, VAGAS = 32;   // ids: 4 por avião, depois os SAMs
+let fumacas = [], cabecas = null, pflares = null, pchaff = null, sitios = null;
+const NUV = 16;   // pontos por nuvem de chaff
+let balas = null, corpos = null, portas = [0, 0, 0, 0];   // portas: até que hora (s do jogo) o compartimento de cada lado fica aberto
+let bomb = null;                    // desenho do bombardeio (visor/bombardeio.js), só nos modos com base
+const rastrosB = new Map();        // vaga da bomba -> posições recentes
+const rastros = new Map();         // id do míssil -> posições three recentes
+function montarCena() {
+  cena = criarCena(info.terreno, info.arena);
+  // [0] a IA, verde (no 2v2, o seu ala); [1] você (o lado no simulador muda por modo); [2] e [3] os drones cinzas do 2v2.
+  // no 2v2 você é verde como o ala (Enzo, 10/12); a cópia da cor mantém o seu caça: jato() escolhe a forma pelo objeto LIME
+  jatos = (info.estado.lados.length > 2 ? [LIME, LIME.clone(), CINZA, CINZA] : [LIME, MIST]).map(c => jato(cena.scene, c));
+  window.jatos = jatos;   // para inspecionar pelo console
+  restos = jatos.map(j => destrocos(cena.scene, j, cena.altura)); tAbate = jatos.map(() => null);
+  fumacas = [...Array(VAGAS)].map(() => {
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(RASTRO * 3), 3));
+    const l = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xd8e6dc, transparent: true, opacity: .85 }));
+    l.frustumCulled = false; l.visible = false; cena.scene.add(l); halo(l); return l;
+  });
+  const pontos = (cor, tam, n = 64) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
+    const p = new THREE.Points(g, new THREE.PointsMaterial({ color: cor, size: tam, sizeAttenuation: false })); p.frustumCulled = false; cena.scene.add(p); return p; };
+  balas = tracantes(cena.scene); corpos = corposMisseis(cena.scene);
+  cabecas = pontos(0xffffff, 6); pflares = pontos(0xffd27a, 5);
+  pchaff = pontos(0xc8d0d8, 2, 64 * NUV);
+  brilho(cabecas, 0xffffff, 18); brilho(pflares, 0xffb050, 12);
+  sitios = new THREE.Group(); cena.scene.add(sitios);
+}
+function novosSitios() {   // verde = seu SAM, vermelho = inimigo
+  sitios.clear();
+  for (const s of info.sams || []) {
+    sitios.add(sitioSAM(P3(...s.pos), s.meu ? 0xB6E33C : 0xe3573c));
+  }
+  bomb?.remover();
+  bomb = info.base ? criarBombardeio(cena.scene, info.base, cena.altura, info.base.meu) : null;
+  rastrosB.clear();
+  rastros.clear(); portas = [0, 0, 0, 0];
+}
+const corMissil = m => m.dono < 0 ? 0xe3573c : amigo(m.dono) ? 0xd8e6dc : 0xe3a23c;
+const amigo = i => i % 2 === info.humano % 2;   // aviões pares são verdes e ímpares cinzas
+const dupla = () => cur.lados.length > 2, jatoDe = i => i === info.humano ? 1 : !dupla() || amigo(i) ? 0 : i === 1 ? 2 : 3;
+function registrar(e) {   // guarda a fumaça de cada míssil vivo; id que sumiu perde o rastro
+  const vivos = new Set();
+  for (const m of e.misseis || []) {
+    vivos.add(m.id);
+    if (m.dono >= 0 && !rastros.has(m.id)) portas[m.dono] = e.t + .8;   // acabou de lançar
+    const r = rastros.get(m.id) || [];
+    r.push(P3(...m.pos)); if (r.length > RASTRO) r.shift();
+    rastros.set(m.id, r);
+  }
+  const noAr = e.bomba?.no_ar || [];
+  for (const [k, ...q] of noAr) { if (!rastrosB.has(k)) portas[0] = e.t + 1; const r = rastrosB.get(k) || []; r.push(P3(...q)); if (r.length > 120) r.shift(); rastrosB.set(k, r); }
+  for (const k of [...rastrosB.keys()]) if (!noAr.some(b => b[0] === k)) rastrosB.delete(k);
+  for (const id of [...rastros.keys()]) if (!vivos.has(id)) rastros.delete(id);
+}
+function desenharMisseis(e) {
+  const m = e.misseis || [], f = e.flares || [];
+  const pc = cabecas.geometry.attributes.position, pf = pflares.geometry.attributes.position;
+  m.forEach((x, k) => { const p = P3(...x.pos); pc.setXYZ(k, p.x, p.y, p.z); });
+  f.forEach((x, k) => { const p = P3(...x); pf.setXYZ(k, p.x, p.y, p.z); });
+  corpos(m.map(x => { const r = rastros.get(x.id) || []; return { p: P3(...x.pos), d: r.length > 1 ? r[r.length - 1].clone().sub(r[r.length - 2]) : V3(0, 1, 0) }; }));
+  cabecas.geometry.setDrawRange(0, m.length); pflares.geometry.setDrawRange(0, Math.min(f.length, 64));
+  pc.needsUpdate = pf.needsUpdate = true;
+  // chaff: cada nuvem vira NUV pontos que se espalham com a idade (posições fixas por nuvem, sem piscar)
+  const ch = (e.chaff || []).slice(0, 64), pq = pchaff.geometry.attributes.position;
+  ch.forEach((x, k) => {
+    const c = P3(x[0], x[1], x[2]), r = 8 + 25 * x[3];
+    for (let j = 0; j < NUV; j++) {
+      const a = (k * 7 + j) * 2.399, b = Math.sin(k * 13.1 + j * 3.7), q = Math.sqrt(1 - b * b);
+      pq.setXYZ(k * NUV + j, c.x + r * Math.cos(a) * q, c.y + r * b, c.z + r * Math.sin(a) * q);
+    }
+  });
+  pchaff.geometry.setDrawRange(0, ch.length * NUV); pq.needsUpdate = true;
+  fumacas.forEach((l, id) => {
+    const r = rastros.get(id), x = m.find(y => y.id === id);
+    l.visible = !!(r && r.length > 1 && x);
+    if (!l.visible) return;
+    const arr = l.geometry.attributes.position;
+    r.forEach((p, k) => arr.setXYZ(k, p.x, p.y, p.z));
+    l.material.color.setHex(corMissil(x));
+    l.geometry.setDrawRange(0, r.length); arr.needsUpdate = true;
+  });
+}
+
+// ---------- menu ----------
+let LISTA = null;
+async function menu() {
+  gen++; jogando = pausado = false; W.postMessage({ tipo: 'para' }); document.exitPointerLock?.();
+  $('tela').style.display = 'none'; $('menu').style.display = 'block';
+  $('hud').textContent = $('topo').textContent = $('alerta').textContent = '';
+  if (LISTA) return;
+  LISTA = {"modos": [{"id": "dogfight", "nome": "Dogfight", "descricao": "Você contra o PilotMast, só canhão, como no treino.", "precisa_ckpt": true}, {"id": "dogfight_misseis", "nome": "Dogfight com mísseis", "descricao": "Contra o PilotMast, os dois com 4 mísseis e 12 flares. Ele trava, lança, foge dos seus mísseis e solta flares.", "precisa_ckpt": true}, {"id": "missil_longe", "nome": "Míssil de longe", "descricao": "O PilotMast nasce a 8-12 km, de frente: ele trava e lança antes do canhão. Fuja do míssil com manobra e flares, ou lance primeiro.", "precisa_ckpt": true}, {"id": "defesa", "nome": "Na cauda do PilotMast", "descricao": "Você nasce 3-5 km atrás dele, pronto para travar e lançar. Ele tem que fugir dos seus mísseis com manobra e flares e virar o jogo.", "precisa_ckpt": true}, {"id": "interceptar", "nome": "Interceptar o bombardeiro", "descricao": "O PilotMast vem bombardear a sua base (canhões AA e SAMs são seus). Derrube-o antes que destrua o alvo e saia.", "precisa_ckpt": true}, {"id": "bombardeio", "nome": "Bombardeio", "descricao": "A missão do PilotMast, com você no lugar dele: destrua o alvo com 2 bombas guiadas (B solta, na zona de lançamento) e volte à saída. Canhões AA até 3 km de altura, SAMs mais longe e às vezes um caça (regra fixa).", "precisa_ckpt": false}]};
+  $('toque').hidden = !matchMedia('(pointer: coarse)').matches;
+  $('cards').innerHTML = LISTA.modos.map(m => `
+    <button class="card lado" data-id="${m.id}">
+      <div class="foto"><img src="/pilotmast/play/fotos/${m.id}.jpg" alt="" onerror="this.remove()"></div>
+      <div class="txt"><b>${m.nome}</b><span class="d">${m.descricao}</span></div>
+    </button>`).join('');
+  $('cards').addEventListener('click', ev => {
+    const c = ev.target.closest('.card'); if (!c) return;
+    modo = c.dataset.id; trancar(); comecar();
+  });
+}
+const trancar = () => document.body.requestPointerLock()?.catch?.(() => {});
+
+async function comecar() {
+  jogando = pausado = false;
+  $('menu').style.display = 'none';
+  $('tela').style.display = 'grid';
+  $('tela').innerHTML = '<div><p>preparando a partida… (a primeira demora uns segundos)</p></div>';
+  const g = ++gen;
+  try {
+    const nova = await novaPartida(modo, g);
+    if (g !== gen) return;
+    info = nova;
+  } catch (e) {
+    if (g !== gen) return;
+    $('tela').innerHTML = `<div><h1>erro</h1><p>${e.message}</p><p>clique para tentar de novo · M para o menu</p></div>`;
+    return;
+  }
+  const chave = JSON.stringify(info.terreno) + info.estado.lados.length;
+  if (cena && chave !== terrenoAtual) {   // terreno novo a cada partida: refaz a cena
+    cena.renderer.dispose(); cena.renderer.forceContextLoss(); cena.renderer.domElement.remove(); cena = null;
+  }
+  terrenoAtual = chave;
+  if (!cena) montarCena();
+  novosSitios();
+  ant = cur = info.estado; tAnt = tCur = performance.now();
+  const f = frenteENU(cur.lados[info.humano].q);
+  az = Math.atan2(f[1], f[0]); el = Math.asin(Math.max(-1, Math.min(1, f[2])));
+  ctrl.manete = 0.7;
+  jogando = true;
+  $('tela').style.display = 'none';
+  const contra = info.sem_oponente ? 'a base, sem caça' : info.adversario === 'rede' ? 'PilotMast' : 'caça de defesa';
+  $('topo').textContent = `${LISTA.modos.find(x => x.id === modo).nome} · contra: ${contra} · beta`;
+  rede(g);
+}
+
+const rede = g => W.postMessage({ tipo: 'vai', g });
+// a física roda num worker (Python no navegador); ver worker.js
+const W = new Worker('/pilotmast/play/worker.js?v=a3bbd96e68', { type: 'module' });
+let espera = null, falhou = null, pausado = false;
+const novaPartida = (m, g) => new Promise((ok, nao) => {
+  if (falhou) return nao(new Error(falhou));
+  espera = { g, ok, nao }; W.postMessage({ tipo: 'nova', g, modo: m });
+});
+W.onerror = e => { falhou = e.message || 'worker'; espera?.nao(new Error(falhou)); };
+W.onmessage = ({ data: d }) => {
+  if (d.tipo === 'pronto') { $('carga').textContent = ''; return; }
+  if (d.tipo === 'info') { if (espera?.g === d.g) espera.ok(d.info); return; }
+  if (d.tipo === 'erro') {
+    console.error(d.msg);
+    if (d.g === null) { falhou = d.msg; $('carga').textContent = 'simulador não carregou; recarregue a página'; }
+    if (espera && (d.g === null || espera.g === d.g)) espera.nao(new Error('o simulador falhou'));
+    if (d.g === gen && jogando) partidaCaiu('o simulador falhou');
+    return;
+  }
+  if (d.tipo === 'estado' && d.g === gen && jogando) {
+    ant = cur; cur = d.e; tAnt = tCur; tCur = performance.now();
+    registrar(cur);
+    if (cur.fim) fim(cur);
+  }
+};
+function partidaCaiu(msg) { jogando = false; $('tela').style.display = 'grid'; $('tela').innerHTML = `<div><h1>partida caiu</h1><p>${msg}</p><p>clique para recomeçar · M para o menu</p></div>`; }
+function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
+  if (!jogando || pausado) return;
+  pausado = true; W.postMessage({ tipo: 'para' });
+  $('tela').style.display = 'grid'; $('tela').innerHTML = '<div><h1>pausado</h1><p>clique para continuar · M para o menu</p></div>';
+}
+function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
+const MISSAO = t => t;
+const MOTIVO = { abatido: 'abatido', chao: 'bateu no chão', fora: 'saiu da arena', tempo: 'acabou o tempo', colisao: 'colisão', violacao: 'violação' };
+function fim(e) {
+  jogando = false;
+  document.exitPointerLock();
+  const h = info.humano, ia = info.ia;
+  const titulo = e.resultado > 0 ? 'VITÓRIA' : e.resultado < 0 ? 'DERROTA' : 'EMPATE';
+  const porque = e.bomba?.motivo ? (h === 0 ? '' : 'bombardeiro: ') + MISSAO(e.bomba.motivo) : e.motivo[h] !== 'vivo' ? 'você: ' + (MOTIVO[e.motivo[h]] || e.motivo[h]) : 'IA: ' + (MOTIVO[e.motivo[ia]] || e.motivo[ia]);
+  const placar2 = e.lados.length > 2 ? (e.lados[h].dano >= .999 || e.motivo[h] !== 'vivo' ? 'você: ' + (MOTIVO[e.motivo[h]] || 'abatido') : 'os dois drones cinzas caíram') : null;
+  const arma = !placar2 && !e.bomba && (e.abate_missil || []).some(x => x) ? ' (míssil)' : '';
+  $('tela').style.display = 'grid';
+  $('tela').innerHTML = `<div><h1>${titulo}</h1><p>${placar2 || porque}${arma} · ${e.t.toFixed(0)} s · ${placar2 ? '' : `dano causado ${(e.lados[ia].dano * 100).toFixed(0)}%, `}sofrido ${(e.lados[h].dano * 100).toFixed(0)}%</p><p>clique ou R para jogar de novo · M para o menu</p></div>`;
+}
+
+$('tela').addEventListener('click', () => { trancar(); if (!jogando) comecar(); else retomar(); });
+document.addEventListener('mousedown', () => { if (jogando && !pausado && !document.pointerLockElement) trancar(); });
+document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) return retomar(); pausar(); ctrl.gatilho = ctrl.missil = ctrl.flare = ctrl.chaff = ctrl.bomba = false; });
+document.addEventListener('mousemove', e => {
+  if (!document.pointerLockElement || !jogando) return;
+  az -= e.movementX * SENS;
+  el = Math.max(-1.45, Math.min(1.45, el - e.movementY * SENS));
+});
+document.addEventListener('mousedown', e => { if (e.button === 0 && document.pointerLockElement && jogando) ctrl.gatilho = true; });
+document.addEventListener('mouseup', e => { if (e.button === 0) ctrl.gatilho = false; });
+document.addEventListener('keydown', e => {
+  tecla[e.code] = true;
+  if (e.code === 'Space' && jogando) { e.preventDefault(); ctrl.missil = true; }
+  if (e.code === 'KeyC' && jogando) ctrl.flare = true;
+  if (e.code === 'KeyV' && jogando) ctrl.chaff = true;
+  if (e.code === 'KeyB' && jogando) ctrl.bomba = true;
+  if (e.code === 'KeyR' && $('menu').style.display === 'none') { trancar(); comecar(); }
+  if (e.code === 'KeyM') menu();
+});
+document.addEventListener('keyup', e => {
+  tecla[e.code] = false;
+  if (e.code === 'Space') ctrl.missil = false;
+  if (e.code === 'KeyC') ctrl.flare = false;
+  if (e.code === 'KeyV') ctrl.chaff = false;
+  if (e.code === 'KeyB') ctrl.bomba = false;
+});
+
+// mira: retículo (para onde o mouse aponta), cruz do nariz com o cone de 2° do canhão, caixa do inimigo
+const cv = $('mira'), g2 = cv.getContext('2d');
+function projetar(p) {   // ponto three -> tela, com flag de "atrás da câmera"
+  const v = p.clone().project(cena.cam);
+  return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, atras: v.z > 1 };
+}
+function desenharMira(eu, ele, frente, naZona, travado) {
+  if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; } else g2.clearRect(0, 0, cv.width, cv.height);
+  g2.lineWidth = 1.5; g2.font = '12px ui-monospace'; g2.textAlign = 'center';
+  const ret = projetar(eu.p.clone().add(V3(...miraP3()).multiplyScalar(2000)));
+  g2.strokeStyle = '#E7F0E9'; g2.beginPath(); g2.arc(ret.x, ret.y, 9, 0, 7); g2.stroke();
+  // a cruz fica na distância do inimigo: a câmera está 9 m acima do canhão, e desenhada sempre a 1000 m ela errava até 3° de perto
+  const alc = ele ? Math.max(60, Math.min(900, cur.dist)) : 900;
+  const nariz = projetar(eu.p.clone().add(frente.clone().multiplyScalar(alc)));
+  if (!nariz.atras) {
+    const raio = Math.max(Math.tan(2 * Math.PI / 180), 8 / alc) / Math.tan(cena.cam.fov * Math.PI / 360) * innerHeight / 2;
+    g2.strokeStyle = naZona ? '#B6E33C' : '#97AB9E';
+    g2.beginPath(); g2.arc(nariz.x, nariz.y, raio, 0, 7); g2.stroke();
+    g2.beginPath(); g2.moveTo(nariz.x - 7, nariz.y); g2.lineTo(nariz.x + 7, nariz.y); g2.moveTo(nariz.x, nariz.y - 7); g2.lineTo(nariz.x, nariz.y + 7); g2.stroke();
+  }
+  if (ele && cur.acertando) {   // no inimigo, onde a bala chega: o simulador confirmou dano neste instante
+    const x0 = projetar(ele.p);
+    g2.strokeStyle = '#B6E33C'; g2.lineWidth = 3; g2.beginPath();
+    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { g2.moveTo(x0.x + a * 9, x0.y + b * 9); g2.lineTo(x0.x + a * 20, x0.y + b * 20); }
+    g2.stroke(); g2.lineWidth = 1.5;
+  }
+  if (ele && cur.dist < 1500) {   // mira de avanço: ponha a cruz em cima deste ponto para a bala encontrar o alvo
+    const a = projetar(P3(...cur.mira)), q = projetar(ele.p);
+    if (!a.atras && !q.atras) {
+      g2.strokeStyle = g2.fillStyle = naZona ? '#B6E33C' : '#e3d23c';
+      g2.beginPath(); g2.moveTo(q.x, q.y); g2.lineTo(a.x, a.y); g2.stroke();
+      g2.beginPath(); g2.arc(a.x, a.y, 7, 0, 7); g2.stroke(); g2.beginPath(); g2.arc(a.x, a.y, 2, 0, 7); g2.fill();
+    }
+  }
+  if (ele) marcador(ele.p, (cur.dist / 1000).toFixed(2) + ' km', '#e3573c', travado);
+  const B = cur.bomba;
+  if (B && info.humano === 0) {   // bombardeio: o alvo (depois a saída) em amarelo
+    const q = B.destruido ? [B.saida[0], B.saida[1], eu.b.pos[2]] : B.alvo, p = P3(...q);
+    marcador(p, (B.destruido ? 'SAÍDA ' : 'ALVO ') + (eu.p.distanceTo(p) / 1000).toFixed(1) + ' km', B.zona ? '#B6E33C' : '#e3d23c', false);
+  }
+}
+function marcador(p, dist, cor, travado) {
+  const alvo = projetar(p);
+  const dentro = !alvo.atras && alvo.x > 0 && alvo.x < innerWidth && alvo.y > 0 && alvo.y < innerHeight;
+  g2.strokeStyle = g2.fillStyle = cor;
+  if (dentro) {
+    g2.strokeRect(alvo.x - 14, alvo.y - 14, 28, 28); g2.fillText(dist, alvo.x, alvo.y + 28);
+    if (travado) { g2.strokeStyle = '#B6E33C'; g2.beginPath(); g2.arc(alvo.x, alvo.y, 22, 0, 7); g2.stroke(); }
+  } else {   // seta na borda apontando para o inimigo
+    const cx = innerWidth / 2, cy = innerHeight / 2;
+    let dx = alvo.x - cx, dy = alvo.y - cy;
+    if (alvo.atras) { dx = -dx; dy = -dy; }
+    const a = Math.atan2(dy, dx), r = Math.min(cx, cy) - 40;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    g2.save(); g2.translate(x, y); g2.rotate(a);
+    g2.beginPath(); g2.moveTo(14, 0); g2.lineTo(-8, -9); g2.lineTo(-8, 9); g2.closePath(); g2.fill(); g2.restore();
+    g2.fillText(dist, x, y + 24);
+  }
+}
+const miraP3 = () => { const m = miraENU(); return [m[0], m[2], -m[1]]; };
+const barra = (v, tipo) => `<span class="barra${tipo ? ' ' + tipo : ''}"><i style="width:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></i></span>`;
+
+function posarJatos(L, dt, agora) {
+  L.forEach((s, i) => {
+    const v = jatoDe(i), j = jatos[v]; j.position.copy(s.p);
+    if (info.sem_oponente && i === info.ia) { j.visible = false; return; }   // missão sem caça: não há outro jato
+    orientar(j, { w: s.q.w, x: s.q.x, y: s.q.y, z: s.q.z });
+    if (tAbate[v] !== null && cur.t < tAbate[v]) { tAbate[v] = null; restos[v].limpar(); }   // partida nova
+    if (tAbate[v] === null && s.b.dano >= 0.999) {   // abatido agora: vira destroços
+      const a = ant.lados[i], dtq = Math.max(1e-3, cur.t - ant.t);
+      tAbate[v] = cur.t; restos[v].iniciar(P3(...s.b.pos), P3(...s.b.pos).sub(P3(...a.pos)).divideScalar(dtq), j.quaternion, v + 1);
+    }
+    j.visible = tAbate[v] === null;
+    if (restos[v]) restos[v].atualizar(tAbate[v] === null ? -1 : cur.t - tAbate[v]);
+    const missao = i === 0 && cur.bomba && !cur.bomba.destruido ? cur.bomba : null;   // quem bombardeia abre as portas na zona de soltar
+    animar(j, { carga: ((-3 + (s.b.cmd[0] + 1) * 6) - 1) / 8, rolagem: s.b.cmd[1], manete: s.b.manete, n: s.b.n, tiro: s.b.gatilho && s.b.municao > 0,
+      baia: cur.t < portas[i] || missao?.zona && missao.restam ? 1 : 0, bombas: missao?.restam ?? 0 }, agora / 1000, dt);   // carga: G pedido (-3..9) -> desvio relativo a 1 G
+  });
+}
+
+const camPos = V3(), camAlvo = V3();
+let ultimo = performance.now(), ultHud = 0;
+function quadro(agora) {
+  requestAnimationFrame(quadro);
+  const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
+  if (!cena || !cur || FOTO) return;
+  if (jogando && !pausado) {
+    W.postMessage({ tipo: 'ctrl', c: { mira: miraENU(), ...ctrl } });
+    ctrl.rolagem = (tecla.KeyD ? 1 : 0) - (tecla.KeyA ? 1 : 0);
+    ctrl.manete = Math.max(0, Math.min(1, ctrl.manete + ((tecla.KeyW ? 1 : 0) - (tecla.KeyS ? 1 : 0)) * 0.6 * dt));
+  }
+  // interpola entre os dois últimos estados recebidos (atraso de um pedido, ~20 ms)
+  const k = tCur > tAnt ? Math.min(1, (agora - tCur) / (tCur - tAnt)) : 1;
+  const L = cur.lados.map((_, s) => {
+    const a = ant.lados[s], b = cur.lados[s];
+    return { p: P3(...a.pos).lerp(P3(...b.pos), k), q: qThree(a.q).slerp(qThree(b.q), k), b };
+  });
+  posarJatos(L, dt, agora);
+  desenharMisseis(cur);
+  const passou = Math.min(.1, (agora - tCur) / 1000);   // a bala continua andando entre um estado e outro
+  balas(cur.balas.map(b => { const v = P3(b[3], b[4], b[5]); return { p: P3(b[0], b[1], b[2]).addScaledVector(v, passou), v }; }));
+  if (bomb && cur.bomba) bomb.atualizar({ t: cur.t + Math.min(.2, (agora - tCur) / 1000), aviao: L[0].p, atirando: cur.bomba.atirando, destruido: cur.bomba.destruido,
+    no_ar: cur.bomba.no_ar.map(([k, ...q]) => ({ p: P3(...q), rastro: rastrosB.get(k) || [] })),
+    eventos: cur.bomba.impactos.map(([t, x, y, z, ac]) => ({ t, p: P3(x, y, z), acertou: !!ac })) });
+  const eu = L[info.humano], ele = info.sem_oponente || cur.lados[cur.alvo].dano >= 0.999 ? null : L[cur.alvo];
+  const m = V3(...miraP3());
+  camPos.copy(eu.p).addScaledVector(m, -DIST_CAM).add(V3(0, ALTO_CAM, 0));
+  camAlvo.copy(eu.p).addScaledVector(m, 300);
+  cena.cam.position.copy(camPos); cena.cam.lookAt(camAlvo);
+  cena.desenhar();
+  if (bomb) bomb.inset(cena.renderer, $('bomba')); else $('bomba').style.display = 'none';
+
+  const frente = V3(0, 0, 1).applyQuaternion(jatos[1].quaternion);
+  const naZona = !!ele && cur.na_zona;   // a mesma conta que dá o dano, feita no simulador
+  const E = cur.eu, travado = E && E.trava >= 1;
+  desenharMira(eu, ele, frente, naZona, travado);
+  if (dupla()) L.forEach((s, i) => {   // 2v2: o ala em verde e o outro cinza
+    if (i === info.humano || s === ele || s.b.dano >= 0.999) return;
+    marcador(s.p, (amigo(i) ? 'ALA ' : '') + (eu.p.distanceTo(s.p) / 1000).toFixed(2) + ' km', amigo(i) ? '#B6E33C' : '#9c5348', false);
+  });
+  const b = eu.b, ia = cur.lados[cur.alvo];
+  let armas = '';
+  if (cur.bomba && info.humano === 0) armas += `bombas ${'▮'.repeat(cur.bomba.restam)}${'▯'.repeat(Math.max(0, 2 - cur.bomba.restam))}  alvo ${cur.bomba.destruido ? 'DESTRUÍDO, volte à saída' : 'de pé'}\n`;
+  if (E) armas += `mísseis ${'▮'.repeat(E.misseis)}${'▯'.repeat(Math.max(0, 4 - E.misseis))}  flares ${E.flares}${E.chaff !== undefined ? `  chaff ${E.chaff}` : ''}   trava ${barra(E.trava, E.trava >= 1 ? '' : 'aviso')} ${travado ? (E.na_zona ? 'TRAVADO, NA ZONA: ESPAÇO' : 'TRAVADO, fora de alcance') : ''}\n`;
+  if (agora - ultHud < 66) return;   // texto a 15 Hz
+  ultHud = agora;
+  $('hud').innerHTML =
+    `vel   ${(b.V * 3.6).toFixed(0).padStart(5)} km/h     G ${b.n.toFixed(1)}\n` +
+    `alt   ${(b.pos[2]).toFixed(0).padStart(5)} m   chão ${b.agl.toFixed(0)} m\n` +
+    `manete ${barra(ctrl.manete)} ${(ctrl.manete * 100).toFixed(0)}%\n` +
+    `munição ${barra(b.municao)}\n` + armas +
+    `seu dano ${barra(b.dano, 'ruim')}  ${info.sem_oponente ? '' : (dupla() ? 'cinzas ' + [1, 3].map(i => barra(cur.lados[i].dano, 'ruim')).join(' ') + '  ala ' + barra(cur.lados[2].dano, 'ruim') : 'dano na IA ' + barra(ia.dano, 'ruim'))}\n` +
+    `tempo ${cur.duracao > 1e6 ? (cur.t / 60 | 0) + ':' + String(cur.t % 60 | 0).padStart(2, '0') + ' (sem limite)' : (cur.duracao - cur.t).toFixed(0) + ' s'}   ${cur.acertando ? 'ACERTANDO' : naZona ? 'NA ZONA: ATIRE' : ''}`;
+  const alertas = [];
+  if (E?.missil_vindo) alertas.push('MÍSSIL! (C solta flare)');
+  if (cur.bomba?.sob_fogo > 0) alertas.push(info.humano === 0 ? 'ANTIAÉREA! suba acima de 3 km ou saia de perto' : 'seus canhões AA atiram nele');
+  const imp = (cur.bomba?.impactos || []).filter(x => cur.t - x[0] < 4).pop();
+  if (imp) alertas.push(imp[4] ? 'BOMBA ACERTOU O ALVO' : 'a bomba errou');
+  if (cur.bomba?.zona && info.humano === 0) alertas.push('NA ZONA: B solta a bomba');
+  if (E?.sam_vindo) alertas.push('SAM! (V solta chaff; de través para o radar ele funciona melhor)');
+  else if (E?.radar > 0) alertas.push(E.radar >= 1 ? 'RADAR TE VÊ: DESÇA' : 'radar ' + Math.round(E.radar * 100) + '%');
+  $('alerta').textContent = alertas.join('   ');
+}
+
+requestAnimationFrame(quadro); menu();
+</script>
+</body>
+</html>

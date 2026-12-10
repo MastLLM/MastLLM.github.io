@@ -1,0 +1,1 @@
+three.js: MIT (three/LICENSE). Pyodide: MPL-2.0, https://github.com/pyodide/pyodide. CPython: PSF-2.0. NumPy: BSD-3-Clause (inside its wheel).
