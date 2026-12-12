@@ -171,8 +171,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:0;backg
 
 /* PilotMast, EdiMast, empresa */
 .fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 4px;margin:0 calc(-1*var(--gd)) 28px calc(var(--mx) - var(--g) + 3px)}
-.fotos figure{grid-column:span 3}.fotos figure:first-child{grid-column:span 6}.fotos img{width:100%;height:auto}.fotos figure:first-child img{aspect-ratio:21/9;object-fit:cover}.fotos figcaption{padding:12px var(--gd) 0 calc(var(--g) - var(--mx) - 3px)}.fotos figure:nth-child(3) figcaption{padding-left:16px}
-@media (max-width:700px){.fotos figure{grid-column:span 6}.fotos figure:nth-child(3) figcaption{padding-left:calc(var(--g) - var(--mx) - 3px)}}
+.fotos figure{grid-column:span 3}.fotos figure:first-child{grid-column:span 6}.fotos img{width:100%;height:auto}.fotos figure:first-child img{aspect-ratio:21/9;object-fit:cover}.fotos figcaption{padding:12px var(--gd) 0 calc(var(--g) - var(--mx) - 3px)}.fotos figure:nth-child(2n+3) figcaption{padding-left:16px}
+@media (max-width:700px){.fotos figure{grid-column:span 6}.fotos figure:nth-child(2n+3) figcaption{padding-left:calc(var(--g) - var(--mx) - 3px)}}
 .empresa{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,110px);align-items:center;min-height:calc(86svh - 64px)}.empresa .marca{width:clamp(120px,27vw,430px);height:auto}.empresa h1{font-size:clamp(2.7rem,7.4vw,7.6rem)}
 .empresa::before{display:none}.empresa{padding-left:var(--mx)}
 @media (max-width:700px){.empresa{grid-template-columns:1fr;padding-left:var(--g)}}

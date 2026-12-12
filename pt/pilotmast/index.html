@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="x-default" href="https://mastllm.com/pilotmast/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <script>try{var l=localStorage.idioma??(/^pt/i.test(navigator.language)?"pt":"en");if(document.documentElement.lang=="en"&&l=="pt")location.replace("/pt/pilotmast/"+location.hash)}catch(e){}</script>
 <script src="/site.js?v=1" defer></script>
 </head>
@@ -80,9 +80,19 @@
   <dl class="ficha">
     <div><dt>Interceptar</dt><dd>Calcular onde o outro avião vai estar e chegar antes.</dd></div>
     <div><dt>Combater</dt><dd>Curvar, trocar velocidade por altura e manter a posição atrás do adversário.</dd></div>
-    <div><dt>Escapar</dt><dd>Quebrar o travamento com manobra, flares e chaff.</dd></div>
+    <div><dt>Escapar</dt><dd>Quebrar o travamento do míssil com manobra e flares.</dd></div>
+    <div><dt>Bombardear</dt><dd>Chegar a um alvo defendido, acertar a bomba e voltar.</dd></div>
+    <div><dt>Atravessar a defesa aérea</dt><dd>Esconder-se do radar nos vales, quebrar a trava dos SAMs com manobra e chaff, enquanto mísseis antirradiação vão atrás dos radares.</dd></div>
     <div><dt>Respeitar o chão</dt><dd>Voar sobre terreno difícil com proteção automática contra colisão.</dd></div>
   </dl>
+</section>
+
+<section class="s nevoa">
+  <h2>Pesquisa: o enxame.</h2>
+  <div class="texto">
+    <p>Num experimento à parte, dezesseis drones PilotMast trocam o que veem e voam uma missão juntos: atravessar uma rede de defesa aérea com interferidores, iscas, mísseis antirradiação e bombas. É pesquisa no começo, feita inteiramente em simulação.</p>
+    <p class="acoes"><a class="elo" href="https://www.youtube.com/@MastLLM">Ver os nossos filmes no YouTube</a></p>
+  </div>
 </section>
 
 <section class="s noite">
@@ -92,9 +102,11 @@
     <p class="acoes"><a class="botao" href="/pt/pilotmast/jogar/">Jogar a beta</a></p>
   </div>
   <div class="fotos">
-    <figure><img src="/midia/jogo-interceptar.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: um caça branco com o pós-combustor aceso sobre um relevo em linhas"><figcaption>Interceptação: alcance o PilotMast antes que ele alcance a sua base.</figcaption></figure>
-    <figure><img src="/midia/jogo-dogfight.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: o caça do jogador de frente para o PilotMast, ao longe"><figcaption>Dogfight: você e o PilotMast, só com canhão.</figcaption></figure>
-    <figure><img src="/midia/jogo-defesa.jpg" width="960" height="540" loading="lazy" alt="Tela do jogo: o jogador perseguindo o PilotMast"><figcaption>Na cauda: você começa atrás, e ele precisa se livrar de você.</figcaption></figure>
+    <figure><img src="/midia/jogo-interceptar.jpg?v=2" width="960" height="540" loading="lazy" alt="Tela do jogo: o caça branco do jogador sobre a base, com o PilotMast em lima à frente"><figcaption>Interceptação: alcance o PilotMast antes que ele alcance a sua base.</figcaption></figure>
+    <figure><img src="/midia/jogo-dogfight.jpg?v=2" width="960" height="540" loading="lazy" alt="Tela do jogo: o caça branco do jogador e o PilotMast, em lima, num duelo de canhão sobre um relevo preto em linhas"><figcaption>Dogfight: você e o PilotMast, só com canhão.</figcaption></figure>
+    <figure><img src="/midia/jogo-defesa.jpg?v=2" width="960" height="540" loading="lazy" alt="Tela do jogo: o PilotMast, em lima, soltando flares com o caça do jogador atrás"><figcaption>Na cauda: você começa atrás, e ele precisa se livrar de você.</figcaption></figure>
+    <figure><img src="/midia/jogo-missil_longe.jpg?v=2" width="960" height="540" loading="lazy" alt="Tela do jogo: o caça branco do jogador e o PilotMast trocando mísseis, dois rastros se cruzando"><figcaption>Mísseis de longe: vocês começam de frente, a 8 a 12 km.</figcaption></figure>
+    <figure><img src="/midia/jogo-bombardeio.jpg?v=2" width="960" height="540" loading="lazy" alt="Tela do jogo: um caça soltando uma bomba guiada sobre um alvo em vermelho, com fogo antiaéreo em volta"><figcaption>Bombardeio: a missão do PilotMast, com você no manche.</figcaption></figure>
   </div>
   <p class="nota">Imagens da beta.</p>
 </section>
@@ -120,6 +132,8 @@
       <li><a href="https://huggingface.co/Mast-LLM">Hugging Face</a></li>
       <li><a href="https://github.com/MastLLM">GitHub</a></li>
       <li><a href="https://www.instagram.com/mast.llm/">Instagram</a></li>
+      <li><a href="https://x.com/MastLLM">X</a></li>
+      <li><a href="https://www.youtube.com/@MastLLM">YouTube</a></li>
     </ul>
   </div>
 </footer>
