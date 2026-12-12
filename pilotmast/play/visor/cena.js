@@ -89,8 +89,8 @@ const FUS_ST = [[9.2, 0, 0, 0, -.05, 1.3], [7.6, 1.15, .26, .16, -.05, 1.25], [5
 const DORSO = [[3.2, .85, .42, .05, .72, 2.6], [1.8, .95, .46, .05, .74, 2.4], [-1.5, .8, .3, .05, .74, 2.2], [-4.5, .4, .04, .05, .62, 2]];
 const WING_ST = [[2.4, 2.8], [9.1, -4.3], [9.5, -5.3], [8.6, -6.1], [3.2, -4.6], [2.2, -5.4]];
 // verde: a IA (drone); cinza: o adversário dela no treino (drone stealth); qualquer outro: o humano (caça com cabine)
-export function jato(scene, cor) {
-  const ia = cor === LIME, st = cor === CINZA;
+export function jato(scene, cor, ia = cor === LIME) {
+  const st = cor === CINZA;
   const mat = cascaJato(cor), solta = casca(cor), luz = new THREE.MeshBasicMaterial({ color: cor }), ace = (m, a, o = .85) => arestas(m, cor, a, o);
   const g = new THREE.Group(), sup = { carga: 0, rolagem: 0 };
   g.userData.sup = sup; g.userData.cor = cor;

@@ -30,7 +30,7 @@ export function criarBombardeio(scene, base, altura, meu = false) {
 
   // balas: um traço por bala, do cano ao avião
   const geoB = new THREE.BufferGeometry();
-  geoB.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(canos.length * BALAS * 6), 3));
+  geoB.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(Math.max(canos.length * BALAS, 256) * 6), 3));
   const balas = new THREE.LineSegments(geoB, new THREE.LineBasicMaterial({ color: 0xffc14d, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false }));
   balas.frustumCulled = false; g.add(balas);
   const bocas = canos.map(p => {
@@ -80,11 +80,12 @@ export function criarBombardeio(scene, base, altura, meu = false) {
   let camBomba = null;   // { p, alvo } para a câmera da bomba, ou null
   /* t: s da missão; aviao: Vector3; no_ar: [{p, rastro: [Vector3]}]; atirando: índices dos canhões;
      destruido: bool; eventos: [{t, p, acertou}] (impactos, em ordem) */
-  function atualizar({ t, aviao, no_ar, atirando, destruido, eventos }) {
+  function atualizar({ t, aviao, no_ar, atirando, destruido, eventos, granadas }) {   // granadas: [{p, d}] no ar (de 11/12 em diante); sem elas, o traço inventado de antes
     predio.visible = !destruido; escombros.visible = destruido; saida.visible = destruido;
     const pb = balas.geometry.attributes.position; let n = 0;
     bocas.forEach((b, k) => { b.visible = atirando.includes(k) && Math.floor(t * 20 + k) % 2 === 0; });
-    for (const k of atirando) {
+    for (const { p, d } of (granadas || []).slice(0, 256)) { const q = p.clone().addScaledVector(d, -45); pb.setXYZ(n++, q.x, q.y, q.z); pb.setXYZ(n++, p.x, p.y, p.z); }
+    if (!granadas) for (const k of atirando) {
       const c = canos[k]; if (!c) continue;
       const D = c.distanceTo(aviao), cicl = D / V_BALA;
       for (let j = 0; j < BALAS; j++) {
