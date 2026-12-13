@@ -120,7 +120,7 @@ const SENS = 0.0022, DIST_CAM = 42, ALTO_CAM = 9;
 const $ = id => document.getElementById(id);
 
 let restos = [], tAbate = [null, null];   // destroços de cada jato e hora do abate (tempo do jogo)
-let cena = null, jatos = [], info = null, ant = null, cur = null, tAnt = 0, tCur = 0, jogando = false, gen = 0;
+let cena = null, jatos = [], info = null, ant = null, cur = null, tr = 0, fila = [], jogando = false, gen = 0;
 let modo = 'dogfight', terrenoAtual = null;
 // mira no mundo (ENU): azimute a partir do leste, elevação
 let az = 0, el = 0;
@@ -290,7 +290,7 @@ async function comecar() {
   terrenoAtual = chave;
   if (!cena) montarCena();
   novosSitios();
-  ant = cur = info.estado; tAnt = tCur = performance.now();
+  ant = cur = info.estado; fila.length = 0; tr = cur.t - atraso();
   const f = frenteENU(cur.lados[info.humano].q);
   az = Math.atan2(f[1], f[0]); el = Math.asin(Math.max(-1, Math.min(1, f[2])));
   ctrl.manete = 0.7;
@@ -322,9 +322,7 @@ W.onmessage = ({ data: d }) => {
     return;
   }
   if (d.tipo === 'estado' && d.g === gen && jogando) {
-    ant = cur; cur = d.e; tAnt = tCur; tCur = performance.now();
-    registrar(cur);
-    if (cur.fim) fim(cur);
+    fila.push(d.e);
   }
 };
 function partidaCaiu(msg) { jogando = false; $('tela').style.display = 'grid'; $('tela').innerHTML = `<div><h1>match crashed</h1><p>${msg}</p><p>click to restart · M for the menu</p></div>`; }
@@ -483,6 +481,16 @@ function posarJatos(L, dt, agora) {
 const camPos = V3(), camAlvo = V3();
 let ultimo = performance.now(), ultHud = 0, ativo = 0;
 addEventListener('resize', () => { ativo = performance.now(); });
+// A tela toca os estados pelo relógio da simulação, um pouco atrás do último recebido: eles chegam em ritmo irregular
+// (10 a 70 ms no enxame) e, interpolando pela hora de chegada, o avião parava e pulava.
+const atraso = () => info.enxame ? .08 : .03;
+function tocar(dt) {
+  const ult = fila.length ? fila[fila.length - 1].t : cur.t, alvo = ult - atraso();
+  tr += dt * (1 + Math.max(-.1, Math.min(.1, (alvo - tr) * 2)));
+  if (alvo - tr > .3) tr = alvo;   // aba escondida ou travada longa: salta para o presente
+  tr = Math.min(tr, ult);
+  while (jogando && fila.length && cur.t < tr) { ant = cur; cur = fila.shift(); registrar(cur); if (cur.fim) fim(cur); }
+}
 function quadro(agora) {
   requestAnimationFrame(quadro);
   const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
@@ -493,18 +501,18 @@ function quadro(agora) {
     ctrl.rolagem = (tecla.KeyD ? 1 : 0) - (tecla.KeyA ? 1 : 0);
     ctrl.manete = Math.max(0, Math.min(1, ctrl.manete + ((tecla.KeyW ? 1 : 0) - (tecla.KeyS ? 1 : 0)) * 0.6 * dt));
   }
-  // interpola entre os dois últimos estados recebidos (atraso de um pedido, ~20 ms)
-  const k = tCur > tAnt ? Math.min(1, (agora - tCur) / (tCur - tAnt)) : 1;
+  tocar(dt);
+  const k = cur.t > ant.t ? Math.max(0, Math.min(1, (tr - ant.t) / (cur.t - ant.t))) : 1;
   const L = cur.lados.map((_, s) => {
     const a = ant.lados[s], b = cur.lados[s];
     return { p: P3(...a.pos).lerp(P3(...b.pos), k), q: qThree(a.q).slerp(qThree(b.q), k), b };
   });
   posarJatos(L, dt, agora);
   desenharMisseis(cur); desenharGE(cur, agora / 1000);
-  const passou = Math.min(.1, (agora - tCur) / 1000);   // a bala continua andando entre um estado e outro
+  const passou = Math.max(-.1, Math.min(0, tr - cur.t));   // a bala acompanha o relógio de desenho
   balas(cur.balas.map(b => { const v = P3(b[3], b[4], b[5]); return { p: P3(b[0], b[1], b[2]).addScaledVector(v, passou), v }; }));
   if (cur.enxame) alvosEnx.forEach(a => { const c = cur.enxame.caidos.includes(a.k); a.de.visible = !c; a.ruina.visible = c; });
-  if (bomb && cur.bomba) bomb.atualizar({ t: cur.t + Math.min(.2, (agora - tCur) / 1000), aviao: L[info.enxame ? info.humano : 0].p, atirando: cur.bomba.atirando,
+  if (bomb && cur.bomba) bomb.atualizar({ t: Math.min(tr, cur.t), aviao: L[info.enxame ? info.humano : 0].p, atirando: cur.bomba.atirando,
     destruido: cur.enxame ? cur.enxame.caidos.includes(0) : cur.bomba.destruido,
     no_ar: cur.bomba.no_ar.map(([k, ...q]) => ({ p: P3(...q), rastro: rastrosB.get(k) || [] })),
     eventos: cur.bomba.impactos.map(([t, x, y, z, ac]) => ({ t, p: P3(x, y, z), acertou: !!ac })),
