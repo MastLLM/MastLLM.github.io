@@ -77,15 +77,20 @@ function chao(scene, altura, raio) {
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
-  const malha = (lado, n, y) => {
-    const g = new THREE.PlaneGeometry(lado, lado, n, n).rotateX(-Math.PI / 2), pos = g.attributes.position;
+  const malha = (lado, n, y, cx = 0, cz = 0) => {
+    const g = new THREE.PlaneGeometry(lado, lado, n, n).rotateX(-Math.PI / 2).translate(cx, 0, cz), pos = g.attributes.position;
     for (let i = 0; i < pos.count; i++) pos.setY(i, y(pos.getX(i), pos.getZ(i)));
     scene.add(new THREE.Mesh(g, mat));
   };
   const A = raio + 1000;
-  malha(2 * A, Math.round(2 * A / 100), (x, z) => altura(x, -z));
+  // em ladrilhos: o que está fora da câmera não é desenhado. A posição é a do mundo (o shader usa position).
+  const ladrilhos = (lado, T, n, y) => {
+    const L = lado / T;
+    for (let i = 0; i < T; i++) for (let k = 0; k < T; k++) malha(L, n, y, -lado / 2 + L * (i + .5), -lado / 2 + L * (k + .5));
+  };
+  ladrilhos(2 * A, 8, Math.round(2 * A / 100 / 8), (x, z) => altura(x, -z));
   // o relevo segue até o horizonte em malha grossa; debaixo da arena ele afunda para não brigar com a fina
-  malha(96000, 160, (x, z) => Math.max(Math.abs(x), Math.abs(z)) < A - 300 ? -500 : altura(x, -z));
+  ladrilhos(96000, 4, 40, (x, z) => Math.max(Math.abs(x), Math.abs(z)) < A - 300 ? -500 : altura(x, -z));
 }
 function ceu(scene) {
   const vs = 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position * 100., 1.); }';

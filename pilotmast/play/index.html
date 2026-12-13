@@ -127,6 +127,9 @@ let az = 0, el = 0;
 const ctrl = { rolagem: 0, manete: 0.7, gatilho: false, missil: false, flare: false, chaff: false, bomba: false };
 const tecla = {};
 const miraENU = () => [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)];
+const toque = {};   // um toque vale 150 ms: apertado e solto entre dois envios, ele se perdia
+const bater = k => { ctrl[k] = true; toque[k] = performance.now() + 150; };
+const comandos = () => { const c = { mira: miraENU(), ...ctrl }; for (const k in toque) if (performance.now() < toque[k]) c[k] = true; return c; };
 const qThree = q => new THREE.Quaternion(q[1], q[2], q[3], q[0]);   // simulador [w,x,y,z]
 const frenteENU = q => { const [w, x, y, z] = q; return [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)]; };
 
@@ -211,7 +214,7 @@ function registrar(e) {   // guarda a fumaça de cada míssil vivo; id que sumiu
     rastros.set(m.id, r);
   }
   const noAr = e.bomba?.no_ar || [];
-  for (const [k, ...q] of noAr) { if (!rastrosB.has(k)) portas[0] = e.t + 1; const r = rastrosB.get(k) || []; r.push(P3(...q)); if (r.length > 120) r.shift(); rastrosB.set(k, r); }
+  for (const [k, ...q] of noAr) { if (!rastrosB.has(k)) portas[q[3]] = e.t + 1;   const r = rastrosB.get(k) || []; r.push(P3(...q)); if (r.length > 120) r.shift(); rastrosB.set(k, r); }   // só quem soltou abre
   for (const k of [...rastrosB.keys()]) if (!noAr.some(b => b[0] === k)) rastrosB.delete(k);
   for (const id of [...rastros.keys()]) if (!vivos.has(id)) rastros.delete(id);
 }
@@ -291,6 +294,7 @@ async function comecar() {
   const f = frenteENU(cur.lados[info.humano].q);
   az = Math.atan2(f[1], f[0]); el = Math.asin(Math.max(-1, Math.min(1, f[2])));
   ctrl.manete = 0.7;
+  for (const k in toque) delete toque[k];
   jogando = true;
   $('tela').style.display = 'none';
   const contra = info.sem_oponente ? 'the base, no fighters' : info.adversario === 'rede' ? 'PilotMast' : 'a defending fighter';
@@ -300,7 +304,7 @@ async function comecar() {
 
 const rede = g => W.postMessage({ tipo: 'vai', g });
 // a física roda num worker (Python no navegador); ver simulador.js
-const W = new Worker('/pilotmast/play/simulador.js?v=08ddd89c21', { type: 'module' });
+const W = new Worker('/pilotmast/play/simulador.js?v=a0ab227d7e', { type: 'module' });
 let espera = null, falhou = null, pausado = false;
 const novaPartida = (m, g) => new Promise((ok, nao) => {
   if (falhou) return nao(new Error(falhou));
@@ -332,7 +336,7 @@ function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
 function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
 // telemetria: a visita é um número sorteado a cada abertura da página, só para juntar as partidas dela
 const visita = crypto.randomUUID();
-const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: '08ddd89c21', idioma: document.documentElement.lang } : null }); };
+const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'a0ab227d7e', idioma: document.documentElement.lang } : null }); };
 try { $('contar').checked = localStorage.contar !== '0'; } catch {}
 $('contar').addEventListener('change', contar); contar();
 $('idioma').addEventListener('click', () => { try { localStorage.idioma = $('idioma').lang.slice(0, 2); } catch {} });
@@ -360,14 +364,18 @@ document.addEventListener('mousemove', e => {
   az -= e.movementX * SENS;
   el = Math.max(-1.45, Math.min(1.45, el - e.movementY * SENS));
 });
-document.addEventListener('mousedown', e => { if (e.button === 0 && document.pointerLockElement && jogando) ctrl.gatilho = true; });
+document.addEventListener('mousedown', e => {
+  if (e.button !== 0 || !jogando) return;
+  if (document.pointerLockElement) bater('gatilho'); else trancar();   // depois do Esc ou de trocar de janela, o clique devolve o mouse
+});
+addEventListener('blur', () => { for (const k in tecla) tecla[k] = false; ctrl.gatilho = ctrl.missil = ctrl.flare = ctrl.chaff = ctrl.bomba = false; });   // o keyup se perde fora da janela
 document.addEventListener('mouseup', e => { if (e.button === 0) ctrl.gatilho = false; });
 document.addEventListener('keydown', e => {
   tecla[e.code] = true;
-  if (e.code === 'Space' && jogando) { e.preventDefault(); ctrl.missil = true; }
-  if (e.code === 'KeyC' && jogando) ctrl.flare = true;
-  if (e.code === 'KeyV' && jogando) ctrl.chaff = true;
-  if (e.code === 'KeyB' && jogando) ctrl.bomba = true;
+  if (e.code === 'Space' && jogando) { e.preventDefault(); bater('missil'); }
+  if (e.code === 'KeyC' && jogando) bater('flare');
+  if (e.code === 'KeyV' && jogando) bater('chaff');
+  if (e.code === 'KeyB' && jogando) bater('bomba');
   if (e.code === 'KeyR' && $('menu').style.display === 'none') { trancar(); comecar(); }
   if (e.code === 'KeyM') menu();
 });
@@ -441,6 +449,18 @@ function marcador(p, dist, cor, travado) {
 const miraP3 = () => { const m = miraENU(); return [m[0], m[2], -m[1]]; };
 const barra = (v, tipo) => `<span class="barra${tipo ? ' ' + tipo : ''}"><i style="width:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></i></span>`;
 
+// longe (> 1,2 km por tamanho desenhado) as peças miúdas do avião não são desenhadas: viram menos de um pixel.
+// Por camada e não por visible, que o animar usa.
+function detalhe(j) {
+  const u = j.userData, longe = j.position.distanceTo(cena.cam.position) / j.scale.x > 1200;
+  if (!u.miudas) {
+    u.miudas = [];
+    j.traverse(o => { if (o.geometry && !o.isSprite) { o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius < 3) u.miudas.push(o); } });
+  }
+  if (u.longe === longe) return;
+  u.longe = longe;
+  for (const o of u.miudas) longe ? o.layers.disable(0) : o.layers.enable(0);
+}
 function posarJatos(L, dt, agora) {
   L.forEach((s, i) => {
     const v = jatoDe(i), j = jatos[v]; j.position.copy(s.p);
@@ -452,6 +472,7 @@ function posarJatos(L, dt, agora) {
       tAbate[v] = cur.t; restos[v].iniciar(P3(...s.b.pos), P3(...s.b.pos).sub(P3(...a.pos)).divideScalar(dtq), j.quaternion, v + 1);
     }
     j.visible = tAbate[v] === null;
+    detalhe(j);
     if (restos[v]) restos[v].atualizar(tAbate[v] === null ? -1 : cur.t - tAbate[v]);
     const missao = i === info.humano && cur.bomba && !cur.bomba.destruido ? cur.bomba : null;   // quem bombardeia abre as portas na zona de soltar
     animar(j, { carga: ((-3 + (s.b.cmd[0] + 1) * 6) - 1) / 8, rolagem: s.b.cmd[1], manete: s.b.manete, n: s.b.n, tiro: s.b.gatilho && s.b.municao > 0,
@@ -460,13 +481,15 @@ function posarJatos(L, dt, agora) {
 }
 
 const camPos = V3(), camAlvo = V3();
-let ultimo = performance.now(), ultHud = 0;
+let ultimo = performance.now(), ultHud = 0, ativo = 0;
+addEventListener('resize', () => { ativo = performance.now(); });
 function quadro(agora) {
   requestAnimationFrame(quadro);
   const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora;
   if (!cena || !cur || FOTO) return;
+  if (jogando) ativo = agora; else if (agora - ativo > 3000) return;   // 3 s depois do fim ou no menu a imagem fica e a placa descansa
   if (jogando && !pausado) {
-    W.postMessage({ tipo: 'ctrl', c: { mira: miraENU(), ...ctrl } });
+    W.postMessage({ tipo: 'ctrl', c: comandos() });
     ctrl.rolagem = (tecla.KeyD ? 1 : 0) - (tecla.KeyA ? 1 : 0);
     ctrl.manete = Math.max(0, Math.min(1, ctrl.manete + ((tecla.KeyW ? 1 : 0) - (tecla.KeyS ? 1 : 0)) * 0.6 * dt));
   }
@@ -525,6 +548,7 @@ function quadro(agora) {
   if (cur.bomba?.zona && info.humano === 0) alertas.push('IN THE ZONE: B drops the bomb');
   if (E?.sam_vindo) alertas.push('SAM! (V drops chaff; it works best flying across the radar)');
   else if (E?.radar > 0) alertas.push(E.radar >= 1 ? 'RADAR SEES YOU: GET LOW' : 'radar ' + Math.round(E.radar * 100) + '%');
+  if (jogando && !document.pointerLockElement) alertas.unshift('CLICK THE SCREEN TO USE THE MOUSE');
   $('alerta').textContent = alertas.join('   ');
 }
 
