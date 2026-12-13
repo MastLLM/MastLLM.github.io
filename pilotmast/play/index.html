@@ -162,6 +162,13 @@ function montarCena() {
   brilho(cabecas, 0xffffff, 18); brilho(pflares, 0xffb050, 12);
   sitios = new THREE.Group(); cena.scene.add(sitios);
 }
+// compila todos os shaders antes da partida: compilar no meio dela, quando algo aparece pela 1ª vez, engasga
+function aquecer() {
+  const antes = [];
+  cena.scene.traverse(o => { antes.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+  cena.desenhar(); cena.renderer.render(cena.scene, cena.cam);   // com o brilho e sem ele (a janela da bomb camera)
+  for (const [o, v, f] of antes) { o.visible = v; o.frustumCulled = f; }
+}
 function novosSitios() {   // verde = seu SAM, vermelho = inimigo
   sitios.clear();
   SITIO.clear();
@@ -289,7 +296,7 @@ async function comecar() {
   }
   terrenoAtual = chave;
   if (!cena) montarCena();
-  novosSitios();
+  novosSitios(); aquecer();
   ant = cur = info.estado; fila.length = 0; tr = cur.t - atraso();
   const f = frenteENU(cur.lados[info.humano].q);
   az = Math.atan2(f[1], f[0]); el = Math.asin(Math.max(-1, Math.min(1, f[2])));
@@ -304,7 +311,7 @@ async function comecar() {
 
 const rede = g => W.postMessage({ tipo: 'vai', g });
 // a física roda num worker (Python no navegador); ver simulador.js
-const W = new Worker('/pilotmast/play/simulador.js?v=a0ab227d7e', { type: 'module' });
+const W = new Worker('/pilotmast/play/simulador.js?v=d9de9d7a6a', { type: 'module' });
 let espera = null, falhou = null, pausado = false;
 const novaPartida = (m, g) => new Promise((ok, nao) => {
   if (falhou) return nao(new Error(falhou));
@@ -334,7 +341,7 @@ function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
 function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
 // telemetria: a visita é um número sorteado a cada abertura da página, só para juntar as partidas dela
 const visita = crypto.randomUUID();
-const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'a0ab227d7e', idioma: document.documentElement.lang } : null }); };
+const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'd9de9d7a6a', idioma: document.documentElement.lang } : null }); };
 try { $('contar').checked = localStorage.contar !== '0'; } catch {}
 $('contar').addEventListener('change', contar); contar();
 $('idioma').addEventListener('click', () => { try { localStorage.idioma = $('idioma').lang.slice(0, 2); } catch {} });
