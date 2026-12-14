@@ -33,4 +33,6 @@ def montar(pag, i):
 for p in LUGAR:
     for i in (0, 1):
         montar(p, i)
+(RAIZ / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'<url><loc>https://mastllm.com{url(p, i)}</loc></url>\n' for p in LUGAR for i in (0, 1)) + '</urlset>\n')
 print(2 * len(LUGAR), 'páginas montadas')
