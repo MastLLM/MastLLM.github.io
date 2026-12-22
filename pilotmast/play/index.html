@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PilotMast: play the beta</title>
+<title>PilotMast 1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Fly a fighter jet against PilotMast, an AI, right in your browser.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -311,7 +311,7 @@ async function comecar() {
 
 const rede = g => W.postMessage({ tipo: 'vai', g });
 // a física roda num worker (Python no navegador); ver simulador.js
-const W = new Worker('/pilotmast/play/simulador.js?v=d9de9d7a6a', { type: 'module' });
+const W = new Worker('/pilotmast/play/simulador.js?v=e72b67d4e7', { type: 'module' });
 let espera = null, falhou = null, pausado = false;
 const novaPartida = (m, g) => new Promise((ok, nao) => {
   if (falhou) return nao(new Error(falhou));
@@ -341,7 +341,7 @@ function pausar() {   // soltou o mouse (Esc) ou trocou de aba: a partida espera
 function retomar() { if (!pausado) return; pausado = false; $('tela').style.display = 'none'; W.postMessage({ tipo: 'vai', g: gen }); }
 // telemetria: a visita é um número sorteado a cada abertura da página, só para juntar as partidas dela
 const visita = crypto.randomUUID();
-const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'd9de9d7a6a', idioma: document.documentElement.lang } : null }); };
+const contar = () => { try { localStorage.contar = $('contar').checked ? '1' : '0'; } catch {} W.postMessage({ tipo: 'contar', contar: $('contar').checked ? { visita, versao: 'e72b67d4e7', idioma: document.documentElement.lang } : null }); };
 try { $('contar').checked = localStorage.contar !== '0'; } catch {}
 $('contar').addEventListener('change', contar); contar();
 $('idioma').addEventListener('click', () => { try { localStorage.idioma = $('idioma').lang.slice(0, 2); } catch {} });
